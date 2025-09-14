@@ -1,0 +1,108 @@
+/* styles.css - Estilos mínimos para JavaFX */
+
+/* Estilo principal para el BorderPane */
+.root-pane {
+    -fx-background-color: #f5f5f5;
+    -fx-padding: 20px;
+}
+
+/* Estilo para etiquetas de título */
+.title-label {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2c3e50;
+    -fx-padding: 10px 0px;
+}
+
+/* Contenedor del formulario */
+.form-container {
+    -fx-background-color: white;
+    -fx-padding: 30px;
+    -fx-background-radius: 10px;
+    -fx-border-radius: 10px;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 10, 0, 0, 0);
+}
+
+/* Etiquetas de campos */
+.field-label {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #34495e;
+    -fx-min-width: 80px;
+}
+
+/* Campos de texto */
+.text-field {
+    -fx-font-size: 14px;
+    -fx-padding: 8px;
+    -fx-background-radius: 5px;
+    -fx-border-radius: 5px;
+    -fx-border-color: #bdc3c7;
+    -fx-background-color: #ffffff;
+}
+
+.text-field:focused {
+    -fx-border-color: #3498db;
+    -fx-effect: dropshadow(three-pass-box, rgba(52, 152, 219, 0.3), 5, 0, 0, 0);
+}
+
+/* Botones */
+.button {
+    -fx-font-size: 14px;
+    -fx-padding: 10px 20px;
+    -fx-background-radius: 5px;
+    -fx-border-radius: 5px;
+    -fx-cursor: hand;
+}
+
+/* Botón de guardar específico */
+.save-button {
+    -fx-background-color: #27ae60;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.save-button:hover {
+    -fx-background-color: #2ecc71;
+}
+
+.save-button:disabled {
+    -fx-background-color: #bdc3c7;
+}
+
+/* Botones normales */
+.button {
+    -fx-background-color: #ecf0f1;
+    -fx-text-fill: #2c3e50;
+    -fx-border-color: #bdc3c7;
+    -fx-border-width: 1px;
+}
+
+.button:hover {
+    -fx-background-color: #dde4e6;
+}
+
+/* Etiqueta de mensaje */
+.message-label {
+    -fx-font-size: 14px;
+    -fx-text-fill: #27ae60;
+    -fx-wrap-text: true;
+    -fx-padding: 10px 0px;
+}
+
+/* Contenedor inferior */
+.bottom-container {
+    -fx-padding: 15px;
+    -fx-background-color: #ecf0f1;
+    -fx-border-width: 1px 0 0 0;
+    -fx-border-color: #bdc3c7;
+}
+
+/* Espaciado para HBox y VBox */
+.hbox {
+    -fx-spacing: 10px;
+}
+
+.vbox {
+    -fx-spacing: 15px;
+}
