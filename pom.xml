@@ -24,16 +24,18 @@
         <maven.compiler.target>24</maven.compiler.target>
         <java.version>24</java.version>
         
+        <project.build.directory>dist/</project.build.directory>
+        
         <!-- Versiones de dependencias -->
-        <junit.version>5.9.2</junit.version>
-        <gson.version>2.10.1</gson.version>
-        <javafx.version>19</javafx.version>
+        <junit.version>6.0.0-RC3</junit.version>
+        <gson.version>2.13.2</gson.version>
+        <javafx.version>26-ea+7</javafx.version>
         <maven-compiler-plugin.version>3.11.0</maven-compiler-plugin.version>
-        <maven-jar-plugin.version>3.3.0</maven-jar-plugin.version>
-        <maven-javadoc-plugin.version>3.5.0</maven-javadoc-plugin.version>
-        <maven-surefire-plugin.version>3.0.0-M9</maven-surefire-plugin.version>
-        <maven-failsafe-plugin.version>3.0.0-M9</maven-failsafe-plugin.version>
-        <maven-shade-plugin.version>3.4.1</maven-shade-plugin.version>
+        <maven-jar-plugin.version>3.4.2</maven-jar-plugin.version>
+        <maven-javadoc-plugin.version>3.11.3</maven-javadoc-plugin.version>
+        <maven-surefire-plugin.version>3.5.4</maven-surefire-plugin.version>
+        <maven-failsafe-plugin.version>3.5.4</maven-failsafe-plugin.version>
+        <maven-shade-plugin.version>3.6.1</maven-shade-plugin.version>
     </properties>
 
     <dependencies>
@@ -79,39 +81,6 @@
 			<artifactId>controlsfx</artifactId>
 			<version>11.1.2</version>
 		</dependency>
-		
-		<!-- Para interfaces Swing integradas -->
-		<dependency>
-			<groupId>org.openjfx</groupId>
-			<artifactId>javafx-swing</artifactId>
-			<version>${javafx.version}</version>
-		</dependency>
-		
-        <!-- Dependencia para Linux -->
-        <dependency>
-            <groupId>org.openjfx</groupId>
-            <artifactId>javafx-controls</artifactId>
-            <version>${javafx.version}</version>
-            <classifier>linux</classifier>
-        </dependency>
-        <dependency>
-            <groupId>org.openjfx</groupId>
-            <artifactId>javafx-fxml</artifactId>
-            <version>${javafx.version}</version>
-            <classifier>linux</classifier>
-		</dependency>
-		<dependency>
-			<groupId>org.openjfx</groupId>
-			<artifactId>javafx-base</artifactId>
-			<version>${javafx.version}</version>
-			<classifier>linux</classifier>
-        </dependency>
-        <dependency>
-            <groupId>org.openjfx</groupId>
-            <artifactId>javafx-graphics</artifactId>
-            <version>${javafx.version}</version>
-            <classifier>linux</classifier>
-        </dependency>
 
         <!-- Gson para procesamiento JSON -->
         <dependency>
@@ -140,22 +109,6 @@
             <scope>test</scope>
         </dependency>
 
-        <!-- Otras dependencias útiles -->
-        <dependency>
-            <groupId>org.apache.commons</groupId>
-            <artifactId>commons-lang3</artifactId>
-            <version>3.12.0</version>
-        </dependency>
-        <dependency>
-            <groupId>org.slf4j</groupId>
-            <artifactId>slf4j-api</artifactId>
-            <version>2.0.6</version>
-        </dependency>
-        <dependency>
-            <groupId>ch.qos.logback</groupId>
-            <artifactId>logback-classic</artifactId>
-            <version>1.4.5</version>
-        </dependency>
     </dependencies>
 
     <build>
@@ -172,6 +125,25 @@
 		</resources>
 		
         <plugins>
+			
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-dependency-plugin</artifactId>
+				<version>3.8.1</version>
+				<executions>
+					<execution>
+						<phase>package</phase>
+						<goals>
+							<goal>copy-dependencies</goal>
+						</goals>
+						<configuration>
+							<outputDirectory>${project.build.directory}/lib</outputDirectory>
+							<includeScope>runtime</includeScope>
+						</configuration>
+					</execution>
+				</executions>
+			</plugin>
+			
 			<!-- Plugin para copiar recursos -->
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
@@ -191,8 +163,6 @@
                     <source>${java.version}</source>
                     <target>${java.version}</target>
                     <compilerArgs>
-                        <!-- Habilitar preview features si es necesario -->
-                        <!-- -->
                     </compilerArgs>
                 </configuration>
             </plugin>
@@ -209,10 +179,9 @@
                             <goal>shade</goal>
                         </goals>
                         <configuration>
-							<descriptorRefs>
-								<descriptorRef>jar-with-dependencies</descriptorRef>
-							</descriptorRefs>
-                            
+							
+							<createDependencyReducedPom>false</createDependencyReducedPom>
+							
                             <transformers>
 								<transformer implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
 									<mainClass>${project.mainClass}</mainClass>
@@ -224,9 +193,9 @@
 									<excludes>
 										<exclude>META-INF/*.SF</exclude>
 										<exclude>META-INF/*.DSA</exclude>
-                                    <exclude>META-INF/*.RSA</exclude>
-                                </excludes>
-                            </filter>
+										<exclude>META-INF/*.RSA</exclude>
+									</excludes>
+								</filter>
 							</filters>
                         </configuration>
                     </execution>
@@ -348,7 +317,7 @@
         </profile>
     </profiles>
 
-    <!-- Repositorios adicionales (si son necesarios) -->
+    <!-- Repositorios adicionales -->
     <repositories>
         <repository>
             <id>maven-central</id>

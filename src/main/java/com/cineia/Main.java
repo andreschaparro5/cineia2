@@ -16,7 +16,7 @@ public class Main extends Application {
         
         if (fxmlUrl == null) {
             System.err.println("No se pudo encontrar el archivo FXML");
-            System.err.println("Buscando en: co/edu/uptc/views/main-view.fxml");
+            System.err.println("Buscando en: views/main-view.fxml");
             throw new IOException("Archivo FXML no encontrado");
         }
         

@@ -1,4 +1,4 @@
-package com.cineia.controller;
+package com.cineia.viewcontroller;
 
 import com.cineia.model.*;
 
@@ -18,7 +18,7 @@ import java.time.format.*;
 /**
  * Controlador para la vista principal de la aplicación
  */
-public class Controller {
+public class MainPage {
 
     @FXML private Text actiontarget;
     
