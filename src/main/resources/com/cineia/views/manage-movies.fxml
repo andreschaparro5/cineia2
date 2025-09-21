@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.*?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.scene.web.WebView?>
+
+<GridPane fx:controller="com.cineia.viewcontroller.ManageMoviesPage" 
+	xmlns:fx="http://javafx.com/fxml" alignment="CENTER" hgap="15" vgap="25">
+
+	<VBox spacing="10">
+		
+		<Text text="Manage Movies" styleClass="title"/>
+		
+		<Button fx:id="button1" text="Add Movie" onAction="#addMovie" styleClass="button"/>
+		<Button fx:id="button2" text="List Movies" onAction="#listMovies" styleClass="button"/>
+		<Button fx:id="button3" text="Edit Movie" onAction="#editMovie" styleClass="button"/>
+		<Button fx:id="button4" text="Delete Movie" onAction="#deleteMovie" styleClass="button"/>
+
+		<Button fx:id="button5" text="Back" layoutX="150.0" layoutY="160.0" onAction="#back" styleClass="close-button"/>
+	</VBox>
+	
+</GridPane>
+
+
+
+

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.*?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.scene.web.WebView?>
+
+<GridPane fx:controller="com.cineia.viewcontroller.MenuPage" 
+	xmlns:fx="http://javafx.com/fxml" alignment="CENTER" hgap="15" vgap="25">
+
+	<VBox spacing="10">
+		
+		<Text text="CineIA" styleClass="title"/>
+		
+		<Button fx:id="button1" text="Manage Movies" onAction="#manageMovies" styleClass="button"/>
+		<Button fx:id="button2" text="Rate Movie" onAction="#rateMovie" styleClass="button"/>
+		<Button fx:id="button3" text="Reports" onAction="#reports" styleClass="button"/>
+		<Button fx:id="button4" text="Get Recommendations" onAction="#getRecommendations" styleClass="button"/>
+		<Button fx:id="button5" text="Settings" onAction="#settings" styleClass="button"/>
+		<Button fx:id="button6" text="Logout" onAction="#logout" styleClass="close-button"/>
+	</VBox>
+	
+</GridPane>
+
+
+
+

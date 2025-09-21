@@ -14,8 +14,8 @@
 		
 		<Text text="Login" styleClass="title"/>
 		
-		<Label text="Usuario:" layoutX="50.0" layoutY="80.0"/>
-		<TextField fx:id="usuarioField" layoutX="120.0" layoutY="80.0" prefWidth="200.0" styleClass="text"/>
+		<Label text="Id:" layoutX="50.0" layoutY="80.0"/>
+		<TextField fx:id="idField" layoutX="120.0" layoutY="80.0" prefWidth="200.0" styleClass="text"/>
 
 		<Label text="Contraseña:" layoutX="50.0" layoutY="120.0"/>
 		<PasswordField fx:id="contrasenaField" layoutX="120.0" layoutY="120.0" prefWidth="200.0" styleClass="text"/>

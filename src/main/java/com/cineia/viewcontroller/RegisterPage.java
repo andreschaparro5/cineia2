@@ -13,6 +13,8 @@ import java.nio.file.*;
 import java.time.*;
 import java.time.format.*;
 
+import com.cineia.Main;
+
 /**
  * Controlador para la vista principal de la aplicación
  */
@@ -40,6 +42,19 @@ public class RegisterPage {
 		nombre = nombreField.getText();
 		correo = correoField.getText();
 		password = contrasenaField.getText();
+		
+		String[] data = {id, nombre, correo, password};
+		
+		System.out.println(Main.authCtrl.registrarUsuario(data) ? "Registro satisfactorio" : "Fallo en su registro");
+		
+		Scene scene = idField.getScene();
+		
+		try{
+			Parent appPage = FXMLLoader.load(getClass().getResource("/com/cineia/views/main-view.fxml"));
+			scene.setRoot(appPage);
+		}catch(IOException e){
+			System.out.println("No se pudo leer el main-view en RegisterPage, en: /com/cineia/views/main-view.fxml");
+		}
 	}
 }
 

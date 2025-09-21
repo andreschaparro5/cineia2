@@ -71,6 +71,21 @@
     -fx-background-color: #bdc3c7;
 }
 
+/* Botón de cerrar específico */
+.close-button {
+    -fx-background-color: #BF2D1C;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.close-button:hover {
+    -fx-background-color: #C63A36;
+}
+
+.close-button:disabled {
+    -fx-background-color: #BDC3C7;
+}
+
 .button:hover {
     -fx-background-color: #45a049; /* Verde más oscuro */
 }

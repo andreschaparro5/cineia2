@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.*?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.scene.web.WebView?>
+
+<GridPane fx:controller="com.cineia.viewcontroller.GetRecommendationsPage" 
+	xmlns:fx="http://javafx.com/fxml" alignment="CENTER" hgap="15" vgap="25">
+
+	<VBox spacing="10">
+		
+		<Text text="Recommendations" styleClass="title"/>
+		
+		<Label text="RECOMENDATION RECOMENDATION ..." layoutX="50.0" layoutY="80.0"/>
+		<TextField fx:id="idField" layoutX="120.0" layoutY="80.0" prefWidth="200.0" styleClass="text"/>
+
+		<Label text="Contraseña:" layoutX="50.0" layoutY="120.0"/>
+		<PasswordField fx:id="contrasenaField" layoutX="120.0" layoutY="120.0" prefWidth="200.0" styleClass="text"/>
+
+		<Button text="Back" layoutX="150.0" layoutY="160.0" onAction="#back" styleClass="close-button"/>
+	</VBox>
+	
+</GridPane>
+
+
+
+

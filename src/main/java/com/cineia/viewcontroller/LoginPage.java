@@ -13,13 +13,15 @@ import java.nio.file.*;
 import java.time.*;
 import java.time.format.*;
 
+import com.cineia.Main;
+
 /**
  * Controlador para la vista principal de la aplicación
  */
 public class LoginPage {
 	
 	@FXML
-	private TextField usuarioField;
+	private TextField idField;
 	
 	@FXML
 	private PasswordField contrasenaField;
@@ -28,13 +30,31 @@ public class LoginPage {
 	private String password;
 	
 	@FXML protected void obtenerDatos(ActionEvent event){
-		id = usuarioField.getText();
+		System.out.println("Todo hasta qui esta funcionando bien - LoginPage: 33 -");
+		
+		id = idField.getText();
 		password = contrasenaField.getText();
+		
+		String[] credenciales = {id, password};
+		
+		String message = Main.authCtrl.iniciarSesion(credenciales);
+		
+		if(message.equals(null)){
+			System.out.println("Ocurrio un error");
+		}else{
+			System.out.println("Bienvenido: "+message);
+		}
+		
+		Scene scene = idField.getScene();
+		
+		try{
+			Parent appPage = FXMLLoader.load(getClass().getResource("/com/cineia/views/menu.fxml"));
+			scene.setRoot(appPage);
+		}catch(IOException e){
+			System.out.println("No se pudo leer el menu en LoginPage, en: /com/cineia/views/menu.fxml");
+		}
 	}
-	
-	public String[] obtenerCredencialesLogin(){
-		return new String[]{id, password};
-	}
+
 }
 
 
