@@ -120,6 +120,9 @@
 					<include>**/*.fxml</include>
 					<include>**/*.css</include>
 					<include>**/*.properties</include>
+					<include>**/*.jpg</include>
+					<include>**/*.png</include>
+					<include>**/*.webp</include>
 				</includes>
 			</resource>
 		</resources>

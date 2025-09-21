@@ -8,64 +8,16 @@
 <?import javafx.scene.web.WebView?>
 
 <GridPane fx:controller="com.cineia.viewcontroller.MainPage" 
-    xmlns:fx="http://javafx.com/fxml" hgap="10" vgap="10">
-	
-	<Label text="Título de la Aplicación" styleClass="title-label" />
-	
-<!--
-	<padding>
-		<Insets top="25" right="25" bottom="10" left="25"/>
-	</padding>
--->
-	
-	
-	
-<!--
-	
-	<Text text="¡Bienvenido!" 
-		GridPane.columnIndex="0" GridPane.rowIndex="0"
-		GridPane.columnSpan="2"/>
- 
-	<Label text="Nombre:"
-		GridPane.columnIndex="0" GridPane.rowIndex="1"/>
- 
-	<TextField 
-		GridPane.columnIndex="1" GridPane.rowIndex="1"/>
- 
-	<Label text="Contraseña:"
-		GridPane.columnIndex="0" GridPane.rowIndex="2"/>
- 
-	<PasswordField fx:id="passwordField" 
-		GridPane.columnIndex="1" GridPane.rowIndex="2"/>
-    
-	<HBox spacing="10" alignment="bottom_right" 
-		GridPane.columnIndex="1" GridPane.rowIndex="4">
-		<Button text="Acceder"     
-		onAction="#handleSubmitButtonAction"/>
-	</HBox>
--->
+	xmlns:fx="http://javafx.com/fxml" alignment="CENTER" hgap="15" vgap="25">
 
-	<Text fx:id="actiontarget"
-	GridPane.columnIndex="1" GridPane.rowIndex="6"/>
-	
-	<Button text="Opción 1"  styleClass="button" />
-	<Button text="Opción 2"  styleClass="button" />
-	<Button text="Opción 3"  styleClass="button" />
-	<Button text="Opción 4"  styleClass="button" />
-	<Button text="Opción 5"  styleClass="button" />
-<!--
-	<Button text="Opción 6" onAction="#handleOption6" />
--->
-	
-	
-<!--
-	<TableView fx:id="myTableView">
-		<columns>
-			<TableColumn fx:id="nameColumn" text="Nombre" />
-			<TableColumn fx:id="ageColumn" text="Edad" />
-		</columns>
-	</TableView>
--->
+	<VBox spacing="10">
+		
+		<Text text="CineIA" styleClass="title"/>
+		
+		<Button fx:id="button1" text="Login" onAction="#login" styleClass="button"/>
+		<Button fx:id="button2" text="Register" onAction="#register" styleClass="button"/>
+		<Button fx:id="button3" text="Exit" onAction="#exit" styleClass="button"/>
+	</VBox>
 	
 </GridPane>
 
