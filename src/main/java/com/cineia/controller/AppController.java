@@ -1,5 +1,6 @@
 package com.cineia.controller;
 
+import com.cineia.Main;
 import com.cineia.model.*;
 import com.cineia.persistence.JsonDAO;
 import com.cineia.service.MovieService;
@@ -22,6 +23,7 @@ public class AppController {
         this.dao = dao;
         this.movieService = new MovieService();
         this.recommendationService = new RecommendationService();
+        this.authController = Main.authCtrl;
         loadData();
     }
 
@@ -48,7 +50,7 @@ public class AppController {
             return;
         }
         
-        if (!Validaciones.duracionValida(duration)) {
+        if (!Validaciones.duracionValida(String.valueOf(duration))) { //Me toco cambiar esto a String.valueOf() para que no entrara en conflicto con las validaciones
             return;
         }
         
