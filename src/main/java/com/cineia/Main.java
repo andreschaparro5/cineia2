@@ -65,10 +65,10 @@ public class Main extends Application {
 		
 		
 		
-		this.dao = new JsonDAO(USERS_FILE, MOVIES_FILE, RATINGS_FILE);
-		this.authService = new AuthService(dao);
-		this.appCtrl = new AppController(dao);
-		this.authCtrl = new AuthController(authService);
+		dao = new JsonDAO(USERS_FILE, MOVIES_FILE, RATINGS_FILE);
+		authService = new AuthService(dao);
+		authCtrl = new AuthController(authService);
+		appCtrl = new AppController(dao);
 	}
 
 	public static void main(String[] args) {

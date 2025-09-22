@@ -1,5 +1,6 @@
 package com.cineia.controller;
 
+import com.cineia.Main;
 import com.cineia.model.*;
 import com.cineia.persistence.JsonDAO;
 import com.cineia.service.MovieService;
@@ -22,6 +23,7 @@ public class AppController {
         this.dao = dao;
         this.movieService = new MovieService();
         this.recommendationService = new RecommendationService();
+        this.authController = Main.authCtrl;
         loadData();
     }
 
