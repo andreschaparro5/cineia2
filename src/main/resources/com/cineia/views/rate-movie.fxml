@@ -14,13 +14,15 @@
 		
 		<Text text="Rate Movie" styleClass="title"/>
 		
-		<Label text="Id de la pelicula a calificar:" layoutX="50.0" layoutY="80.0"/>
+		<Label text="Movie id: " layoutX="50.0" layoutY="80.0"/>
 		<TextField fx:id="idField" layoutX="120.0" layoutY="80.0" prefWidth="200.0" styleClass="text"/>
+		
+		<Label text="Starts: " layoutX="50.0" layoutY="80.0"/>
+		<TextField fx:id="startsField" layoutX="120.0" layoutY="80.0" prefWidth="200.0" styleClass="text"/>
 
-		<Button text="Ok" layoutX="150.0" layoutY="160.0" onAction="#obtenerDatos" styleClass="save-button"/>
-		<Button text="Back" layoutX="150.0" layoutY="160.0" onAction="#back" styleClass="close-button"/>
+		<Button fx:id="button1" text="Ok" layoutX="150.0" layoutY="160.0" onAction="#obtenerDatos" styleClass="save-button"/>
+		<Button fx:id="button2" text="Back" layoutX="150.0" layoutY="160.0" onAction="#back" styleClass="close-button"/>
 	</VBox>
-	
 </GridPane>
 
 

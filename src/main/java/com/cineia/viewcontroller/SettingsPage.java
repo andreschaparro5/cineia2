@@ -30,13 +30,31 @@ public class SettingsPage {
 	private Button button3;
 	
 	@FXML protected void editProfile(ActionEvent event){
-		System.out.println("EditProfile");
+		Scene scene = button1.getScene();
+		
+		try{
+			Parent appPage = FXMLLoader.load(
+				getClass().getResource("/com/cineia/views/settings/edit-profile.fxml")
+			);
+			scene.setRoot(appPage);
+		}catch(IOException e){
+			System.out.println(e.getMessage());
+		}
 	}
 	@FXML protected void deleteAccount(ActionEvent event){
-		System.out.println("DeleteAccount");
+		Scene scene = button2.getScene();
+		
+		try{
+			Parent appPage = FXMLLoader.load(
+				getClass().getResource("/com/cineia/views/settings/delete-account.fxml")
+			);
+			scene.setRoot(appPage);
+		}catch(IOException e){
+			System.out.println(e.getMessage());
+		}
 	}
 	@FXML protected void back(ActionEvent event){
-		Scene scene = button1.getScene();
+		Scene scene = button3.getScene();
 		
 		try{
 			Parent appPage = FXMLLoader.load(getClass().getResource("/com/cineia/views/menu.fxml"));

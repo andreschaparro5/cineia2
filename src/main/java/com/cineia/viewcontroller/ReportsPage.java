@@ -22,6 +22,10 @@ public class ReportsPage {
 	@FXML
 	private TextField idField;
 	
+	@FXML protected void show(ActionEvent event){
+		System.out.println("Reporte");
+	}
+	
 	@FXML protected void back(ActionEvent event){
 		Scene scene = idField.getScene();
 		
@@ -29,7 +33,7 @@ public class ReportsPage {
 			Parent appPage = FXMLLoader.load(getClass().getResource("/com/cineia/views/menu.fxml"));
 			scene.setRoot(appPage);
 		}catch(IOException e){
-			System.out.println("No se pudo leer el Menu en ReportsPage, en: /com/cineia/views/menu.fxml");
+			System.out.println(e.getMessage());
 		}
 	}
 

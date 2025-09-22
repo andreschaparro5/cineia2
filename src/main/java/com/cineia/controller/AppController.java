@@ -28,6 +28,10 @@ public class AppController {
     public void setAuthController(AuthController authController) {
         this.authController = authController;
     }
+    
+    public AuthController getAuthController(){
+		return authController;
+	}
 
     public JsonDAO getDao() {
         return dao;
@@ -39,7 +43,7 @@ public class AppController {
         this.ratings = dao.loadRatings();
     }
 
-    private void addMovie(String id, String title, String genre, int year, String director, double duration) {
+    public void addMovie(String id, String title, String genre, int year, String director, double duration) {
         if (movies.stream().anyMatch(m -> m.getId().equals(id))) {
             return;
         }
@@ -52,8 +56,18 @@ public class AppController {
         movies.add(movie);
         dao.saveMovies(movies);
     }
-
-    private void rateMovie(Usuario usuario, String movieId, int stars) {
+	
+	public String getMovies(){
+		String moviesText = "";
+		
+		for(Pelicula movie : movies){
+			moviesText += movie.toString();
+		}
+		
+		return moviesText;
+	}
+	
+    public void rateMovie(Usuario usuario, String movieId, int stars) {
         //~ view.listMovies(movies);
         
         Optional<Pelicula> movieOpt = movies.stream()
@@ -102,11 +116,9 @@ public class AppController {
         });
     }
 
-    private String showRecommendations(Usuario usuario) {
+    public String showRecommendations(Usuario usuario) {
         Map<String, Double> recommendations = recommendationService.getRecommendations(
             usuario.getId(), ratings, 10);
-        
-        
         
         Map<String, Double> averageRatings = movieService.calculateAverageRatings(ratings);
         
@@ -158,7 +170,7 @@ public class AppController {
         //~ }
     //~ }
 
-    private String editarPerfil(Usuario usuario, String[] datos) {
+    public String editarPerfil(Usuario usuario, String[] datos) {
         String idActual = datos[0];
         String nuevoId = datos[1];
         String nuevoNombre = datos[2];
@@ -197,7 +209,7 @@ public class AppController {
         }
     }
 
-    private String editMovie(
+    public String editMovie(
 			String id, 
 			String title, 
 			String genre, 
@@ -246,7 +258,7 @@ public class AppController {
         return "Película actualizada";
     }
 
-    private boolean deleteMovie(String id) {
+    public boolean deleteMovie(String id) {
         boolean removed = movies.removeIf(m -> m.getId().equals(id));
         
         if (removed) {

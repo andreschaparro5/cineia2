@@ -41,4 +41,16 @@ public class Pelicula {
     public void setDuracion(Double duracion) { 
         this.duracion = duracion != null ? duracion : 0.0; 
     }
+    
+    @Override
+    public String toString(){
+		return "\nId: "+id+"\n"+
+				"Title: "+titulo+"\n"+
+				"Genre: "+genero+"\n"+
+				"Year: "+anio+"\n"+
+				"Director: "+director+"\n"+
+				"Duration: "+duracion;
+	}
 }
+
+

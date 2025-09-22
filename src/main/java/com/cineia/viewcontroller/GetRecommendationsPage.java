@@ -19,21 +19,31 @@ import com.cineia.Main;
  * Controlador para la vista principal de la aplicación
  */
 public class GetRecommendationsPage {
+	@FXML
+	private Label listRecommendations;
 	
 	@FXML
-	private TextField idField;
+	private Button buton1;
+	
+	@FXML
+	private Button button2;
+	
+	@FXML protected void show(ActionEvent event){
+		listRecommendations.setText(Main.appCtrl.showRecommendations(
+			Main.appCtrl.getAuthController().getAuthService().getUsuarioActual()
+		));
+	}
 	
 	@FXML protected void back(ActionEvent event){
-		Scene scene = idField.getScene();
+		Scene scene = button2.getScene();
 		
 		try{
 			Parent appPage = FXMLLoader.load(getClass().getResource("/com/cineia/views/menu.fxml"));
 			scene.setRoot(appPage);
 		}catch(IOException e){
-			System.out.println("No se pudo leer el getRecommendations en MenuPage, en: /com/cineia/views/get-recommendations.fxml");
+			System.out.println(e.getMessage());
 		}
 	}
-
 }
 
 

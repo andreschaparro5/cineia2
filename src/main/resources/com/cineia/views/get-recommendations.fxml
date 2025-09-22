@@ -12,15 +12,13 @@
 
 	<VBox spacing="10">
 		
-		<Text text="Recommendations" styleClass="title"/>
+		<Text text="Recommendations List" styleClass="title"/>
 		
-		<Label text="RECOMENDATION RECOMENDATION ..." layoutX="50.0" layoutY="80.0"/>
-		<TextField fx:id="idField" layoutX="120.0" layoutY="80.0" prefWidth="200.0" styleClass="text"/>
-
-		<Label text="Contraseña:" layoutX="50.0" layoutY="120.0"/>
-		<PasswordField fx:id="contrasenaField" layoutX="120.0" layoutY="120.0" prefWidth="200.0" styleClass="text"/>
-
-		<Button text="Back" layoutX="150.0" layoutY="160.0" onAction="#back" styleClass="close-button"/>
+		<Button fx:id="button1" text="Show" layoutX="150.0" layoutY="160.0" onAction="#show" styleClass="button"/>
+		
+		<Label fx:id="listRecommendations" text=""/>
+		
+		<Button fx:id="button2" text="Back" layoutX="150.0" layoutY="160.0" onAction="#back" styleClass="close-button"/>
 	</VBox>
 	
 </GridPane>

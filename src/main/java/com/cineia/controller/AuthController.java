@@ -8,6 +8,9 @@ public class AuthController {
 	public AuthController(AuthService authService) {
 		this.authService = authService;
 	}
+	public AuthService getAuthService(){
+		return authService;
+	}
 	/**
 	 * Metodo para iniciar sesión
 	 * */

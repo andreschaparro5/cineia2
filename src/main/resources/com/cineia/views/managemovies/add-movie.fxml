@@ -7,7 +7,7 @@
 <?import javafx.scene.text.*?>
 <?import javafx.scene.web.WebView?>
 
-<GridPane fx:controller="com.cineia.viewcontroller.ReportsPage" 
+<GridPane fx:controller="com.cineia.viewcontroller.managemovies.AddMoviePage" 
 	xmlns:fx="http://javafx.com/fxml" alignment="CENTER" hgap="15" vgap="25">
 
 	<VBox spacing="10">
@@ -32,9 +32,9 @@
 		<Label text="Duration: " layoutX="50.0" layoutY="80.0"/>
 		<TextField fx:id="durationField" layoutX="120.0" layoutY="80.0" prefWidth="200.0" styleClass="text"/>
 		
-		<Button text="Registrarse" layoutX="150.0" layoutY="160.0" onAction="#addMovie" styleClass="save-button"/>
+		<Button fx:id="button1" text="Add" layoutX="150.0" layoutY="160.0" onAction="#addMovie" styleClass="save-button"/>
 		
-		<Button text="Back" layoutX="150.0" layoutY="160.0" onAction="#back" styleClass="close-button"/>
+		<Button fx:id="button2" text="Back" layoutX="150.0" layoutY="160.0" onAction="#back" styleClass="close-button"/>
 	</VBox>
 	
 </GridPane>

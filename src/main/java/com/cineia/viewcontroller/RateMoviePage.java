@@ -19,12 +19,24 @@ import com.cineia.Main;
  * Controlador para la vista principal de la aplicación
  */
 public class RateMoviePage {
+	@FXML
+	private Button button1;
+	
+	@FXML
+	private Button button2;
 	
 	@FXML
 	private TextField idField;
 	
+	@FXML
+	private TextField startsField;
+	
 	@FXML protected void obtenerDatos(ActionEvent event){
-		System.out.println("Oka oka oka");
+		Main.appCtrl.rateMovie(
+			Main.appCtrl.getAuthController().getAuthService().getUsuarioActual(),
+			idField.getText(),
+			Integer.parseInt(startsField.getText())
+		);
 	}
 	@FXML protected void back(ActionEvent event){
 		Scene scene = idField.getScene();
@@ -33,7 +45,7 @@ public class RateMoviePage {
 			Parent appPage = FXMLLoader.load(getClass().getResource("/com/cineia/views/menu.fxml"));
 			scene.setRoot(appPage);
 		}catch(IOException e){
-			System.out.println("No se pudo leer el menu en RateMovie, en: /com/cineia/views/menu.fxml");
+			System.out.println(e.getMessage());
 		}
 	}
 

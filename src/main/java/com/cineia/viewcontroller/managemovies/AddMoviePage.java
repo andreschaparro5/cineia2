@@ -18,7 +18,7 @@ import com.cineia.Main;
 /**
  * Controlador para la vista principal de la aplicación
  */
-public class AddMovie {
+public class AddMoviePage {
 	@FXML
 	private Button button1;
 	
@@ -48,10 +48,12 @@ public class AddMovie {
 			idField.getText(),
 			titleField.getText(),
 			genreField.getText(),
-			yearField.getText(),
+			Integer.parseInt(yearField.getText()),
 			directorField.getText(),
-			durationField.getText()
+			Double.parseDouble(durationField.getText())
 		);
+		
+		Scene scene = button1.getScene();
 		
 		try{
 			Parent appPage = FXMLLoader.load(getClass().getResource("/com/cineia/views/manage-movies.fxml"));
@@ -62,7 +64,7 @@ public class AddMovie {
 	}
 	
 	@FXML protected void back(ActionEvent event){
-		Scene scene = button5.getScene();
+		Scene scene = button2.getScene();
 		
 		try{
 			Parent appPage = FXMLLoader.load(getClass().getResource("/com/cineia/views/manage-movies.fxml"));

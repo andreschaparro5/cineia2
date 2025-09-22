@@ -7,17 +7,18 @@
 <?import javafx.scene.text.*?>
 <?import javafx.scene.web.WebView?>
 
-<GridPane fx:controller="com.cineia.viewcontroller.ReportsPage" 
+<GridPane fx:controller="com.cineia.viewcontroller.managemovies.ListMoviesPage" 
 	xmlns:fx="http://javafx.com/fxml" alignment="CENTER" hgap="15" vgap="25">
 
 	<VBox spacing="10">
 		
-		<Text text="Reporte" styleClass="title"/>
+		<Text text="List Movies" styleClass="title"/>
 		
-		<Label text="REPORTE REPORTE REPORTE:" layoutX="50.0" layoutY="80.0"/>
-		<TextField fx:id="idField" layoutX="120.0" layoutY="80.0" prefWidth="200.0" styleClass="text"/>
+		<Button fx:id="button1" text="Show" layoutX="150.0" layoutY="160.0" onAction="#show" styleClass="button"/>
 		
-		<Button text="Back" layoutX="150.0" layoutY="160.0" onAction="#back" styleClass="close-button"/>
+		<Label fx:id="listMovies" text=""/>
+		
+		<Button fx:id="button2" text="Back" layoutX="150.0" layoutY="160.0" onAction="#back" styleClass="close-button"/>
 	</VBox>
 	
 </GridPane>
