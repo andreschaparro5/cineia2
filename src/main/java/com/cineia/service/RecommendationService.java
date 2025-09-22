@@ -35,39 +35,61 @@ public class RecommendationService {
         return denominator == 0 ? 0.0 : dotProduct / denominator;
     }
 
+    /**
+     * Esta funcion obtienelos ratings del usuario especificado en el userId
+     * @param userId
+     * @param ratings
+     * @return
+     */
     private Map<String, Integer> getUserRatingMap(String userId, List<Calificacion> ratings) {
-        return ratings.stream()
-                .filter(r -> r.getUserId().equals(userId))
-                .collect(Collectors.toMap(Calificacion::getMovieId, Calificacion::getEstrellas));
+        Map<String, Integer> userRatings = new HashMap<>();
+        for (Calificacion rating : ratings) {
+            if (rating.getUserId().equals(userId)) {
+                userRatings.put(rating.getMovieId(), rating.getEstrellas());
+            }
+        }
+        return userRatings;
     }
 
+    /**
+     * 
+     * @param targetUserId
+     * @param ratings
+     * @param topN
+     * @return
+     */
     public Map<String, Double> getRecommendations(String targetUserId, 
-                                                 List<Calificacion> ratings, 
-                                                 int topN) {
+                                                  List<Calificacion> ratings, 
+                                                  int topN) {
         Map<String, Double> predictions = new HashMap<>();
-        
+
         // Obtener todas las películas existentes
-        Set<String> allMovies = ratings.stream()
-                .map(Calificacion::getMovieId)
-                .collect(Collectors.toSet());
-        
+        Set<String> allMovies = new HashSet<>();
+        for (Calificacion rating : ratings) {
+            allMovies.add(rating.getMovieId());
+        }
+
         // Obtener películas que el usuario objetivo ya ha calificado
-        Set<String> seenMovies = getUserRatingMap(targetUserId, ratings).keySet();
-        
+        Map<String, Integer> targetUserRatings = getUserRatingMap(targetUserId, ratings);
+        Set<String> seenMovies = targetUserRatings.keySet();
+
         // Obtener películas no vistas
         Set<String> unseenMovies = new HashSet<>(allMovies);
         unseenMovies.removeAll(seenMovies);
-        
+
         if (unseenMovies.isEmpty()) {
             return predictions; // No hay películas para recomendar
         }
-        
+
         // Obtener todos los otros usuarios
-        Set<String> otherUserIds = ratings.stream()
-                .map(Calificacion::getUserId)
-                .filter(id -> !id.equals(targetUserId))
-                .collect(Collectors.toSet());
-        
+        Set<String> otherUserIds = new HashSet<>();
+        for (Calificacion rating : ratings) {
+            String userId = rating.getUserId();
+            if (!userId.equals(targetUserId)) {
+                otherUserIds.add(userId);
+            }
+        }
+
         // Calcular similitudes con otros usuarios
         Map<String, Double> userSimilarities = new HashMap<>();
         for (String otherUserId : otherUserIds) {
@@ -76,41 +98,50 @@ public class RecommendationService {
                 userSimilarities.put(otherUserId, similarity);
             }
         }
-        
+
         // Para cada película no vista, predecir la calificación
         for (String movieId : unseenMovies) {
             double numerator = 0.0;
             double denominator = 0.0;
-            
-            for (String otherUserId : userSimilarities.keySet()) {
-                // Obtener calificación del otro usuario para esta película
-                Optional<Integer> otherUserRating = ratings.stream()
-                        .filter(r -> r.getUserId().equals(otherUserId) && r.getMovieId().equals(movieId))
-                        .map(Calificacion::getEstrellas)
-                        .findFirst();
-                
-                if (otherUserRating.isPresent()) {
-                    double similarity = userSimilarities.get(otherUserId);
-                    numerator += similarity * otherUserRating.get();
+
+            for (Map.Entry<String, Double> entry : userSimilarities.entrySet()) {
+                String otherUserId = entry.getKey();
+                double similarity = entry.getValue();
+
+                Integer otherUserRating = null;
+                for (Calificacion rating : ratings) {
+                    if (rating.getUserId().equals(otherUserId) && rating.getMovieId().equals(movieId)) {
+                        otherUserRating = rating.getEstrellas();
+                        break;
+                    }
+                }
+
+                if (otherUserRating != null) {
+                    numerator += similarity * otherUserRating;
                     denominator += Math.abs(similarity);
                 }
             }
-            
+
             if (denominator > 0) {
                 double predictedRating = numerator / denominator;
                 predictions.put(movieId, predictedRating);
             }
         }
-        
+
         // Ordenar por calificación predicha descendente y limitar a topN
-        return predictions.entrySet().stream()
-                .sorted(Map.Entry.<String, Double>comparingByValue().reversed())
-                .limit(topN)
-                .collect(Collectors.toMap(
-                        Map.Entry::getKey,
-                        Map.Entry::getValue,
-                        (e1, e2) -> e1,
-                        LinkedHashMap::new
-                ));
+        List<Map.Entry<String, Double>> sortedPredictions = new ArrayList<>(predictions.entrySet());
+        sortedPredictions.sort((e1, e2) -> Double.compare(e2.getValue(), e1.getValue()));
+
+        Map<String, Double> topPredictions = new LinkedHashMap<>();
+        int count = 0;
+        for (Map.Entry<String, Double> entry : sortedPredictions) {
+            if (count >= topN) {
+                break;
+            }
+            topPredictions.put(entry.getKey(), entry.getValue());
+            count++;
+        }
+
+        return topPredictions;
     }
 }

@@ -33,7 +33,7 @@ public class RateMoviePage {
 	
 	@FXML protected void obtenerDatos(ActionEvent event){
 		Main.appCtrl.rateMovie(
-			Main.appCtrl.getAuthController().getAuthService().getUsuarioActual(),
+			Main.authCtrl.getAuthService().getUsuarioActual(),
 			idField.getText(),
 			Integer.parseInt(startsField.getText())
 		);

@@ -16,7 +16,7 @@
 		
 		<Button fx:id="button1" text="Show" layoutX="150.0" layoutY="160.0" onAction="#show" styleClass="button"/>
 		
-		<Label fx:id="listRecommendations" text=""/>
+		<Label fx:id="listRecommendations" text="" styleClass="recommendation"/>
 		
 		<Button fx:id="button2" text="Back" layoutX="150.0" layoutY="160.0" onAction="#back" styleClass="close-button"/>
 	</VBox>

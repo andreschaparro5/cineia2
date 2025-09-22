@@ -132,6 +132,12 @@
     -fx-font-family: "Verdana";
 }
 
+.recommendation{
+    -fx-font-weight: bold;
+    -fx-padding: 10px 10px;
+    -fx-font-family: "Verdana";
+}
+
 
 
 
