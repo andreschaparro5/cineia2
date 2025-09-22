@@ -22,6 +22,7 @@
 
 		<Label fx:id="messageErrorField" text="" layoutX="50.0" layoutY="120.0" styleClass="message-error"/>
 		<Button text="Iniciar sesión" layoutX="150.0" layoutY="160.0" onAction="#obtenerDatos" styleClass="save-button"/>
+		<Button text="Atras" onAction="#back" styleClass="close-button"/>
 	</VBox>
 	
 </GridPane>

@@ -59,6 +59,17 @@ public class LoginPage {
 		}
 	}
 
+	@FXML protected void back() {
+		Scene scene = idField.getScene();
+
+		try{
+			Parent appPage = FXMLLoader.load(getClass().getResource("/com/cineia/views/main-view.fxml"));
+			scene.setRoot(appPage);
+		}catch(IOException e){
+			System.out.println("No se pudo leer el menu en LoginPage, en: /com/cineia/views/main-view.fxml");
+		}
+	}
+
 }
 
 
