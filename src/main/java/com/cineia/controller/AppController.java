@@ -48,7 +48,7 @@ public class AppController {
             return;
         }
         
-        if (!Validaciones.duracionValida(duration)) {
+        if (!Validaciones.duracionValida(String.valueOf(duration))) {
             return;
         }
         
