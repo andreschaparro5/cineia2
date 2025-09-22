@@ -25,6 +25,9 @@ public class LoginPage {
 	
 	@FXML
 	private PasswordField contrasenaField;
+
+	@FXML
+	private Label messageErrorField;
 	
 	private String id;
 	private String password;
@@ -39,10 +42,11 @@ public class LoginPage {
 		
 		String message = Main.authCtrl.iniciarSesion(credenciales);
 		
-		if(message.equals(null)){
-			System.out.println("Ocurrio un error");
+		if(message == null){
+			messageErrorField.setText("Id o Contraseña Invalidos"); //Cambio realizado
+			return;
 		}else{
-			System.out.println("Bienvenido: "+message);
+			messageErrorField.setText("");
 		}
 		
 		Scene scene = idField.getScene();
