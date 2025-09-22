@@ -43,7 +43,7 @@ public class LoginPage {
 		String message = Main.authCtrl.iniciarSesion(credenciales);
 		
 		if(message == null){
-			messageErrorField.setText("Id o Contraseña Invalidos"); //Cambio realizado
+			messageErrorField.setText("Id o Contraseña Invalidos"); //Se añadio label por si escribe credenciales invalidas
 			return;
 		}else{
 			messageErrorField.setText("");
