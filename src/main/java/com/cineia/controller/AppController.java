@@ -48,7 +48,7 @@ public class AppController {
             return;
         }
         
-        if (!Validaciones.duracionValida(String.valueOf(duration))) {
+        if (!Validaciones.duracionValida(String.valueOf(duration))) { //Me toco cambiar esto a String.valueOf() para que no entrara en conflicto con las validaciones
             return;
         }
         
