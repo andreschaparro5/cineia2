@@ -26,6 +26,7 @@
 		<PasswordField fx:id="contrasenaField" layoutX="120.0" layoutY="120.0" prefWidth="200.0" styleClass="text"/>
 
 		<Button text="Registrarse" layoutX="150.0" layoutY="160.0" onAction="#obtenerDatos" styleClass="save-button"/>
+		<Button text="Back" layoutX="150.0" layoutY="160.0" onAction="#back" styleClass="close-button"/>
 	</VBox>
 	
 </GridPane>

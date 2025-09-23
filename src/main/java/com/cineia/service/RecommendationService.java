@@ -34,7 +34,13 @@ public class RecommendationService {
         double denominator = Math.sqrt(norm1) * Math.sqrt(norm2);
         return denominator == 0 ? 0.0 : dotProduct / denominator;
     }
-
+    
+    /**
+     * Este metodo devulve las peliculaa calificadas por el usuario
+     * @param userId
+     * @param ratings
+     * @return
+     */
     private Map<String, Integer> getUserRatingMap(String userId, List<Rating> ratings) {
         return ratings.stream()
                 .filter(r -> r.getUserId().equals(userId))

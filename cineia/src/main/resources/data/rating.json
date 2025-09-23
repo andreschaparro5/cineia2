@@ -1,1 +1,1 @@
-[{"userId":"0","movieId":"0","estrellas":2},{"userId":"1","movieId":"0","estrellas":3}]
+[{"userId":"0","movieId":"0","stars":4},{"userId":"1","movieId":"0","stars":0},{"userId":"0","movieId":"1","stars":5},{"userId":"2","movieId":"1","stars":3},{"userId":"1","movieId":"1","stars":5}]
