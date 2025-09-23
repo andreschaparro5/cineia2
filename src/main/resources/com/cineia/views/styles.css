@@ -90,6 +90,12 @@
     -fx-background-color: #B8B8B8; /* Verde más oscuro */
 }
 
+.change-button{
+	-fx-background-color: #B2BF11;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
 
 /* Etiqueta de mensaje */
 .message {
@@ -137,6 +143,8 @@
     -fx-padding: 10px 10px;
     -fx-font-family: "Verdana";
 }
+
+
 
 
 

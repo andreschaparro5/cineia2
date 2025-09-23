@@ -20,13 +20,28 @@ import com.cineia.Main;
  */
 public class ReportsPage {
 	@FXML
+	private Text title;
+	
+	@FXML
 	private Label reports;
 	
 	@FXML
-	private Button buton1;
+	private Button button1;
 	
 	@FXML
 	private Button button2;
+	
+	@FXML private void initialize(){
+		if(Main.english){
+			title.setText(Main.bundleEn.getString("menu.reports"));
+			button1.setText(Main.bundleEn.getString("menu.ok"));
+			button2.setText(Main.bundleEn.getString("menu.back"));
+		}else{
+			title.setText(Main.bundleEs.getString("menu.reports"));
+			button1.setText(Main.bundleEs.getString("menu.ok"));
+			button2.setText(Main.bundleEs.getString("menu.back"));
+		}
+	}
 	
 	@FXML protected void show(ActionEvent event){
 		reports.setText(

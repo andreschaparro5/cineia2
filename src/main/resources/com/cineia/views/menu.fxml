@@ -14,11 +14,13 @@
 		
 		<Text text="CineIA" styleClass="title"/>
 		
-		<Button fx:id="button1" text="Manage Movies" onAction="#manageMovies" styleClass="button"/>
-		<Button fx:id="button2" text="Rate Movie" onAction="#rateMovie" styleClass="button"/>
-		<Button fx:id="button3" text="Reports" onAction="#reports" styleClass="button"/>
-		<Button fx:id="button4" text="Get Recommendations" onAction="#getRecommendations" styleClass="button"/>
-		<Button fx:id="button5" text="Settings" onAction="#settings" styleClass="button"/>
+		<Label fx:id="currentUser" text="" styleClass="recommendation"/>
+		
+		<Button fx:id="button1" text="" onAction="#manageMovies" styleClass="button"/>
+		<Button fx:id="button2" text="" onAction="#rateMovie" styleClass="button"/>
+		<Button fx:id="button3" text="" onAction="#reports" styleClass="button"/>
+		<Button fx:id="button4" text="" onAction="#getRecommendations" styleClass="button"/>
+		<Button fx:id="button5" text="" onAction="#settings" styleClass="button"/>
 		<Button fx:id="button6" text="Logout" onAction="#logout" styleClass="close-button"/>
 	</VBox>
 	

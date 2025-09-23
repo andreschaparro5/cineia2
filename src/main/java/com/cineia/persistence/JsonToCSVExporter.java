@@ -27,9 +27,9 @@ public class JsonToCSVExporter {
 
     // Constructor que usa las rutas automáticas
     public JsonToCSVExporter() {
-        this.usersFile = Paths.get("cineia/src/main/resources/data/users.json");
-        this.moviesFile = Paths.get("cineia/src/main/resources/data/movies.json");
-        this.ratingsFile = Paths.get("cineia/src/main/resources/data/rating.json");
+        this.usersFile = Paths.get("src/main/resources/com/cineia/data/users.json");
+        this.moviesFile = Paths.get("src/main/resources/com/cineia/data/movies.json");
+        this.ratingsFile = Paths.get("src/main/resources/com/cineia/data/rating.json");
     }
 
     // Constructor alternativo por si se necesitan rutas personalizadas

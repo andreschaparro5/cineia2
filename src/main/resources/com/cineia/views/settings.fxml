@@ -12,7 +12,7 @@
 
 	<VBox spacing="10">
 		
-		<Text text="Settings" styleClass="title"/>
+		<Text fx:id="title" text="Settings" styleClass="title"/>
 		
 		<Button fx:id="button1" text="Edit my profile" layoutX="150.0" layoutY="160.0" onAction="#editProfile" styleClass="button"/>
 		<Button fx:id="button2" text="Delete my account" layoutX="150.0" layoutY="160.0" onAction="#deleteAccount" styleClass="button"/>

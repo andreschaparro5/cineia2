@@ -20,6 +20,9 @@ import com.cineia.Main;
  */
 public class ManageMoviesPage {
 	@FXML
+	private Text title;
+	
+	@FXML
 	private Button button1;
 	
 	@FXML
@@ -33,6 +36,24 @@ public class ManageMoviesPage {
 	
 	@FXML
 	private Button button5;
+	
+	@FXML private void initialize(){
+		if(Main.english){
+			title.setText(Main.bundleEn.getString("menu.movies"));
+			button1.setText(Main.bundleEn.getString("movie.add"));
+			button2.setText(Main.bundleEn.getString("movie.list"));
+			button3.setText(Main.bundleEn.getString("movie.edit"));
+			button4.setText(Main.bundleEn.getString("movie.delete"));
+			button5.setText(Main.bundleEn.getString("menu.back"));
+		}else{
+			title.setText(Main.bundleEs.getString("menu.movies"));
+			button1.setText(Main.bundleEs.getString("movie.add"));
+			button2.setText(Main.bundleEs.getString("movie.list"));
+			button3.setText(Main.bundleEs.getString("movie.edit"));
+			button4.setText(Main.bundleEs.getString("movie.delete"));
+			button5.setText(Main.bundleEs.getString("menu.back"));
+		}
+	}
 	
 	@FXML protected void addMovie(ActionEvent event){
 		Scene scene = button1.getScene();

@@ -12,24 +12,24 @@
 
 	<VBox spacing="10">
 		
-		<Text text="Add Movie" styleClass="title"/>
+		<Text fx:id="title" text="Add Movie" styleClass="title"/>
 		
-		<Label text="Movie id:" layoutX="50.0" layoutY="80.0"/>
+		<Label fx:id="movieId" text="Movie id:" layoutX="50.0" layoutY="80.0"/>
 		<TextField fx:id="idField" layoutX="120.0" layoutY="80.0" prefWidth="200.0" styleClass="text"/>
 		
-		<Label text="Title: " layoutX="50.0" layoutY="80.0"/>
+		<Label fx:id="titleLabel" text="Title: " layoutX="50.0" layoutY="80.0"/>
 		<TextField fx:id="titleField" layoutX="120.0" layoutY="80.0" prefWidth="200.0" styleClass="text"/>
 		
-		<Label text="Genre: " layoutX="50.0" layoutY="80.0"/>
+		<Label fx:id="genreLabel" text="Genre: " layoutX="50.0" layoutY="80.0"/>
 		<TextField fx:id="genreField" layoutX="120.0" layoutY="80.0" prefWidth="200.0" styleClass="text"/>
 		
-		<Label text="Year: " layoutX="50.0" layoutY="80.0"/>
+		<Label fx:id="yearLabel" text="Year: " layoutX="50.0" layoutY="80.0"/>
 		<TextField fx:id="yearField" layoutX="120.0" layoutY="80.0" prefWidth="200.0" styleClass="text"/>
 		
-		<Label text="Director: " layoutX="50.0" layoutY="80.0"/>
+		<Label fx:id="directorLabel" text="Director: " layoutX="50.0" layoutY="80.0"/>
 		<TextField fx:id="directorField" layoutX="120.0" layoutY="80.0" prefWidth="200.0" styleClass="text"/>
 		
-		<Label text="Duration: " layoutX="50.0" layoutY="80.0"/>
+		<Label fx:id="durationLabel" text="Duration: " layoutX="50.0" layoutY="80.0"/>
 		<TextField fx:id="durationField" layoutX="120.0" layoutY="80.0" prefWidth="200.0" styleClass="text"/>
 
 		<Label fx:id="messageErrorField" layoutX="120.0" layoutY="80.0" styleClass="message-error"/>

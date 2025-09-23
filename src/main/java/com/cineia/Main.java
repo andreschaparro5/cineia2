@@ -43,6 +43,21 @@ public class Main extends Application {
      */
     public static AuthService authService;
     
+    /**
+     * Global atribute english, Change the Language
+     * */
+    public static boolean english;
+    
+    /**
+     * Global atribute bundleEs
+     * */
+    public static ResourceBundle bundleEs;
+	
+	/**
+	 * Global atribute bundleEn
+	 * */
+	public static ResourceBundle bundleEn;
+    
     /** 
      * Path to the users JSON file.
      */
@@ -74,6 +89,8 @@ public class Main extends Application {
             throw new IOException("FXML file not found");
         }
         
+        config();
+        
         // Loading the FXML
         Parent root = FXMLLoader.load(fxmlUrl);
         
@@ -81,7 +98,7 @@ public class Main extends Application {
         Scene scene = new Scene(root, 800, 600);
         scene.getStylesheets().add(getClass().getResource("views/styles.css").toExternalForm());
         
-        config();
+        
         
         // Configure the stage (window)
         stage.setTitle("Cineia");
@@ -94,6 +111,19 @@ public class Main extends Application {
      * creating instances of data access objects and controllers.
      */
     public void config() {
+		try{
+			Locale localeEs = new Locale("es");
+			Locale localeEn = new Locale("en");
+		
+			Main.bundleEs = ResourceBundle.getBundle("com.cineia.i18n.messages", localeEs);
+			Main.bundleEn = ResourceBundle.getBundle("com.cineia.i18n.messages", localeEn);
+        
+			Main.english = true;
+		}catch(Exception e){
+			System.out.println(e.getMessage());
+		}
+		
+		
         try {
             this.USERS_FILE = Path.of("src/main/resources/com/cineia/data/users.json");
             this.MOVIES_FILE = Path.of("src/main/resources/com/cineia/data/movies.json");

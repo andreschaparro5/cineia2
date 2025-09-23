@@ -12,7 +12,7 @@
 
 	<VBox spacing="10">
 		
-		<Text text="Reporte" styleClass="title"/>
+		<Text fx:id="title" text="Reporte" styleClass="title"/>
 		
 		<Button fx:id="button1" text="Show" layoutX="150.0" layoutY="160.0" onAction="#show" styleClass="save-button"/>
 		

@@ -12,9 +12,9 @@
 
 	<VBox spacing="10">
 		
-		<Text text="Delete Movie" styleClass="title"/>
+		<Text fx:id="title" text="Delete Movie" styleClass="title"/>
 		
-		<Label text="Movie Id:" layoutX="50.0" layoutY="80.0"/>
+		<Label fx:id="movieIdLabel" text="Movie Id:" layoutX="50.0" layoutY="80.0"/>
 		<TextField fx:id="idField" layoutX="120.0" layoutY="80.0" prefWidth="200.0" styleClass="text"/>
 		
 		<Label fx:id="messageErrorField" text="" layoutX="50.0" layoutY="120.0" styleClass="message-error"/>

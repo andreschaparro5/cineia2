@@ -14,9 +14,10 @@
 		
 		<Text text="CineIA" styleClass="title"/>
 		
-		<Button fx:id="button1" text="Login" onAction="#login" styleClass="button"/>
-		<Button fx:id="button2" text="Register" onAction="#register" styleClass="button"/>
-		<Button fx:id="button3" text="Exit" onAction="#exit" styleClass="close-button"/>
+		<Button fx:id="button1" text="" onAction="#login" styleClass="button"/>
+		<Button fx:id="button2" text="" onAction="#register" styleClass="button"/>
+		<Button fx:id="button3" text="" onAction="#change" styleClass="change-button"/>
+		<Button fx:id="button4" text="" onAction="#exit" styleClass="close-button"/>
 	</VBox>
 	
 </GridPane>

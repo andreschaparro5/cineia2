@@ -11,25 +11,25 @@
 	xmlns:fx="http://javafx.com/fxml" alignment="CENTER" hgap="15" vgap="25">
 
 	<VBox spacing="10">
-		<Text text="Edit profile" styleClass="title"/>
+		<Text fx:id="title" text="Edit profile" styleClass="title"/>
 		
-		<Label text="Old Id:" layoutX="50.0" layoutY="80.0"/>
+		<Label fx:id="oldIdLabel" text="Old Id:" layoutX="50.0" layoutY="80.0"/>
 		<TextField fx:id="oldIdField" layoutX="120.0" layoutY="80.0" prefWidth="200.0" styleClass="text"/>
 		<Label fx:id="messageErrorOldIdField" text="" layoutX="50.0" layoutY="120.0" styleClass="message-error"/>
 		
-		<Label text="New Id:" layoutX="50.0" layoutY="80.0"/>
+		<Label fx:id="newIdLabel" text="New Id:" layoutX="50.0" layoutY="80.0"/>
 		<TextField fx:id="newIdField" layoutX="120.0" layoutY="80.0" prefWidth="200.0" styleClass="text"/>
 		<Label fx:id="messageErrorNewIdField" text="" layoutX="50.0" layoutY="120.0" styleClass="message-error"/>
 		
-		<Label text="Name:" layoutX="50.0" layoutY="80.0"/>
+		<Label fx:id="nameLabel" text="Name:" layoutX="50.0" layoutY="80.0"/>
 		<TextField fx:id="nombreField" layoutX="120.0" layoutY="80.0" prefWidth="200.0" styleClass="text"/>
 		<Label fx:id="messageErrorNombreField" text="" layoutX="50.0" layoutY="120.0" styleClass="message-error"/>
 		
-		<Label text="Email:" layoutX="50.0" layoutY="80.0"/>
+		<Label fx:id="emailLabel" text="Email:" layoutX="50.0" layoutY="80.0"/>
 		<TextField fx:id="correoField" layoutX="120.0" layoutY="80.0" prefWidth="200.0" styleClass="text"/>
 		<Label fx:id="messageErrorCorreoField" text="" layoutX="50.0" layoutY="120.0" styleClass="message-error"/>
 		
-		<Label text="Password:" layoutX="50.0" layoutY="120.0"/>
+		<Label fx:id="passwordLabel" text="Password:" layoutX="50.0" layoutY="120.0"/>
 		<PasswordField fx:id="contrasenaField" layoutX="120.0" layoutY="120.0" prefWidth="200.0" styleClass="text"/>
 		<Label fx:id="messageErrorContrasenaField" text="" layoutX="50.0" layoutY="120.0" styleClass="message-error"/>
 		

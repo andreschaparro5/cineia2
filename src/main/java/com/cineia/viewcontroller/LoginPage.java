@@ -23,7 +23,13 @@ import com.cineia.Main;
 public class LoginPage {
 	
 	@FXML
+	private Text title;
+	
+	@FXML
 	private TextField idField;
+	
+	@FXML
+	private Label passwordLabel;
 	
 	@FXML
 	private PasswordField contrasenaField;
@@ -31,8 +37,28 @@ public class LoginPage {
 	@FXML
 	private Label messageErrorField;
 	
+	@FXML
+	private Button button1;
+	
+	@FXML
+	private Button button2;
+	
 	private String id;
 	private String password;
+	
+	@FXML private void initialize(){
+		if(Main.english){
+			title.setText(Main.bundleEn.getString("auth.login"));
+			passwordLabel.setText(Main.bundleEn.getString("auth.password"));
+			button1.setText(Main.bundleEn.getString("auth.login"));
+			button2.setText(Main.bundleEn.getString("menu.back"));
+		}else{
+			title.setText(Main.bundleEs.getString("auth.login"));
+			passwordLabel.setText(Main.bundleEs.getString("auth.password"));
+			button1.setText(Main.bundleEs.getString("auth.login"));
+			button2.setText(Main.bundleEs.getString("menu.back"));
+		}
+	}
 	
 	@FXML protected void obtenerDatos(ActionEvent event){
 		
@@ -44,7 +70,9 @@ public class LoginPage {
 		String message = Main.authCtrl.login(credenciales);
 		
 		if(message == null){
-			messageErrorField.setText("Id o Contraseña Invalidos"); //Se añadio label por si escribe credenciales invalidas
+			messageErrorField.setText(
+				Main.english ? Main.bundleEn.getString("validation.id") : Main.bundleEs.getString("validation.id")
+			);
 			return;
 		}else{
 			messageErrorField.setText("");
@@ -56,7 +84,7 @@ public class LoginPage {
 			Parent appPage = FXMLLoader.load(getClass().getResource("/com/cineia/views/menu.fxml"));
 			scene.setRoot(appPage);
 		}catch(IOException e){
-			System.out.println("No se pudo leer el menu en LoginPage, en: /com/cineia/views/menu.fxml");
+			System.out.println(e.getMessage());
 		}
 	}
 
@@ -67,7 +95,7 @@ public class LoginPage {
 			Parent appPage = FXMLLoader.load(getClass().getResource("/com/cineia/views/main-view.fxml"));
 			scene.setRoot(appPage);
 		}catch(IOException e){
-			System.out.println("No se pudo leer el menu en LoginPage, en: /com/cineia/views/main-view.fxml");
+			System.out.println(e.getMessage());
 		}
 	}
 

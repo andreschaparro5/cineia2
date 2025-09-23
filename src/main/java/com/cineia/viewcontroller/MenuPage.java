@@ -33,6 +33,29 @@ public class MenuPage {
 	@FXML
 	private Button button6;
 	
+	@FXML
+	private Label currentUser;
+	
+	@FXML private void initialize(){
+		if(Main.english){
+			currentUser.setText(Main.bundleEn.getString("user")+Main.authService.getCurrentUser().getName());
+			button1.setText(Main.bundleEn.getString("menu.movies"));
+			button2.setText(Main.bundleEn.getString("menu.rate"));
+			button3.setText(Main.bundleEn.getString("menu.reports"));
+			button4.setText(Main.bundleEn.getString("menu.recommend"));
+			button5.setText(Main.bundleEn.getString("menu.settings"));
+			button6.setText(Main.bundleEn.getString("menu.logout"));
+		}else{
+			currentUser.setText(Main.bundleEs.getString("user")+Main.authService.getCurrentUser().getName());
+			button1.setText(Main.bundleEs.getString("menu.movies"));
+			button2.setText(Main.bundleEs.getString("menu.rate"));
+			button3.setText(Main.bundleEs.getString("menu.reports"));
+			button4.setText(Main.bundleEs.getString("menu.recommend"));
+			button5.setText(Main.bundleEs.getString("menu.settings"));
+			button6.setText(Main.bundleEs.getString("menu.logout"));
+		}
+	}
+	
 	@FXML protected void manageMovies(ActionEvent event){
 		Scene scene = button1.getScene();
 		

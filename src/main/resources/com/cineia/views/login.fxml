@@ -12,17 +12,17 @@
 
 	<VBox spacing="10">
 		
-		<Text text="Login" styleClass="title"/>
+		<Text fx:id="title" text="Login" styleClass="title"/>
 		
-		<Label text="Id:" layoutX="50.0" layoutY="80.0"/>
+		<Label fx:id="idLabel" text="Id:" layoutX="50.0" layoutY="80.0"/>
 		<TextField fx:id="idField" layoutX="120.0" layoutY="80.0" prefWidth="200.0" styleClass="text"/>
 
-		<Label text="Contraseña:" layoutX="50.0" layoutY="120.0"/>
+		<Label fx:id="passwordLabel" text="" layoutX="50.0" layoutY="120.0"/>
 		<PasswordField fx:id="contrasenaField" layoutX="120.0" layoutY="120.0" prefWidth="200.0" styleClass="text"/>
 
 		<Label fx:id="messageErrorField" text="" layoutX="50.0" layoutY="120.0" styleClass="message-error"/>
-		<Button text="Iniciar sesión" layoutX="150.0" layoutY="160.0" onAction="#obtenerDatos" styleClass="save-button"/>
-		<Button text="Atras" onAction="#back" styleClass="close-button"/>
+		<Button fx:id="button1" text="" layoutX="150.0" layoutY="160.0" onAction="#obtenerDatos" styleClass="save-button"/>
+		<Button fx:id="button2" text="" onAction="#back" styleClass="close-button"/>
 	</VBox>
 	
 </GridPane>

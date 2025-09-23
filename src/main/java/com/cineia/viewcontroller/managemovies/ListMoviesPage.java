@@ -17,6 +17,9 @@ import com.cineia.Main;
 
 public class ListMoviesPage {
 	@FXML
+	private Text title;
+	
+	@FXML
 	private Label listMovies;
 	
 	@FXML
@@ -25,6 +28,18 @@ public class ListMoviesPage {
 	@FXML
 	private Button button2;
 
+	
+	@FXML private void initialize(){
+		if(Main.english){
+			title.setText(Main.bundleEn.getString("movie.list"));
+			button1.setText(Main.bundleEn.getString("menu.ok"));
+			button2.setText(Main.bundleEn.getString("menu.back"));
+		}else{
+			title.setText(Main.bundleEs.getString("movie.list"));
+			button1.setText(Main.bundleEs.getString("menu.ok"));
+			button2.setText(Main.bundleEs.getString("menu.back"));
+		}
+	}
 	
 	@FXML protected void show(ActionEvent event){
 		listMovies.setText(Main.appCtrl.getMovies());

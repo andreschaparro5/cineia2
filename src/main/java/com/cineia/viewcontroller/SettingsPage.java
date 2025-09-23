@@ -19,6 +19,8 @@ import com.cineia.Main;
  * Controlador para la vista principal de la aplicación
  */
 public class SettingsPage {
+	@FXML
+	private Text title;
 	
 	@FXML
 	private Button button1;
@@ -28,6 +30,20 @@ public class SettingsPage {
 	
 	@FXML
 	private Button button3;
+	
+	@FXML private void initialize(){
+		if(Main.english){
+			title.setText(Main.bundleEn.getString("menu.settings"));
+			button1.setText(Main.bundleEn.getString("settings.edit.profile"));
+			button2.setText(Main.bundleEn.getString("settings.delete.account"));
+			button3.setText(Main.bundleEn.getString("menu.back"));
+		}else{
+			title.setText(Main.bundleEs.getString("menu.settings"));
+			button1.setText(Main.bundleEs.getString("settings.edit.profile"));
+			button2.setText(Main.bundleEs.getString("settings.delete.account"));
+			button3.setText(Main.bundleEs.getString("menu.back"));
+		}
+	}
 	
 	@FXML protected void editProfile(ActionEvent event){
 		Scene scene = button1.getScene();
@@ -60,7 +76,7 @@ public class SettingsPage {
 			Parent appPage = FXMLLoader.load(getClass().getResource("/com/cineia/views/menu.fxml"));
 			scene.setRoot(appPage);
 		}catch(IOException e){
-			System.out.println("No se pudo leer el menu en SettingsPage, en: /com/cineia/views/menu.fxml");
+			System.out.println(e.getMessage());
 		}
 	}
 }
