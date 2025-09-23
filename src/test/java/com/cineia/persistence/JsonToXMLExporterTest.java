@@ -25,9 +25,9 @@ public class JsonToXMLExporterTest {
     
     @BeforeEach
     void setUp() throws IOException {
-        testUsersFile = Paths.get("test/java/com/cineia/persistence/data/users_xml_test.json");
-        testMoviesFile = Paths.get("test/java/com/cineia/persistence/data/movies_xml_test.json");
-        testRatingsFile = Paths.get("test/java/com/cineia/persistence/data/ratings_xml_test.json");
+        testUsersFile = Paths.get("src/test/java/com/cineia/persistence/data/users_xml_test.json");
+        testMoviesFile = Paths.get("src/test/java/com/cineia/persistence/data/movies_xml_test.json");
+        testRatingsFile = Paths.get("src/test/java/com/cineia/persistence/data/ratings_xml_test.json");
         
         Files.createDirectories(testUsersFile.getParent());
         exporter = new JsonToXMLExporter(testUsersFile, testMoviesFile, testRatingsFile);

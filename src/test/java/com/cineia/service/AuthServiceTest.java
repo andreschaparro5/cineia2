@@ -14,22 +14,22 @@ import java.nio.file.Path;
 
 public class AuthServiceTest {
     JsonDAO jsonDAO = new JsonDAO(
-        Path.of("test/java/com/cineia/service/data/users.json"), 
-        Path.of("test/java/com/cineia/service/data/movies.json"), 
-        Path.of("test/java/com/cineia/service/data/rating.json")
+        Path.of("src/test/java/com/cineia/service/data/users.json"), 
+        Path.of("src/test/java/com/cineia/service/data/movies.json"), 
+        Path.of("src/test/java/com/cineia/service/data/rating.json")
     );
     AuthService authService = new AuthService(jsonDAO);
     
     @BeforeEach
     void setup() {
         JsonDAO jsonDAO = new JsonDAO(
-            Path.of("test/java/com/cineia/service/data/users.json"), 
-            Path.of("test/java/com/cineia/service/data/movies.json"), 
-            Path.of("test/java/com/cineia/service/data/rating.json")
+            Path.of("src/test/java/com/cineia/service/data/users.json"), 
+            Path.of("src/test/java/com/cineia/service/data/movies.json"), 
+            Path.of("src/test/java/com/cineia/service/data/rating.json")
         );
         AuthService authService = new AuthService(jsonDAO);
         try {
-            FileWriter w = new FileWriter(new File("test/java/com/cineia/service/data/users.json"));
+            FileWriter w = new FileWriter(new File("src/test/java/com/cineia/service/data/users.json"));
             w.write("");
             w.close();
         } catch (IOException e) {

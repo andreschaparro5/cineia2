@@ -27,10 +27,10 @@ public class JsonToCSVExporterTest {
     @BeforeEach
     void setUp() throws IOException {
         // Crear archivos JSON de prueba
-        testUsersFile = Paths.get("test/java/com/cineia/persistence/data/users_test.json");
-        testMoviesFile = Paths.get("test/java/com/cineia/persistence/data/movies_test.json");
-        testRatingsFile = Paths.get("test/java/com/cineia/persistence/data/ratings_test.json");
-        testOutputDir = Paths.get("test/java/com/cineia/persistence/export");
+        testUsersFile = Paths.get("src/test/java/com/cineia/persistence/data/users_test.json");
+        testMoviesFile = Paths.get("src/test/java/com/cineia/persistence/data/movies_test.json");
+        testRatingsFile = Paths.get("src/test/java/com/cineia/persistence/data/ratings_test.json");
+        testOutputDir = Paths.get("src/test/java/com/cineia/persistence/export");
         
         // Crear directorios
         Files.createDirectories(testUsersFile.getParent());
