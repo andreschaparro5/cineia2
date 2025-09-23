@@ -11,7 +11,8 @@ import java.util.*;
 import java.nio.file.Path;
 
 import com.cineia.service.*;
-import com.cineia.controller.*;
+import com.cineia.controller.AppController;
+import com.cineia.controller.AuthController;
 import com.cineia.persistence.*;
 
 public class Main extends Application {

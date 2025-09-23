@@ -175,6 +175,7 @@ public class AppController {
     }
 
     public String showRecommendations(User user) {
+        loadData();
         Map<String, Double> recommendations = recommendationService.getRecommendations(
             user.getId(), ratings, 10);
         

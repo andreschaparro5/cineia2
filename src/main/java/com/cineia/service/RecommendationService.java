@@ -41,7 +41,7 @@ public class RecommendationService {
      * @param ratings
      * @return
      */
-    private Map<String, Integer> getUserRatingMap(String userId, List<Rating> ratings) {
+    public Map<String, Integer> getUserRatingMap(String userId, List<Rating> ratings) {
         return ratings.stream()
                 .filter(r -> r.getUserId().equals(userId))
                 .collect(Collectors.toMap(Rating::getMovieId, Rating::getStars));
@@ -51,6 +51,7 @@ public class RecommendationService {
                                                  List<Rating> ratings, 
                                                  int topN) {
         Map<String, Double> predictions = new HashMap<>();
+
         
         // Obtener todas las películas existentes
         Set<String> allMovies = ratings.stream()
@@ -59,6 +60,8 @@ public class RecommendationService {
         
         // Obtener películas que el usuario objetivo ya ha calificado
         Set<String> seenMovies = getUserRatingMap(targetUserId, ratings).keySet();
+        System.out.println("Seen movies: " + seenMovies);
+        System.out.println("All movies: " + allMovies);
         
         // Obtener películas no vistas
         Set<String> unseenMovies = new HashSet<>(allMovies);
@@ -83,6 +86,7 @@ public class RecommendationService {
             }
         }
         
+        System.out.println("userSimilarities: " + userSimilarities);
         // Para cada película no vista, predecir la calificación
         for (String movieId : unseenMovies) {
             double numerator = 0.0;
