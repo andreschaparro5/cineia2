@@ -35,7 +35,6 @@ public class LoginPage {
 	private String password;
 	
 	@FXML protected void obtenerDatos(ActionEvent event){
-		System.out.println("Todo hasta qui esta funcionando bien - LoginPage: 33 -");
 		
 		id = idField.getText();
 		password = contrasenaField.getText();

@@ -15,19 +15,25 @@
 		
 		<Label text="Old Id:" layoutX="50.0" layoutY="80.0"/>
 		<TextField fx:id="oldIdField" layoutX="120.0" layoutY="80.0" prefWidth="200.0" styleClass="text"/>
+		<Label fx:id="messageErrorOldIdField" text="" layoutX="50.0" layoutY="120.0" styleClass="message-error"/>
 		
 		<Label text="New Id:" layoutX="50.0" layoutY="80.0"/>
 		<TextField fx:id="newIdField" layoutX="120.0" layoutY="80.0" prefWidth="200.0" styleClass="text"/>
+		<Label fx:id="messageErrorNewIdField" text="" layoutX="50.0" layoutY="120.0" styleClass="message-error"/>
 		
 		<Label text="Name:" layoutX="50.0" layoutY="80.0"/>
 		<TextField fx:id="nombreField" layoutX="120.0" layoutY="80.0" prefWidth="200.0" styleClass="text"/>
+		<Label fx:id="messageErrorNombreField" text="" layoutX="50.0" layoutY="120.0" styleClass="message-error"/>
 		
 		<Label text="Email:" layoutX="50.0" layoutY="80.0"/>
 		<TextField fx:id="correoField" layoutX="120.0" layoutY="80.0" prefWidth="200.0" styleClass="text"/>
+		<Label fx:id="messageErrorCorreoField" text="" layoutX="50.0" layoutY="120.0" styleClass="message-error"/>
 		
 		<Label text="Password:" layoutX="50.0" layoutY="120.0"/>
 		<PasswordField fx:id="contrasenaField" layoutX="120.0" layoutY="120.0" prefWidth="200.0" styleClass="text"/>
-
+		<Label fx:id="messageErrorContrasenaField" text="" layoutX="50.0" layoutY="120.0" styleClass="message-error"/>
+		
+		<Label fx:id="messageErrorField" text="" layoutX="50.0" layoutY="120.0" styleClass="message-error"/>
 		<Button fx:id="button1" text="Update" layoutX="150.0" layoutY="160.0" onAction="#editProfile" styleClass="save-button"/>
 		<Button fx:id="button2" text="Back" layoutX="150.0" layoutY="160.0" onAction="#back" styleClass="close-button"/>
 	</VBox>

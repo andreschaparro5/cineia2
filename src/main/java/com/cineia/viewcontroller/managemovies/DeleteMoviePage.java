@@ -28,12 +28,15 @@ public class DeleteMoviePage {
 	@FXML
 	private TextField idField;
 	
+	@FXML
+	private Label messageErrorField;
+	
 	@FXML protected void deleteMovie(ActionEvent event){
 		Scene scene = button1.getScene();
 		
-		Main.appCtrl.deleteMovie(
-			idField.getText()
-		);
+		if(!Main.appCtrl.deleteMovie(idField.getText())){
+			messageErrorField.setText("No se pudo borrar la pelicula");
+		}
 		
 		try{
 			Parent appPage = FXMLLoader.load(getClass().getResource("/com/cineia/views/manage-movies.fxml"));

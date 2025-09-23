@@ -14,6 +14,7 @@ import java.time.*;
 import java.time.format.*;
 
 import com.cineia.Main;
+import com.cineia.utils.Validations;
 
 /**
  * Controlador para la vista principal de la aplicación
@@ -43,16 +44,42 @@ public class EditMoviePage {
 	@FXML
 	private TextField durationField;
 	
+	@FXML
+	private Label messageErrorField;
+	
 	@FXML protected void editMovie(ActionEvent event){
+		String id = idField.getText();
+		String title = titleField.getText();
+		String genre = genreField.getText();
+		String year = yearField.getText();
+		String director = directorField.getText();
+		String duration = durationField.getText();
+		
+		String[] entradas = {id, title, genre, year, director, duration};
+		if(!(Validations.areInputsValid(entradas))) {
+			messageErrorField.setText("Todos los campos son obligatorios");
+			return;
+		}
+
+		if(!(Validations.isValidYear(year))) {
+			messageErrorField.setText("Año invalido");
+			return;
+		}
+
+		if(!(Validations.isValidDuration(duration))) {
+			messageErrorField.setText("Duracion invalida");
+			return;
+		}
+		
 		Scene scene = button1.getScene();
 		
 		Main.appCtrl.editMovie(
-			idField.getText(),
-			titleField.getText(),
-			genreField.getText(),
-			yearField.getText(),
-			directorField.getText(),
-			durationField.getText()
+			id,
+			title,
+			genre,
+			year,
+			director,
+			duration
 		);
 		
 		try{

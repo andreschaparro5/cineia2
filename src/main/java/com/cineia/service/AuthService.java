@@ -7,17 +7,36 @@ import com.cineia.utils.Validations;
 import java.util.List;
 import java.util.Optional;
 
+/**
+ * Service class responsible for user authentication and account management.
+ * Provides functionalities such as registration, login, account deletion,
+ * updating user information, and session handling.
+ */
 public class AuthService {
     private final JsonDAO dao;
     private User currentUser;
 
+    /**
+     * Constructs an {@code AuthService} with a specified DAO.
+     *
+     * @param dao the data access object used for persistence
+     */
     public AuthService(JsonDAO dao) {
         this.dao = dao;
     }
 
+    /**
+     * Registers a new user if the ID and email are unique and valid.
+     *
+     * @param id       unique identifier of the user
+     * @param name     name of the user
+     * @param email    email of the user
+     * @param password password of the user
+     * @return {@code true} if the registration is successful; {@code false} otherwise
+     */
     public boolean registerUser(String id, String name, String email, String password) {
         List<User> users = dao.loadUsers();
-        
+
         if (users.stream().anyMatch(u -> u.getId().equals(id))) {
             return false;
         }
@@ -36,6 +55,13 @@ public class AuthService {
         return true;
     }
 
+    /**
+     * Attempts to log in a user with the given credentials.
+     *
+     * @param id       user ID
+     * @param password user password
+     * @return {@code true} if login is successful; {@code false} otherwise
+     */
     public boolean login(String id, String password) {
         List<User> users = dao.loadUsers();
         Optional<User> userOpt = users.stream()
@@ -49,6 +75,13 @@ public class AuthService {
         return false;
     }
 
+    /**
+     * Deletes a user account if credentials are correct.
+     *
+     * @param id       user ID
+     * @param password user password
+     * @return {@code true} if the account was deleted; {@code false} otherwise
+     */
     public boolean deleteAccount(String id, String password) {
         List<User> users = dao.loadUsers();
         Optional<User> userOpt = users.stream()
@@ -64,6 +97,16 @@ public class AuthService {
         return false;
     }
 
+    /**
+     * Updates user information if the provided data is valid and not duplicated.
+     *
+     * @param currentId   the current user ID
+     * @param newId       the new user ID
+     * @param newName     the new name
+     * @param newEmail    the new email
+     * @param newPassword the new password
+     * @return {@code true} if the update is successful; {@code false} otherwise
+     */
     public boolean updateUser(String currentId, String newId, String newName, String newEmail, String newPassword) {
         List<User> users = dao.loadUsers();
         Optional<User> userOpt = users.stream()
@@ -72,51 +115,70 @@ public class AuthService {
 
         if (userOpt.isPresent()) {
             User user = userOpt.get();
-            
-            // Verificar si el nuevo ID ya existe (si es diferente al actual)
+
+            // Check if new ID already exists (if different from current)
             if (!currentId.equals(newId) && users.stream().anyMatch(u -> u.getId().equals(newId))) {
                 return false;
             }
-            
-            // Verificar si el nuevo correo ya existe (si es diferente al actual)
+
+            // Check if new email already exists (if different from current)
             if (!user.getEmail().equals(newEmail) && users.stream().anyMatch(u -> u.getEmail().equals(newEmail))) {
                 return false;
             }
-            
-            // Validar el formato del correo
+
+            // Validate email format
             if (!Validations.isValidEmail(newEmail)) {
                 return false;
             }
-            
-            // Actualizar la información
+
+            // Update user information
             user.setId(newId);
             user.setName(newName);
             user.setEmail(newEmail);
             user.setPassword(newPassword);
-            
-            // Guardar cambios
+
+            // Save changes
             dao.saveUsers(users);
-            
-            // Actualizar usuario actual si es el mismo
+
+            // Update current user if it is the same
             if (currentUser != null && currentUser.getId().equals(currentId)) {
                 currentUser = user;
             }
-            
+
             return true;
         }
         return false;
     }
 
+    /**
+     * Returns the currently logged-in user.
+     *
+     * @return the current {@code User}, or {@code null} if no user is logged in
+     */
     public User getCurrentUser() {
         return currentUser;
     }
 
+    /**
+     * Logs out the current user by clearing the session.
+     */
     public void logout() {
         currentUser = null;
     }
 
+    /**
+     * Checks if a user exists by ID.
+     *
+     * @param id user ID
+     * @return {@code true} if the user exists; {@code false} otherwise
+     */
     public boolean userExists(String id) {
         List<User> users = dao.loadUsers();
         return users.stream().anyMatch(u -> u.getId().equals(id));
     }
 }
+
+
+
+
+

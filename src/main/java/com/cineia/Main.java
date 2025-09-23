@@ -14,69 +14,109 @@ import com.cineia.service.*;
 import com.cineia.controller.*;
 import com.cineia.persistence.*;
 
+/**
+ * The Main class serves as the entry point for the Cineia application.
+ * It extends the JavaFX Application class and is responsible for 
+ * initializing the application, loading the main user interface, 
+ * and configuring necessary services and data access objects.
+ */
 public class Main extends Application {
-	public static JsonDAO dao;
-	public static AppController appCtrl;
-	public static AuthController authCtrl;
-	public static AuthService authService;
-	
-	private Path USERS_FILE;
-	private Path MOVIES_FILE;
-	private Path RATINGS_FILE;
+    
+    /** 
+     * The JsonDAO instance used for data access operations.
+     */
+    public static JsonDAO dao;
+    
+    /** 
+     * The AppController instance that manages application logic.
+     */
+    public static AppController appCtrl;
+    
+    /** 
+     * The AuthController instance that handles user authentication.
+     */
+    public static AuthController authCtrl;
+    
+    /** 
+     * The AuthService instance that provides authentication services.
+     */
+    public static AuthService authService;
+    
+    /** 
+     * Path to the users JSON file.
+     */
+    private Path USERS_FILE;
+    
+    /** 
+     * Path to the movies JSON file.
+     */
+    private Path MOVIES_FILE;
+    
+    /** 
+     * Path to the ratings JSON file.
+     */
+    private Path RATINGS_FILE;
 
-	@Override
-	public void start(Stage stage) throws IOException {
-		final URL fxmlUrl = getClass().getResource("views/main-view.fxml");
-		
-		if (fxmlUrl == null) {
-			System.err.println("No se pudo encontrar el archivo FXML");
-			System.err.println("Buscando en: views/main-view.fxml");
-			throw new IOException("Archivo FXML no encontrado");
-		}
-		
-		System.out.println("Archivo FXML encontrado: " + fxmlUrl);
-		
-		// Cargando el fxml
-		Parent root = FXMLLoader.load(fxmlUrl);
+    /**
+     * The main entry point for the JavaFX application.
+     * This method initializes the primary stage and loads the FXML layout.
+     *
+     * @param stage the primary stage for this application
+     * @throws IOException if the FXML file cannot be found or loaded
+     */
+    @Override
+    public void start(Stage stage) throws IOException {
+        final URL fxmlUrl = getClass().getResource("views/main-view.fxml");
         
-		// Configurar la escena
-		Scene scene = new Scene(root, 800, 600);
-		scene.getStylesheets().add(getClass().getResource("views/styles.css").toExternalForm());
-		
-		config();
-		
-		// Configurar el escenario (ventana)
-		stage.setTitle("Cineia");
-		stage.setScene(scene);
-		stage.show();
-	}
-	
-	public void config(){
-		try{
-			this.USERS_FILE = Path.of("cineia/src/main/resources/data/users.json");
-			this.MOVIES_FILE = Path.of("cineia/src/main/resources/data/movies.json");
-			this.RATINGS_FILE = Path.of("cineia/src/main/resources/data/rating.json");
-		} catch(Exception e){
-			System.out.println("No se pudo leer los json: "+e.getMessage());
-		}
-		if((this.USERS_FILE != null) && (this.MOVIES_FILE != null) && (this.RATINGS_FILE != null)){
-			System.out.println("Se leyeron los json satisfcatoriamente en: cineia/src/main/resources/data/");
-		}
-		
-		
-		
-		dao = new JsonDAO(USERS_FILE, MOVIES_FILE, RATINGS_FILE);
-		authService = new AuthService(dao);
-		authCtrl = new AuthController(authService);
-		appCtrl = new AppController(dao);
-	}
+        if (fxmlUrl == null) {
+            System.err.println("The FXML file could not be found");
+            throw new IOException("FXML file not found");
+        }
+        
+        // Loading the FXML
+        Parent root = FXMLLoader.load(fxmlUrl);
+        
+        // Configure the scene
+        Scene scene = new Scene(root, 800, 600);
+        scene.getStylesheets().add(getClass().getResource("views/styles.css").toExternalForm());
+        
+        config();
+        
+        // Configure the stage (window)
+        stage.setTitle("Cineia");
+        stage.setScene(scene);
+        stage.show();
+    }
+    
+    /**
+     * Configures the application by initializing file paths and 
+     * creating instances of data access objects and controllers.
+     */
+    public void config() {
+        try {
+            this.USERS_FILE = Path.of("src/main/resources/com/cineia/data/users.json");
+            this.MOVIES_FILE = Path.of("src/main/resources/com/cineia/data/movies.json");
+            this.RATINGS_FILE = Path.of("src/main/resources/com/cineia/data/rating.json");
+        } catch (Exception e) {
+            System.out.println("No se pudo leer los json: " + e.getMessage());
+        }
+        
+        if ((this.USERS_FILE != null) && (this.MOVIES_FILE != null) && (this.RATINGS_FILE != null)) {
+            System.out.println("Se leyeron los json satisfcatoriamente en: cineia/src/main/resources/data/");
+        }
+        
+        dao = new JsonDAO(USERS_FILE, MOVIES_FILE, RATINGS_FILE);
+        authService = new AuthService(dao);
+        authCtrl = new AuthController(authService);
+        appCtrl = new AppController(dao);
+    }
 
-	public static void main(String[] args) {
-		launch(args);
-	}
+    /**
+     * The main method that launches the JavaFX application.
+     *
+     * @param args command line arguments passed to the application
+     */
+    public static void main(String[] args) {
+        launch(args);
+    }
 }
-
-
-
-
-

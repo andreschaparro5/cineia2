@@ -32,6 +32,7 @@
 		<Label text="Duration: " layoutX="50.0" layoutY="80.0"/>
 		<TextField fx:id="durationField" layoutX="120.0" layoutY="80.0" prefWidth="200.0" styleClass="text"/>
 		
+		<Label fx:id="messageErrorField" layoutX="120.0" layoutY="80.0" styleClass="message-error"/>
 		<Button fx:id="button1" text="Ok" layoutX="150.0" layoutY="160.0" onAction="#editMovie" styleClass="save-button"/>
 		
 		<Button fx:id="button2" text="Back" layoutX="150.0" layoutY="160.0" onAction="#back" styleClass="close-button"/>

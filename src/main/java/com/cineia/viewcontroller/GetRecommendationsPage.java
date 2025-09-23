@@ -29,8 +29,9 @@ public class GetRecommendationsPage {
 	private Button button2;
 	
 	@FXML protected void show(ActionEvent event){
-		listRecommendations.setText(Main.appCtrl.showRecommendations(
-			Main.authCtrl.getAuthService().getCurrentUser() //Cambiar appCtrl.getAuthService() por authCtrl
+		listRecommendations.setText(
+			Main.appCtrl.showRecommendations(
+				Main.authCtrl.getAuthService().getCurrentUser() //Cambiar appCtrl.getAuthService() por authCtrl
 															  // Esto es mejor debido a que authCtrl tiene todos los
 															  //Datos actualizados del programa
 		));

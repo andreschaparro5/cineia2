@@ -20,14 +20,22 @@ import com.cineia.Main;
  */
 public class ReportsPage {
 	@FXML
-	private TextField idField;
+	private Label reports;
+	
+	@FXML
+	private Button buton1;
+	
+	@FXML
+	private Button button2;
 	
 	@FXML protected void show(ActionEvent event){
-		System.out.println("Reporte");
+		reports.setText(
+			Main.appCtrl.getReports()
+		);
 	}
 	
 	@FXML protected void back(ActionEvent event){
-		Scene scene = idField.getScene();
+		Scene scene = reports.getScene();
 		
 		try{
 			Parent appPage = FXMLLoader.load(getClass().getResource("/com/cineia/views/menu.fxml"));

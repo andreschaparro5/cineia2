@@ -17,6 +17,7 @@
 		<Label text="Movie Id:" layoutX="50.0" layoutY="80.0"/>
 		<TextField fx:id="idField" layoutX="120.0" layoutY="80.0" prefWidth="200.0" styleClass="text"/>
 		
+		<Label fx:id="messageErrorField" text="" layoutX="50.0" layoutY="120.0" styleClass="message-error"/>
 		<Button fx:id="button1" text="Delete Movie" layoutX="150.0" layoutY="160.0" onAction="#deleteMovie" styleClass="save-button"/>
 		<Button fx:id="button2" text="Back" layoutX="150.0" layoutY="160.0" onAction="#back" styleClass="close-button"/>
 	</VBox>

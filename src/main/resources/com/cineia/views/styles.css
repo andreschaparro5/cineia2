@@ -64,7 +64,7 @@
 }
 
 .save-button:hover {
-    -fx-background-color: #2ecc71;
+    -fx-background-color: #2ECC71;
 }
 
 .save-button:disabled {
@@ -87,7 +87,7 @@
 }
 
 .button:hover {
-    -fx-background-color: #45a049; /* Verde más oscuro */
+    -fx-background-color: #B8B8B8; /* Verde más oscuro */
 }
 
 

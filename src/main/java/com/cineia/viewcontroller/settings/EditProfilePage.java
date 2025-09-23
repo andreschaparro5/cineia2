@@ -14,6 +14,7 @@ import java.time.*;
 import java.time.format.*;
 
 import com.cineia.Main;
+import com.cineia.utils.Validations;
 
 public class EditProfilePage {
 	
@@ -27,19 +28,85 @@ public class EditProfilePage {
 	private TextField oldIdField;
 	
 	@FXML
+	private Label messageErrorOldIdField;
+	
+	@FXML
 	private TextField newIdField;
+	
+	@FXML
+	private Label messageErrorNewIdField;
 	
 	@FXML
 	private TextField nombreField;
 	
 	@FXML
+	private Label messageErrorNombreField;
+	
+	@FXML
 	private TextField correoField;
+	
+	@FXML
+	private Label messageErrorCorreoField;
 	
 	@FXML
 	private PasswordField contrasenaField;
 	
+	@FXML
+	private Label messageErrorContrasenaField;
+	
+	@FXML
+	private Label messageErrorField;
+	
 	@FXML protected void editProfile(ActionEvent event){
 		Scene scene = button1.getScene();
+		
+		if(
+			oldIdField.getText().isEmpty() &&
+			newIdField.getText().isEmpty() &&
+			nombreField.getText().isEmpty() &&
+			correoField.getText() &&
+			contrasenaField.getText()
+		){
+			messageErrorField.setText("Ningun campo puede estar vació");
+			return;
+		}
+		
+		try{
+			Integer.parseInt(oldIdField.getText());
+		}catch(Eception e){
+			messageErrorOldIdField.setText("El id debe ser un número");
+			System.out.println(e.getMessage());
+			return;
+		}
+		
+		try{
+			Integer.parseInt(newIdField.getText());
+		}catch(Eception e){
+			messageErrorNewIdField.setText("El id debe ser un número");
+			System.out.println(e.getMessage());
+			return;
+		}
+		
+		if(nombreField.getText().isEmpty()){
+			messageErrorNombreField.setText("El nombre no puede estar vacio");
+			return;
+		}
+		
+		if(!Validations.isValidEmail(correoField.getText())){
+			messageErrorCorreoField("El correo no esta bien escrito");
+			return;
+		}
+		
+		if(contrasenaField.getText().isEmpty()){
+			messageErrorNombreField.setText("La contraseña no puede estar vacia");
+			return;
+		}
+		
+		messageErrorOldIdField.setText("");
+		messageErrorNewIdField.setText("");
+		messageErrorNombreField.setText("");
+		messageErrorCorreoField.setText("");
+		messageErrorContrasenaField.setText("");
 		
 		String[] data = {
 			oldIdField.getText(),

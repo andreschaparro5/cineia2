@@ -47,9 +47,11 @@ public class RecommendationService {
                 .collect(Collectors.toMap(Rating::getMovieId, Rating::getStars));
     }
 
-    public Map<String, Double> getRecommendations(String targetUserId, 
-                                                 List<Rating> ratings, 
-                                                 int topN) {
+    public Map<String, Double> getRecommendations(
+		String targetUserId, 
+		List<Rating> ratings, 
+		int topN
+	) {
         Map<String, Double> predictions = new HashMap<>();
         
         // Obtener todas las películas existentes

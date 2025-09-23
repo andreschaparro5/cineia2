@@ -14,10 +14,11 @@
 		
 		<Text text="Reporte" styleClass="title"/>
 		
-		<Label text="REPORTE REPORTE REPORTE:" layoutX="50.0" layoutY="80.0"/>
-		<TextField fx:id="idField" layoutX="120.0" layoutY="80.0" prefWidth="200.0" styleClass="text"/>
+		<Button fx:id="button1" text="Show" layoutX="150.0" layoutY="160.0" onAction="#show" styleClass="save-button"/>
 		
-		<Button text="Back" layoutX="150.0" layoutY="160.0" onAction="#back" styleClass="close-button"/>
+		<Label fx:id="reports" text="" styleClass="recommendation"/>
+		
+		<Button fx:id="button2" text="Back" layoutX="150.0" layoutY="160.0" onAction="#back" styleClass="close-button"/>
 	</VBox>
 	
 </GridPane>
