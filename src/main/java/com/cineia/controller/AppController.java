@@ -5,7 +5,7 @@ import com.cineia.model.*;
 import com.cineia.persistence.JsonDAO;
 import com.cineia.service.MovieService;
 import com.cineia.service.RecommendationService;
-import com.cineia.utils.Validaciones;
+import com.cineia.utils.Validations;
 
 import java.util.*;
 import java.util.stream.Collectors;
@@ -15,9 +15,9 @@ public class AppController {
     private final MovieService movieService;
     private final RecommendationService recommendationService;
     private AuthController authController;
-    private List<Usuario> users;
-    private List<Pelicula> movies;
-    private List<Calificacion> ratings;
+    private List<User> users;
+    private List<Movie> movies;
+    private List<Rating> ratings;
 
     public AppController(JsonDAO dao) {
         this.dao = dao;
@@ -32,8 +32,8 @@ public class AppController {
     }
     
     public AuthController getAuthController(){
-		return authController;
-	}
+        return authController;
+    }
 
     public JsonDAO getDao() {
         return dao;
@@ -50,29 +50,27 @@ public class AppController {
             return;
         }
         
-        if (!Validaciones.duracionValida(String.valueOf(duration))) { //Me toco cambiar esto a String.valueOf() para que no entrara en conflicto con las validaciones
+        if (!Validations.isValidDuration(String.valueOf(duration))) {
             return;
         }
         
-        Pelicula movie = new Pelicula(id, title, genre, year, director, duration);
+        Movie movie = new Movie(id, title, genre, year, director, duration);
         movies.add(movie);
         dao.saveMovies(movies);
     }
-	
-	public String getMovies(){
-		String moviesText = "";
-		
-		for(Pelicula movie : movies){
-			moviesText += movie.toString();
-		}
-		
-		return moviesText;
-	}
-	
-    public void rateMovie(Usuario usuario, String movieId, int stars) {
-        //~ view.listMovies(movies);
+    
+    public String getMovies(){
+        String moviesText = "";
         
-        Optional<Pelicula> movieOpt = movies.stream()
+        for(Movie movie : movies){
+            moviesText += movie.toString();
+        }
+        
+        return moviesText;
+    }
+    
+    public void rateMovie(User user, String movieId, int stars) {
+        Optional<Movie> movieOpt = movies.stream()
                 .filter(m -> m.getId().equals(movieId))
                 .findFirst();
         
@@ -80,47 +78,105 @@ public class AppController {
             return;
         }
         
-        //~ int stars = view.readInt("Estrellas (1-5)");
-        
-        if (!Validaciones.estrellasValida(stars)) {
+        if (!Validations.isValidStars(stars)) {
             return;
         }
         
-        Optional<Calificacion> existingRating = ratings.stream()
-                .filter(r -> r.getUserId().equals(usuario.getId()) && 
+        Optional<Rating> existingRating = ratings.stream()
+                .filter(r -> r.getUserId().equals(user.getId()) && 
                             r.getMovieId().equals(movieId))
                 .findFirst();
         
         if (existingRating.isPresent()) {
-            existingRating.get().setEstrellas(stars);
+            existingRating.get().setStars(stars);
         } else {
-            Calificacion newRating = new Calificacion(usuario.getId(), movieId, stars);
+            Rating newRating = new Rating(user.getId(), movieId, stars);
             ratings.add(newRating);
         }
         
         dao.saveRatings(ratings);
     }
 
-	// TODO: arreglar esta basura
-    private void showReports() {
+    public String getReports() {
+        StringBuilder report = new StringBuilder();
         Map<String, Double> averageRatings = movieService.calculateAverageRatings(ratings);
         Map<String, String> movieTitles = movies.stream()
-                .collect(Collectors.toMap(Pelicula::getId, Pelicula::getTitulo));
+                .collect(Collectors.toMap(Movie::getId, Movie::getTitle));
         
-        //~ view.showTopRatedMovies(averageRatings, movieTitles);
+        // Top 10 películas mejor calificadas
+        report.append("=== TOP 10 PELÍCULAS MEJOR CALIFICADAS ===\n");
+        List<Map.Entry<String, Double>> topMovies = averageRatings.entrySet().stream()
+                .sorted(Map.Entry.<String, Double>comparingByValue().reversed())
+                .limit(10)
+                .collect(Collectors.toList());
         
+        if (topMovies.isEmpty()) {
+            report.append("No hay películas calificadas para mostrar.\n");
+        } else {
+            for (Map.Entry<String, Double> entry : topMovies) {
+                String movieId = entry.getKey();
+                double rating = entry.getValue();
+                String title = movieTitles.getOrDefault(movieId, "Película desconocida");
+                report.append(String.format("%s - Calificación: %.2f★%n", title, rating));
+            }
+        }
+        
+        // Usuarios más activos
+        report.append("\n=== USUARIOS MÁS ACTIVOS (Top 5) ===\n");
         List<String> activeUsers = movieService.getMostActiveUsers(ratings, 5);
-        activeUsers.forEach(userId -> {
-            Optional<Usuario> user = users.stream()
-                    .filter(u -> u.getId().equals(userId))
-                    .findFirst();
-            user.ifPresent(u -> System.out.println(u.getNombre() + " (" + u.getId() + ")"));
-        });
+        if (activeUsers.isEmpty()) {
+            report.append("No hay usuarios activos para mostrar.\n");
+        } else {
+            for (String userId : activeUsers) {
+                Optional<User> user = users.stream()
+                        .filter(u -> u.getId().equals(userId))
+                        .findFirst();
+                if (user.isPresent()) {
+                    long ratingCount = ratings.stream()
+                            .filter(r -> r.getUserId().equals(userId))
+                            .count();
+                    report.append(String.format("%s (%s) - %d calificaciones%n", 
+                        user.get().getName(), user.get().getId(), ratingCount));
+                }
+            }
+        }
+        
+        // Estadísticas generales
+        report.append("\n=== ESTADÍSTICAS GENERALES ===\n");
+        report.append(String.format("Total de películas: %d%n", movies.size()));
+        report.append(String.format("Total de usuarios: %d%n", users.size()));
+        report.append(String.format("Total de calificaciones: %d%n", ratings.size()));
+        
+        if (!ratings.isEmpty()) {
+            double averageAllRatings = ratings.stream()
+                    .mapToInt(Rating::getStars)
+                    .average()
+                    .orElse(0.0);
+            report.append(String.format("Calificación promedio general: %.2f★%n", averageAllRatings));
+            
+            // Película con más calificaciones
+            Map<String, Long> ratingCounts = ratings.stream()
+                    .collect(Collectors.groupingBy(Rating::getMovieId, Collectors.counting()));
+            
+            Optional<Map.Entry<String, Long>> mostRated = ratingCounts.entrySet().stream()
+                    .max(Map.Entry.comparingByValue());
+            
+            if (mostRated.isPresent()) {
+                String movieId = mostRated.get().getKey();
+                long count = mostRated.get().getValue();
+                String title = movieTitles.getOrDefault(movieId, "Película desconocida");
+                report.append(String.format("Película más calificada: %s (%d calificaciones)%n", title, count));
+            }
+        } else {
+            report.append("No hay calificaciones para mostrar estadísticas.\n");
+        }
+        
+        return report.toString();
     }
 
-    public String showRecommendations(Usuario usuario) {
+    public String showRecommendations(User user) {
         Map<String, Double> recommendations = recommendationService.getRecommendations(
-            usuario.getId(), ratings, 10);
+            user.getId(), ratings, 10);
         
         Map<String, Double> averageRatings = movieService.calculateAverageRatings(ratings);
         
@@ -129,74 +185,55 @@ public class AppController {
             return "No hay recomendaciones disponibles para ti todavía. \n ¡Califica más películas para obtener recomendaciones mejores!";
         }
         
-		String data = "";
+        StringBuilder data = new StringBuilder();
+        data.append("=== TUS RECOMENDACIONES PERSONALIZADAS ===\n\n");
         
-		recommendations.forEach((movieId, predictedRating) -> {
-			Optional<Pelicula> movieOpt = movies.stream()
-					.filter(m -> m.getId().equals(movieId))
-					.findFirst();
-			
-			if (movieOpt.isPresent()) {
-				Pelicula movie = movieOpt.get();
-				double avgRating = averageRatings.getOrDefault(movieId, 0.0);
-				System.out.println("%s (%.2f horas) - %s - %s%n" + 
-						movie.getTitulo() + movie.getDuracion() + 
-						movie.getGenero() + movie.getDirector() +
-						"   Predicción: %.2f | Rating promedio: %.2f%n%n" + 
-						predictedRating + 
-						avgRating);
-			}
-		});
-		return data;
-	}
-
-    //~ private void manageSettings(Usuario usuario) {
-        //~ boolean back = false;
-        
-        //~ while (!back) {
-            //~ view.showSettingsMenu();
-            //~ String option = view.readInput("");
+        recommendations.forEach((movieId, predictedRating) -> {
+            Optional<Movie> movieOpt = movies.stream()
+                    .filter(m -> m.getId().equals(movieId))
+                    .findFirst();
             
-            //~ switch (option) {
-                //~ case "1" -> editarPerfil(usuario);
-                //~ case "2" -> {
-                    //~ if (authController.eliminarCuenta()) {
-                        //~ ratings.removeIf(r -> r.getUserId().equals(usuario.getId()));
-                        //~ dao.saveRatings(ratings);
-                        //~ back = true;
-                    //~ }
-                //~ }
-                //~ case "0" -> back = true;
-                //~ default -> view.displayError("Opción inválida");
-            //~ }
-        //~ }
-    //~ }
+            if (movieOpt.isPresent()) {
+                Movie movie = movieOpt.get();
+                double avgRating = averageRatings.getOrDefault(movieId, 0.0);
+                data.append(String.format("%s (%.2f horas) - %s - %s%n", 
+                        movie.getTitle(), 
+                        movie.getDuration(), 
+                        movie.getGenre(), 
+                        movie.getDirector()));
+                data.append(String.format("   Predicción: %.2f | Rating promedio: %.2f%n%n", 
+                        predictedRating, 
+                        avgRating));
+            }
+        });
+        return data.toString();
+    }
 
-    public String editarPerfil(Usuario usuario, String[] datos) {
-        String idActual = datos[0];
-        String nuevoId = datos[1];
-        String nuevoNombre = datos[2];
-        String nuevoCorreo = datos[3];
-        String nuevaPassword = datos[4];
+    public String editProfile(User user, String[] data) {
+        String currentId = data[0];
+        String newId = data[1];
+        String newName = data[2];
+        String newEmail = data[3];
+        String newPassword = data[4];
         
         // Verificar que el ID actual coincida
-        if (!idActual.equals(usuario.getId())) {
+        if (!currentId.equals(user.getId())) {
             return "El ID actual no coincide";
         }
         
         // Mantener valores actuales si los campos están vacíos
-        if (nuevoId.isEmpty()) nuevoId = usuario.getId();
-        if (nuevoNombre.isEmpty()) nuevoNombre = usuario.getNombre();
-        if (nuevoCorreo.isEmpty()) nuevoCorreo = usuario.getCorreo();
-        if (nuevaPassword.isEmpty()) nuevaPassword = usuario.getPassword();
+        if (newId.isEmpty()) newId = user.getId();
+        if (newName.isEmpty()) newName = user.getName();
+        if (newEmail.isEmpty()) newEmail = user.getEmail();
+        if (newPassword.isEmpty()) newPassword = user.getPassword();
         
-        if (authController.actualizarInformacionUsuario(idActual, nuevoId, nuevoNombre, nuevoCorreo, nuevaPassword)) {
+        if (authController.updateUserInformation(currentId, newId, newName, newEmail, newPassword)) {
             
             // Si el ID cambió, actualizar las calificaciones
-            if (!idActual.equals(nuevoId)) {
-                for (Calificacion calificacion : ratings) {
-                    if (calificacion.getUserId().equals(idActual)) {
-                        calificacion.setUserId(nuevoId);
+            if (!currentId.equals(newId)) {
+                for (Rating rating : ratings) {
+                    if (rating.getUserId().equals(currentId)) {
+                        rating.setUserId(newId);
                     }
                 }
                 dao.saveRatings(ratings);
@@ -212,52 +249,47 @@ public class AppController {
     }
 
     public String editMovie(
-			String id, 
-			String title, 
-			String genre, 
-			String yearStr, 
-			String director,
-			String durationStr
-		) {
-        Optional<Pelicula> movieOpt = movies.stream().filter(m -> m.getId().equals(id)).findFirst();
+            String id, 
+            String title, 
+            String genre, 
+            String yearStr, 
+            String director,
+            String durationStr
+        ) {
+        Optional<Movie> movieOpt = movies.stream().filter(m -> m.getId().equals(id)).findFirst();
         
         if (movieOpt.isEmpty()) {
             return "Película no encontrada";
         }
         
-        Pelicula movie = movieOpt.get();
+        Movie movie = movieOpt.get();
         
-        //~ String title = view.readInput("Título (" + movie.getTitulo() + ")");
-        if (!title.isEmpty()) movie.setTitulo(title);
+        if (!title.isEmpty()) movie.setTitle(title);
         
-        //~ String genre = view.readInput("Género (" + movie.getGenero() + ")");
-        if (!genre.isEmpty()) movie.setGenero(genre);
+        if (!genre.isEmpty()) movie.setGenre(genre);
         
-        //~ String yearStr = view.readInput("Año (" + movie.getAnio() + ")");
         if (!yearStr.isEmpty()) {
             try {
                 int year = Integer.parseInt(yearStr);
-                movie.setAnio(year);
+                movie.setYear(year);
             } catch (NumberFormatException e) {
                 return "Formato de año invalido";
             }
         }
         
-        //~ String director = view.readInput("Director (" + movie.getDirector() + ")");
         if (!director.isEmpty()) movie.setDirector(director);
         
-        //~ String durationStr = view.readInput("Duración (" + movie.getDuracion() + ")");
         if (!durationStr.isEmpty()) {
             try {
                 double duration = Double.parseDouble(durationStr);
-                movie.setDuracion(duration);
+                movie.setDuration(duration);
             } catch (NumberFormatException e) {
-				return "Formato de duración inválido";
+                return "Formato de duración inválido";
             }
         }
         
         dao.saveMovies(movies);
-        return "Película actualizada";
+        return "Película actualizada correctamente";
     }
 
     public boolean deleteMovie(String id) {
@@ -271,6 +303,31 @@ public class AppController {
         } else {
             return false;
         }
+    }
+    
+    // Métodos adicionales para obtener datos específicos
+    public List<Movie> getAllMovies() {
+        return new ArrayList<>(movies);
+    }
+    
+    public List<User> getAllUsers() {
+        return new ArrayList<>(users);
+    }
+    
+    public List<Rating> getAllRatings() {
+        return new ArrayList<>(ratings);
+    }
+    
+    public Optional<Movie> getMovieById(String movieId) {
+        return movies.stream()
+                .filter(m -> m.getId().equals(movieId))
+                .findFirst();
+    }
+    
+    public Optional<User> getUserById(String userId) {
+        return users.stream()
+                .filter(u -> u.getId().equals(userId))
+                .findFirst();
     }
 }
 

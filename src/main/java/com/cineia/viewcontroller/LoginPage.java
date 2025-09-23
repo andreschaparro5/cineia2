@@ -1,3 +1,5 @@
+
+
 package com.cineia.viewcontroller;
 
 import com.google.gson.*;
@@ -40,7 +42,7 @@ public class LoginPage {
 		
 		String[] credenciales = {id, password};
 		
-		String message = Main.authCtrl.iniciarSesion(credenciales);
+		String message = Main.authCtrl.login(credenciales);
 		
 		if(message == null){
 			messageErrorField.setText("Id o Contraseña Invalidos"); //Se añadio label por si escribe credenciales invalidas

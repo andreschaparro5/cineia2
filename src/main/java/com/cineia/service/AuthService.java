@@ -1,105 +1,105 @@
 package com.cineia.service;
 
-import com.cineia.model.Usuario;
+import com.cineia.model.User;
 import com.cineia.persistence.JsonDAO;
-import com.cineia.utils.Validaciones;
+import com.cineia.utils.Validations;
 
 import java.util.List;
 import java.util.Optional;
 
 public class AuthService {
     private final JsonDAO dao;
-    private Usuario usuarioActual;
+    private User currentUser;
 
     public AuthService(JsonDAO dao) {
         this.dao = dao;
     }
 
-    public boolean registrarUsuario(String id, String nombre, String correo, String password) {
-        List<Usuario> usuarios = dao.loadUsers();
+    public boolean registerUser(String id, String name, String email, String password) {
+        List<User> users = dao.loadUsers();
         
-        if (usuarios.stream().anyMatch(u -> u.getId().equals(id))) {
+        if (users.stream().anyMatch(u -> u.getId().equals(id))) {
             return false;
         }
 
-        if (usuarios.stream().anyMatch(u -> u.getCorreo().equals(correo))) {
+        if (users.stream().anyMatch(u -> u.getEmail().equals(email))) {
             return false;
         }
 
-        if (!Validaciones.emailValido(correo)) {
+        if (!Validations.isValidEmail(email)) {
             return false;
         }
 
-        Usuario nuevoUsuario = new Usuario(id, nombre, correo, password);
-        usuarios.add(nuevoUsuario);
-        dao.saveUsers(usuarios);
+        User newUser = new User(id, name, email, password);
+        users.add(newUser);
+        dao.saveUsers(users);
         return true;
     }
 
-    public boolean iniciarSesion(String id, String password) {
-        List<Usuario> usuarios = dao.loadUsers();
-        Optional<Usuario> usuarioOpt = usuarios.stream()
-                .filter(u -> u.getId().equals(id) && u.verificarPassword(password))
+    public boolean login(String id, String password) {
+        List<User> users = dao.loadUsers();
+        Optional<User> userOpt = users.stream()
+                .filter(u -> u.getId().equals(id) && u.verifyPassword(password))
                 .findFirst();
 
-        if (usuarioOpt.isPresent()) {
-            usuarioActual = usuarioOpt.get();
+        if (userOpt.isPresent()) {
+            currentUser = userOpt.get();
             return true;
         }
         return false;
     }
 
-    public boolean eliminarCuenta(String id, String password) {
-        List<Usuario> usuarios = dao.loadUsers();
-        Optional<Usuario> usuarioOpt = usuarios.stream()
-                .filter(u -> u.getId().equals(id) && u.verificarPassword(password))
+    public boolean deleteAccount(String id, String password) {
+        List<User> users = dao.loadUsers();
+        Optional<User> userOpt = users.stream()
+                .filter(u -> u.getId().equals(id) && u.verifyPassword(password))
                 .findFirst();
 
-        if (usuarioOpt.isPresent()) {
-            usuarios.remove(usuarioOpt.get());
-            dao.saveUsers(usuarios);
-            usuarioActual = null;
+        if (userOpt.isPresent()) {
+            users.remove(userOpt.get());
+            dao.saveUsers(users);
+            currentUser = null;
             return true;
         }
         return false;
     }
 
-    public boolean actualizarUsuario(String idActual, String nuevoId, String nuevoNombre, String nuevoCorreo, String nuevaPassword) {
-        List<Usuario> usuarios = dao.loadUsers();
-        Optional<Usuario> usuarioOpt = usuarios.stream()
-                .filter(u -> u.getId().equals(idActual))
+    public boolean updateUser(String currentId, String newId, String newName, String newEmail, String newPassword) {
+        List<User> users = dao.loadUsers();
+        Optional<User> userOpt = users.stream()
+                .filter(u -> u.getId().equals(currentId))
                 .findFirst();
 
-        if (usuarioOpt.isPresent()) {
-            Usuario usuario = usuarioOpt.get();
+        if (userOpt.isPresent()) {
+            User user = userOpt.get();
             
             // Verificar si el nuevo ID ya existe (si es diferente al actual)
-            if (!idActual.equals(nuevoId) && usuarios.stream().anyMatch(u -> u.getId().equals(nuevoId))) {
+            if (!currentId.equals(newId) && users.stream().anyMatch(u -> u.getId().equals(newId))) {
                 return false;
             }
             
             // Verificar si el nuevo correo ya existe (si es diferente al actual)
-            if (!usuario.getCorreo().equals(nuevoCorreo) && usuarios.stream().anyMatch(u -> u.getCorreo().equals(nuevoCorreo))) {
+            if (!user.getEmail().equals(newEmail) && users.stream().anyMatch(u -> u.getEmail().equals(newEmail))) {
                 return false;
             }
             
             // Validar el formato del correo
-            if (!Validaciones.emailValido(nuevoCorreo)) {
+            if (!Validations.isValidEmail(newEmail)) {
                 return false;
             }
             
             // Actualizar la información
-            usuario.setId(nuevoId);
-            usuario.setNombre(nuevoNombre);
-            usuario.setCorreo(nuevoCorreo);
-            usuario.setPassword(nuevaPassword);
+            user.setId(newId);
+            user.setName(newName);
+            user.setEmail(newEmail);
+            user.setPassword(newPassword);
             
             // Guardar cambios
-            dao.saveUsers(usuarios);
+            dao.saveUsers(users);
             
             // Actualizar usuario actual si es el mismo
-            if (usuarioActual != null && usuarioActual.getId().equals(idActual)) {
-                usuarioActual = usuario;
+            if (currentUser != null && currentUser.getId().equals(currentId)) {
+                currentUser = user;
             }
             
             return true;
@@ -107,16 +107,16 @@ public class AuthService {
         return false;
     }
 
-    public Usuario getUsuarioActual() {
-        return usuarioActual;
+    public User getCurrentUser() {
+        return currentUser;
     }
 
-    public void cerrarSesion() {
-        usuarioActual = null;
+    public void logout() {
+        currentUser = null;
     }
 
-    public boolean existeUsuario(String id) {
-        List<Usuario> usuarios = dao.loadUsers();
-        return usuarios.stream().anyMatch(u -> u.getId().equals(id));
+    public boolean userExists(String id) {
+        List<User> users = dao.loadUsers();
+        return users.stream().anyMatch(u -> u.getId().equals(id));
     }
 }

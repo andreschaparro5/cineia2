@@ -14,7 +14,7 @@ import java.time.*;
 import java.time.format.*;
 
 import com.cineia.Main;
-import com.cineia.utils.Validaciones;
+import com.cineia.utils.Validations;
 
 /**
  * Controlador para la vista principal de la aplicación
@@ -56,17 +56,17 @@ public class AddMoviePage {
 		String duration = durationField.getText();
 
 		String[] entradas = {id, title, genre, year, director, duration};
-		if(!(Validaciones.entradasValidas(entradas))) {
+		if(!(Validations.areInputsValid(entradas))) {
 			messageErrorField.setText("Todos los campos son obligatorios");
 			return;
 		}
 
-		if(!(Validaciones.anioValido(year))) {
+		if(!(Validations.isValidYear(year))) {
 			messageErrorField.setText("Año invalido");
 			return;
 		}
 
-		if(!(Validaciones.duracionValida(duration))) {
+		if(!(Validations.isValidDuration(duration))) {
 			messageErrorField.setText("Duracion invalida");
 			return;
 		}

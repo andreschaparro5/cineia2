@@ -45,7 +45,7 @@ public class RegisterPage {
 		
 		String[] data = {id, nombre, correo, password};
 		
-		System.out.println(Main.authCtrl.registrarUsuario(data) ? "Registro satisfactorio" : "Fallo en su registro");
+		System.out.println(Main.authCtrl.registerUser(data) ? "Registro satisfactorio" : "Fallo en su registro");
 		
 		Scene scene = idField.getScene();
 		

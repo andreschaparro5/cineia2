@@ -37,7 +37,7 @@ public class DeleteAccountPage {
 			contrasenaField.getText()
 		};
 		
-		Main.authCtrl.eliminarCuenta(
+		Main.authCtrl.deleteAccount(
 			data
 		);
 		

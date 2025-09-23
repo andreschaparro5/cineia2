@@ -26,13 +26,13 @@ public class JsonDAO {
         this.ratingsFile = ratingsFile;
     }
 
-    public List<Usuario> loadUsers() {
+    public List<User> loadUsers() {
         try {
             if (!Files.exists(usersFile)) return new ArrayList<>();
             String json = Files.readString(usersFile);
-            Type t = new TypeToken<List<Usuario>>(){}.getType();
-            List<Usuario> lista = gson.fromJson(json, t);
-            return lista == null ? new ArrayList<>() : lista;
+            Type t = new TypeToken<List<User>>(){}.getType();
+            List<User> list = gson.fromJson(json, t);
+            return list == null ? new ArrayList<>() : list;
         } catch (IOException e) {
             logger.log(Level.SEVERE, "Error loading users from JSON", e);
             System.out.println("No se pudo leer los usuarios");
@@ -40,33 +40,33 @@ public class JsonDAO {
         }
     }
 
-    public List<Pelicula> loadMovies() {
+    public List<Movie> loadMovies() {
         try {
             if (!Files.exists(moviesFile)) return new ArrayList<>();
             String json = Files.readString(moviesFile);
-            Type t = new TypeToken<List<Pelicula>>(){}.getType();
-            List<Pelicula> lista = gson.fromJson(json, t);
-            return lista == null ? new ArrayList<>() : lista;
+            Type t = new TypeToken<List<Movie>>(){}.getType();
+            List<Movie> list = gson.fromJson(json, t);
+            return list == null ? new ArrayList<>() : list;
         } catch (IOException e) {
             logger.log(Level.SEVERE, "Error loading movies from JSON", e);
             return new ArrayList<>();
         }
     }
 
-    public List<Calificacion> loadRatings() {
+    public List<Rating> loadRatings() {
         try {
             if (!Files.exists(ratingsFile)) return new ArrayList<>();
             String json = Files.readString(ratingsFile);
-            Type t = new TypeToken<List<Calificacion>>(){}.getType();
-            List<Calificacion> lista = gson.fromJson(json, t);
-            return lista == null ? new ArrayList<>() : lista;
+            Type t = new TypeToken<List<Rating>>(){}.getType();
+            List<Rating> list = gson.fromJson(json, t);
+            return list == null ? new ArrayList<>() : list;
         } catch (IOException e) {
             logger.log(Level.SEVERE, "Error loading ratings from JSON", e);
             return new ArrayList<>();
         }
     }
 
-    public void saveUsers(List<Usuario> users) {
+    public void saveUsers(List<User> users) {
         try {
             Files.createDirectories(usersFile.getParent());
             try (Writer w = Files.newBufferedWriter(usersFile)) {
@@ -78,7 +78,7 @@ public class JsonDAO {
         }
     }
 
-    public void saveMovies(List<Pelicula> movies) {
+    public void saveMovies(List<Movie> movies) {
         try {
             Files.createDirectories(moviesFile.getParent());
             try (Writer w = Files.newBufferedWriter(moviesFile)) {
@@ -90,7 +90,7 @@ public class JsonDAO {
         }
     }
 
-    public void saveRatings(List<Calificacion> ratings) {
+    public void saveRatings(List<Rating> ratings) {
         try {
             Files.createDirectories(ratingsFile.getParent());
             try (Writer w = Files.newBufferedWriter(ratingsFile)) {

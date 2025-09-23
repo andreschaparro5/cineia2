@@ -1,19 +1,19 @@
 package com.cineia.service;
 
-import com.cineia.model.Calificacion;
+import com.cineia.model.Rating;
 
 import java.util.*;
 import java.util.stream.Collectors;
 
 public class MovieService {
 
-    public Map<String, Double> calculateAverageRatings(List<Calificacion> ratings) {
+    public Map<String, Double> calculateAverageRatings(List<Rating> ratings) {
         Map<String, List<Integer>> temp = new HashMap<>();
-        for (Calificacion c : ratings) {
+        for (Rating c : ratings) {
             if (!temp.containsKey(c.getMovieId())) {
                 temp.put(c.getMovieId(), new ArrayList<>());
             }
-            temp.get(c.getMovieId()).add(c.getEstrellas());
+            temp.get(c.getMovieId()).add(c.getStars());
         }
         
         Map<String, Double> avg = new HashMap<>();
@@ -23,7 +23,7 @@ public class MovieService {
         return avg;
     }
 
-    public List<String> getTopRatedMovies(List<Calificacion> ratings, int topN) {
+    public List<String> getTopRatedMovies(List<Rating> ratings, int topN) {
         return calculateAverageRatings(ratings).entrySet().stream()
                 .sorted(Map.Entry.<String, Double>comparingByValue().reversed())
                 .limit(topN)
@@ -31,9 +31,9 @@ public class MovieService {
                 .collect(Collectors.toList());
     }
 
-    public List<String> getMostActiveUsers(List<Calificacion> ratings, int topN) {
+    public List<String> getMostActiveUsers(List<Rating> ratings, int topN) {
         Map<String, Long> userRatingCounts = ratings.stream()
-                .collect(Collectors.groupingBy(Calificacion::getUserId, Collectors.counting()));
+                .collect(Collectors.groupingBy(Rating::getUserId, Collectors.counting()));
         
         return userRatingCounts.entrySet().stream()
                 .sorted(Map.Entry.<String, Long>comparingByValue().reversed())
@@ -42,13 +42,13 @@ public class MovieService {
                 .collect(Collectors.toList());
     }
 
-    public List<Calificacion> getUserRatings(String userId, List<Calificacion> ratings) {
+    public List<Rating> getUserRatings(String userId, List<Rating> ratings) {
         return ratings.stream()
                 .filter(r -> r.getUserId().equals(userId))
                 .collect(Collectors.toList());
     }
 
-    public boolean hasUserRatedMovie(String userId, String movieId, List<Calificacion> ratings) {
+    public boolean hasUserRatedMovie(String userId, String movieId, List<Rating> ratings) {
         return ratings.stream()
                 .anyMatch(r -> r.getUserId().equals(userId) && r.getMovieId().equals(movieId));
     }

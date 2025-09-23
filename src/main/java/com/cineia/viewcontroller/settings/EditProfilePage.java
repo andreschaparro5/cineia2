@@ -49,8 +49,8 @@ public class EditProfilePage {
 			contrasenaField.getText()
 		};
 		
-		Main.appCtrl.editarPerfil(
-			Main.appCtrl.getAuthController().getAuthService().getUsuarioActual(),
+		Main.appCtrl.editProfile(
+			Main.appCtrl.getAuthController().getAuthService().getCurrentUser(),
 			data
 		);
 		
