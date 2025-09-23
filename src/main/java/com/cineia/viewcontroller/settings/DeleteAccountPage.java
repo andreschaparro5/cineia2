@@ -28,9 +28,24 @@ public class DeleteAccountPage {
 	
 	@FXML
 	private PasswordField contrasenaField;
+	
+	@FXML
+	private Label messageErrorField;
 
 	@FXML protected void deleteAccount(ActionEvent event){
 		Scene scene = button1.getScene();
+		
+		try{
+			Integer.parseInt(idField.getText());
+		}catch(Exception e){
+			messageErrorField.setText("El id debe ser un número");
+			return;
+		}
+		
+		if(contrasenaField.getText().isEmpty()){
+			messageErrorField.setText("La contraseña no puede estar vacia");
+			return;
+		}
 		
 		String[] data = {
 			idField.getText(),

@@ -15,15 +15,19 @@
 		
 		<Label text="Id:" layoutX="50.0" layoutY="80.0"/>
 		<TextField fx:id="idField" layoutX="120.0" layoutY="80.0" prefWidth="200.0" styleClass="text"/>
+		<Label fx:id="messageErrorIdField" text="" layoutX="50.0" layoutY="120.0" styleClass="message-error"/>
 		
 		<Label text="Nombre:" layoutX="50.0" layoutY="80.0"/>
 		<TextField fx:id="nombreField" layoutX="120.0" layoutY="80.0" prefWidth="200.0" styleClass="text"/>
+		<Label fx:id="messageErrorNombreFieldField" text="" layoutX="50.0" layoutY="120.0" styleClass="message-error"/>
 		
 		<Label text="Correo:" layoutX="50.0" layoutY="80.0"/>
 		<TextField fx:id="correoField" layoutX="120.0" layoutY="80.0" prefWidth="200.0" styleClass="text"/>
+		<Label fx:id="messageErrorCorreoField" text="" layoutX="50.0" layoutY="120.0" styleClass="message-error"/>
 		
 		<Label text="Contraseña:" layoutX="50.0" layoutY="120.0"/>
 		<PasswordField fx:id="contrasenaField" layoutX="120.0" layoutY="120.0" prefWidth="200.0" styleClass="text"/>
+		<Label fx:id="messageErrorContrasenaField" text="" layoutX="50.0" layoutY="120.0" styleClass="message-error"/>
 
 		<Button text="Registrarse" layoutX="150.0" layoutY="160.0" onAction="#obtenerDatos" styleClass="save-button"/>
 		<Button text="Back" layoutX="150.0" layoutY="160.0" onAction="#back" styleClass="close-button"/>

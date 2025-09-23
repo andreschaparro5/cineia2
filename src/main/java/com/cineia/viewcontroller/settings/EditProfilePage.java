@@ -60,12 +60,11 @@ public class EditProfilePage {
 	@FXML protected void editProfile(ActionEvent event){
 		Scene scene = button1.getScene();
 		
-		if(
-			oldIdField.getText().isEmpty() &&
-			newIdField.getText().isEmpty() &&
-			nombreField.getText().isEmpty() &&
-			correoField.getText() &&
-			contrasenaField.getText()
+		if((oldIdField.getText().isEmpty()) &&
+			(newIdField.getText().isEmpty()) &&
+			(nombreField.getText().isEmpty()) &&
+			(correoField.getText().isEmpty()) &&
+			(contrasenaField.getText().isEmpty())
 		){
 			messageErrorField.setText("Ningun campo puede estar vació");
 			return;
@@ -73,7 +72,7 @@ public class EditProfilePage {
 		
 		try{
 			Integer.parseInt(oldIdField.getText());
-		}catch(Eception e){
+		}catch(Exception e){
 			messageErrorOldIdField.setText("El id debe ser un número");
 			System.out.println(e.getMessage());
 			return;
@@ -81,7 +80,7 @@ public class EditProfilePage {
 		
 		try{
 			Integer.parseInt(newIdField.getText());
-		}catch(Eception e){
+		}catch(Exception e){
 			messageErrorNewIdField.setText("El id debe ser un número");
 			System.out.println(e.getMessage());
 			return;
@@ -93,7 +92,7 @@ public class EditProfilePage {
 		}
 		
 		if(!Validations.isValidEmail(correoField.getText())){
-			messageErrorCorreoField("El correo no esta bien escrito");
+			messageErrorCorreoField.setText("El correo no esta bien escrito");
 			return;
 		}
 		

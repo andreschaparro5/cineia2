@@ -71,6 +71,8 @@ public class EditMoviePage {
 			return;
 		}
 		
+		messageErrorField.setText("");
+		
 		Scene scene = button1.getScene();
 		
 		Main.appCtrl.editMovie(

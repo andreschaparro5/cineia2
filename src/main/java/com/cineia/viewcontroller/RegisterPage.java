@@ -24,13 +24,25 @@ public class RegisterPage {
 	private TextField idField;
 	
 	@FXML
+	private Label messageErrorIdField;
+	
+	@FXML
 	private TextField nombreField;
+	
+	@FXML
+	private Label messageErrorNombreField;
 	
 	@FXML
 	private TextField correoField;
 	
 	@FXML
+	private Label messageErrorCorreoField;
+	
+	@FXML
 	private PasswordField contrasenaField;
+	
+	@FXML
+	private Label messageErrorContrasenaField;
 	
 	private String id;
 	private String nombre;
@@ -38,6 +50,33 @@ public class RegisterPage {
 	private String password;
 	
 	@FXML protected void obtenerDatos(ActionEvent event){
+		try{
+			idField.getText();
+		}catch(Exception e){
+			messageErrorIdField.setText("EL id debe ser un número");
+			return;
+		}
+		
+		if(nombreField.getText().isEmpty()){
+			messageErrorNombreField.setText("El nombre no puede estar vacio");
+			return;
+		}
+		
+		if(correoField.getText().isEmpty()){
+			messageErrorCorreoField.setText("El correo no puede estar vacio");
+			return;
+		}
+		
+		if(contrasenaField.getText().isEmpty()){
+			messageErrorContrasenaField.setText("La contraseña no puede estar vacia");
+			return;
+		}
+		
+		messageErrorContrasenaField.setText("");
+		messageErrorCorreoField.setText("");
+		messageErrorIdField.setText("");
+		messageErrorNombreField.setText("");
+		
 		id = idField.getText();
 		nombre = nombreField.getText();
 		correo = correoField.getText();

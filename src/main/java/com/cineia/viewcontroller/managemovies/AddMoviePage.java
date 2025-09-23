@@ -70,6 +70,8 @@ public class AddMoviePage {
 			messageErrorField.setText("Duracion invalida");
 			return;
 		}
+		
+		messageErrorField.setText("");
 
 		Main.appCtrl.addMovie(
 			id,
