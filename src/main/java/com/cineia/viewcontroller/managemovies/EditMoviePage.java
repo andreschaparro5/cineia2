@@ -126,21 +126,23 @@ public class EditMoviePage {
         }
 
         Scene scene = button1.getScene();
-
-        Main.appCtrl.editMovie(
+        
+        // Por si pelicula no encontrada
+        messageErrorField.setText(Main.appCtrl.editMovie(
                 id,
                 title,
                 genre,
                 year,
                 director,
                 duration
-        );
+        ));
+        if (messageErrorField.getText() != "") return;
 
         try {
             Parent appPage = FXMLLoader.load(getClass().getResource("/com/cineia/views/manage-movies.fxml"));
             scene.setRoot(appPage);
         } catch (IOException e) {
-            System.out.println(e.getMessage());
+            e.printStackTrace();
         }
     }
 
@@ -152,7 +154,7 @@ public class EditMoviePage {
             Parent appPage = FXMLLoader.load(getClass().getResource("/com/cineia/views/manage-movies.fxml"));
             scene.setRoot(appPage);
         } catch (IOException e) {
-            System.out.println(e.getMessage());
+            e.printStackTrace();
         }
     }
 }

@@ -100,13 +100,26 @@ public class DeleteAccountPage {
 
         Main.authCtrl.deleteAccount(data);
 
+        // If que devuelve al main page si el usuario elimina el usuario actual
+        if(Main.authService.getCurrentUser() == null) {
+            try {
+                Parent appPage = FXMLLoader.load(
+                        getClass().getResource("/com/cineia/views/main-view.fxml")
+                );
+                scene.setRoot(appPage);
+                return;
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+        }
+
         try {
             Parent appPage = FXMLLoader.load(
                     getClass().getResource("/com/cineia/views/settings.fxml")
             );
             scene.setRoot(appPage);
         } catch (IOException e) {
-            System.out.println(e.getMessage());
+            e.printStackTrace();
         }
     }
 
@@ -120,7 +133,7 @@ public class DeleteAccountPage {
             );
             scene.setRoot(appPage);
         } catch (IOException e) {
-            System.out.println(e.getMessage());
+            e.printStackTrace();
         }
     }
 }

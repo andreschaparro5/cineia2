@@ -1,17 +1,11 @@
 package com.cineia.viewcontroller;
 
-import com.google.gson.*;
 import javafx.event.*;
 import javafx.fxml.*;
 import javafx.scene.control.*;
-import javafx.scene.text.*;
 import javafx.scene.*;
-import javafx.stage.*;
 
 import java.io.*;
-import java.nio.file.*;
-import java.time.*;
-import java.time.format.*;
 
 import com.cineia.Main;
 
@@ -137,7 +131,7 @@ public class RegisterPage {
 		
 		String[] data = {id, nombre, correo, password};
 		
-		System.out.println(Main.authCtrl.registerUser(data) ? "Registro satisfactorio" : "Fallo en su registro");
+		Main.authCtrl.registerUser(data);
 		
 		Scene scene = idField.getScene();
 		
@@ -145,7 +139,7 @@ public class RegisterPage {
 			Parent appPage = FXMLLoader.load(getClass().getResource("/com/cineia/views/main-view.fxml"));
 			scene.setRoot(appPage);
 		}catch(IOException e){
-			System.out.println(e.getMessage());
+			e.printStackTrace();
 		}
 	}
 
@@ -156,7 +150,7 @@ public class RegisterPage {
 			Parent appPage = FXMLLoader.load(getClass().getResource("/com/cineia/views/main-view.fxml"));
 			scene.setRoot(appPage);
 		}catch(IOException e){
-			System.out.println(e.getMessage());
+			e.printStackTrace();
 		}
 	}
 }

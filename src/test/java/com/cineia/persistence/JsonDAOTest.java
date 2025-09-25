@@ -1,7 +1,5 @@
 package com.cineia.persistence;
 
-import com.cineia.model.Movie;
-import com.cineia.model.Rating;
 import com.cineia.model.User;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.BeforeEach;
@@ -10,7 +8,6 @@ import static org.junit.jupiter.api.Assertions.*;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.ArrayList;
 import java.util.List;
 
 public class JsonDAOTest {
@@ -45,7 +42,7 @@ public class JsonDAOTest {
             Files.deleteIfExists(moviesTestFile);
             Files.deleteIfExists(ratingsTestFile);
         } catch (IOException e) {
-            System.err.println("Error cleaning up test files: " + e.getMessage());
+            e.printStackTrace();
         }
     }
     

@@ -85,7 +85,6 @@ public class Main extends Application {
         final URL fxmlUrl = getClass().getResource("views/main-view.fxml");
         
         if (fxmlUrl == null) {
-            System.err.println("The FXML file could not be found");
             throw new IOException("FXML file not found");
         }
         
@@ -112,15 +111,15 @@ public class Main extends Application {
      */
     public void config() {
 		try{
-			Locale localeEs = new Locale("es");
-			Locale localeEn = new Locale("en");
+			Locale localeEs = Locale.of("es");
+			Locale localeEn = Locale.of("en");
 		
 			Main.bundleEs = ResourceBundle.getBundle("com.cineia.i18n.messages", localeEs);
 			Main.bundleEn = ResourceBundle.getBundle("com.cineia.i18n.messages", localeEn);
         
 			Main.english = true;
 		}catch(Exception e){
-			System.out.println(e.getMessage());
+			e.printStackTrace();
 		}
 		
 		
@@ -129,11 +128,7 @@ public class Main extends Application {
             this.MOVIES_FILE = Path.of("src/main/resources/com/cineia/data/movies.json");
             this.RATINGS_FILE = Path.of("src/main/resources/com/cineia/data/rating.json");
         } catch (Exception e) {
-            System.out.println("No se pudo leer los json: " + e.getMessage());
-        }
-        
-        if ((this.USERS_FILE != null) && (this.MOVIES_FILE != null) && (this.RATINGS_FILE != null)) {
-            System.out.println("Se leyeron los json satisfcatoriamente en: cineia/src/main/resources/data/");
+            e.printStackTrace();
         }
         
         dao = new JsonDAO(USERS_FILE, MOVIES_FILE, RATINGS_FILE);

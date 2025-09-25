@@ -1,17 +1,12 @@
 package com.cineia.viewcontroller;
 
-import com.google.gson.*;
 import javafx.event.*;
 import javafx.fxml.*;
 import javafx.scene.control.*;
 import javafx.scene.text.*;
 import javafx.scene.*;
-import javafx.stage.*;
 
 import java.io.*;
-import java.nio.file.*;
-import java.time.*;
-import java.time.format.*;
 
 import com.cineia.Main;
 
@@ -62,7 +57,7 @@ public class ManageMoviesPage {
 			Parent appPage = FXMLLoader.load(getClass().getResource("/com/cineia/views/managemovies/add-movie.fxml"));
 			scene.setRoot(appPage);
 		}catch(IOException e){
-			System.out.println(e.getMessage());
+			e.printStackTrace();
 		}
 	}
 	
@@ -73,7 +68,7 @@ public class ManageMoviesPage {
 			Parent appPage = FXMLLoader.load(getClass().getResource("/com/cineia/views/managemovies/list-movies.fxml"));
 			scene.setRoot(appPage);
 		}catch(IOException e){
-			System.out.println(e.getMessage());
+			e.printStackTrace();
 		}
 	}
 	
@@ -84,7 +79,7 @@ public class ManageMoviesPage {
 			Parent appPage = FXMLLoader.load(getClass().getResource("/com/cineia/views/managemovies/edit-movie.fxml"));
 			scene.setRoot(appPage);
 		}catch(IOException e){
-			System.out.println(e.getMessage());
+			e.printStackTrace();
 		}
 	}
 	
@@ -95,7 +90,7 @@ public class ManageMoviesPage {
 			Parent appPage = FXMLLoader.load(getClass().getResource("/com/cineia/views/managemovies/delete-movie.fxml"));
 			scene.setRoot(appPage);
 		}catch(IOException e){
-			System.out.println(e.getMessage());
+			e.printStackTrace();
 		}
 	}
 	
@@ -106,7 +101,7 @@ public class ManageMoviesPage {
 			Parent appPage = FXMLLoader.load(getClass().getResource("/com/cineia/views/menu.fxml"));
 			scene.setRoot(appPage);
 		}catch(IOException e){
-			System.out.println(e.getMessage());
+			e.printStackTrace();
 		}
 	}
 
