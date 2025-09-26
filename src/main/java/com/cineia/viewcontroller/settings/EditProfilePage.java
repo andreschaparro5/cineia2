@@ -100,7 +100,7 @@ public class EditProfilePage {
 
     @FXML
     protected void editProfile(ActionEvent event) {
-        Scene scene = button1.getScene();
+        // Scene scene = button1.getScene();
 
         if ((oldIdField.getText().isEmpty()) &&
             (newIdField.getText().isEmpty()) &&
@@ -185,7 +185,7 @@ public class EditProfilePage {
             Parent appPage = FXMLLoader.load(getClass().getResource("/com/cineia/views/settings.fxml"));
             scene.setRoot(appPage);
         } catch (IOException e) {
-            System.out.println(e.getMessage());
+            e.printStackTrace();
         }
     }
 }

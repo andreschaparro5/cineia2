@@ -1,17 +1,12 @@
 package com.cineia.viewcontroller;
 
-import com.google.gson.*;
 import javafx.event.*;
 import javafx.fxml.*;
 import javafx.scene.control.*;
 import javafx.scene.text.*;
 import javafx.scene.*;
-import javafx.stage.*;
 
 import java.io.*;
-import java.nio.file.*;
-import java.time.*;
-import java.time.format.*;
 
 import com.cineia.Main;
 
@@ -54,7 +49,7 @@ public class SettingsPage {
 			);
 			scene.setRoot(appPage);
 		}catch(IOException e){
-			System.out.println(e.getMessage());
+			e.printStackTrace();
 		}
 	}
 	@FXML protected void deleteAccount(ActionEvent event){
@@ -66,7 +61,7 @@ public class SettingsPage {
 			);
 			scene.setRoot(appPage);
 		}catch(IOException e){
-			System.out.println(e.getMessage());
+			e.printStackTrace();
 		}
 	}
 	@FXML protected void back(ActionEvent event){
@@ -76,7 +71,7 @@ public class SettingsPage {
 			Parent appPage = FXMLLoader.load(getClass().getResource("/com/cineia/views/menu.fxml"));
 			scene.setRoot(appPage);
 		}catch(IOException e){
-			System.out.println(e.getMessage());
+			e.printStackTrace();
 		}
 	}
 }

@@ -126,14 +126,10 @@ public class AppController {
      * @param stars   the number of stars (1–5)
      */
     public void rateMovie(User user, String movieId, int stars) {
-		System.out.println("rateMovie, Movies: "+movies);
-		
-		
         Optional<Movie> movieOpt = movies.stream()
                 .filter(m -> m.getId().equals(movieId))
                 .findFirst();
                 
-		System.out.println("MovieOpt esta vacio?: "+movieOpt.isEmpty());
 
         if (movieOpt.isEmpty()) {
             return;
@@ -155,11 +151,6 @@ public class AppController {
             ratings.add(newRating);
         }
 		
-		System.out.println("Se estan guardando las calificaciones: "+
-			ratings.get(0).getUserId()+" + "+
-			ratings.get(0).getMovieId()+" + "+
-			ratings.get(0).getStars()
-			);
         dao.saveRatings(ratings);
     }
 
@@ -279,8 +270,6 @@ public class AppController {
                 Movie movie = movieOpt.get();
                 double avgRating = averageRatings.getOrDefault(movieId, 0.0);
                 
-                System.out.println(movie.toString());
-                
                 data.append(String.format("%s (%.2f horas) - %s - %s%n",
                         movie.getTitle(),
                         movie.getDuration(),
@@ -355,9 +344,8 @@ public class AppController {
             String durationStr
     ) {
         Optional<Movie> movieOpt = movies.stream().filter(m -> m.getId().equals(id)).findFirst();
-
-        if (movieOpt.isEmpty()) {
-            return "Película no encontrada";
+        if (movieOpt.isEmpty()) { //Retorna que la pelicula no fue encontrada
+            return Main.english ? Main.bundleEn.getString("movie.notfound"): Main.bundleEs.getString("movie.notfound");
         }
 
         Movie movie = movieOpt.get();
@@ -370,8 +358,8 @@ public class AppController {
             try {
                 int year = Integer.parseInt(yearStr);
                 movie.setYear(year);
-            } catch (NumberFormatException e) {
-                return "Formato de año invalido";
+            } catch (NumberFormatException e) { // Por si formato de año invalido
+                return Main.english ? Main.bundleEn.getString("error.format.invalidYear"): Main.bundleEs.getString("error.format.invalidYear");
             }
         }
 
@@ -381,13 +369,13 @@ public class AppController {
             try {
                 double duration = Double.parseDouble(durationStr);
                 movie.setDuration(duration);
-            } catch (NumberFormatException e) {
-                return "Formato de duración inválido";
+            } catch (NumberFormatException e) { // Por si formato de duracion invalida
+                return Main.english ? Main.bundleEn.getString("error.format.invalidDuration"): Main.bundleEs.getString("error.format.invalidDuration");
             }
         }
 
         dao.saveMovies(movies);
-        return "Película actualizada correctamente";
+        return "";
     }
 
     /**
