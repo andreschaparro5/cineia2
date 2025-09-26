@@ -106,6 +106,21 @@ public class AddMoviePage {
         } else {
             messageErrorField.setText("");
         }
+		
+		try{
+			Integer.parseInt(id);
+		}catch(Exception e){
+			e.printStackTrace();
+			 messageErrorField.setText(Main.english ? Main.bundleEn.getString("error.invalidId") : Main.bundleEs.getString("error.invalidId"));
+			return;
+		}
+		
+		if (!(Validations.isValidYear(year))) {
+            messageErrorField.setText(Main.english ? Main.bundleEn.getString("error.invalidYear") : Main.bundleEs.getString("error.invalidYear"));
+            return;
+        } else {
+            messageErrorField.setText("");
+        }
 
         if (!(Validations.isValidYear(year))) {
             messageErrorField.setText(Main.english ? Main.bundleEn.getString("error.invalidYear") : Main.bundleEs.getString("error.invalidYear"));

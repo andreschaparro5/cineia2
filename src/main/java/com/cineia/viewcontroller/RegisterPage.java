@@ -5,12 +5,13 @@ import javafx.fxml.*;
 import javafx.scene.control.*;
 import javafx.scene.*;
 
+import com.cineia.utils.Validations;
 import java.io.*;
 
 import com.cineia.Main;
 
 /**
- * Controlador para la vista principal de la aplicación
+ * Controlador para la vista del registro de la aplicación
  */
 public class RegisterPage {
 	
@@ -79,7 +80,7 @@ public class RegisterPage {
 			(contrasenaField.getText().isEmpty())
 		){
 			messageErrorContrasenaField.setText(
-				Main.english ? Main.bundleEn.getString("validation.empty.password") : Main.bundleEs.getString("validation.empty.password")
+				Main.english ? Main.bundleEn.getString("error.allFields") : Main.bundleEs.getString("error.allFields")
 			);
 			return;
 		}else{
@@ -122,6 +123,15 @@ public class RegisterPage {
 			return;
 		}else{
 			messageErrorContrasenaField.setText("");
+		}
+		
+		if(!Validations.isValidEmail(correoField.getText())){
+			messageErrorCorreoField.setText(
+				Main.english ? Main.bundleEn.getString("error.invalidEmail") : Main.bundleEs.getString("error.invalidEmail")
+			);
+			return;
+		}else{
+			messageErrorCorreoField.setText("");
 		}
 		
 		id = idField.getText();
