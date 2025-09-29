@@ -6,100 +6,131 @@ import javafx.scene.control.*;
 import javafx.scene.*;
 
 import java.io.*;
-
 import java.net.URL;
 import com.cineia.Main;
 
 /**
- * Controlador para la vista principal de la aplicación
+ * Controller for the main page of the application.
+ * It manages user interactions related to logging in, registering, changing the language,
+ * and exiting the application.
  */
 public class MainPage {
-	// private boolean english;
-	
-	@FXML
-	private Button button1;
-	@FXML
-	private Button button2;
-	@FXML
-	private Button button3;
-	@FXML
-	private Button button4;
-	
-	@FXML private void initialize(){
-        if(Main.english){
-			button1.setText(Main.bundleEn.getString("auth.login"));
-			button2.setText(Main.bundleEn.getString("auth.register"));
-			button3.setText(Main.bundleEn.getString("menu.change"));
-			button4.setText(Main.bundleEn.getString("menu.exit"));
-		}else{
-			button1.setText(Main.bundleEs.getString("auth.login"));
-			button2.setText(Main.bundleEs.getString("auth.register"));
-			button3.setText(Main.bundleEs.getString("menu.change"));
-			button4.setText(Main.bundleEs.getString("menu.exit"));
-		}
-	}
-	
-	@FXML protected void change(ActionEvent event){
+    
+    @FXML
+    private Button button1; // Button for login
+    
+    @FXML
+    private Button button2; // Button for registration
+    
+    @FXML
+    private Button button3; // Button for changing language
+    
+    @FXML
+    private Button button4; // Button for exiting the application
+    
+    /**
+     * Initializes the main page by setting the button texts
+     * based on the current language preference (English or Spanish).
+     */
+    @FXML 
+    private void initialize() {
+        if (Main.english) {
+            button1.setText(Main.bundleEn.getString("auth.login"));
+            button2.setText(Main.bundleEn.getString("auth.register"));
+            button3.setText(Main.bundleEn.getString("menu.change"));
+            button4.setText(Main.bundleEn.getString("menu.exit"));
+        } else {
+            button1.setText(Main.bundleEs.getString("auth.login"));
+            button2.setText(Main.bundleEs.getString("auth.register"));
+            button3.setText(Main.bundleEs.getString("menu.change"));
+            button4.setText(Main.bundleEs.getString("menu.exit"));
+        }
+    }
+    
+    /**
+     * Toggles the language preference between English and Spanish
+     * and updates the button texts accordingly.
+     *
+     * @param event The ActionEvent triggered by the change language button click.
+     */
+    @FXML 
+    protected void change(ActionEvent event) {
         Main.english = !Main.english;
         
-        if(Main.english){
-			button1.setText(Main.bundleEn.getString("auth.login"));
-			button2.setText(Main.bundleEn.getString("auth.register"));
-			button3.setText(Main.bundleEn.getString("menu.change"));
-			button4.setText(Main.bundleEn.getString("menu.exit"));
-		}else{
-			button1.setText(Main.bundleEs.getString("auth.login"));
-			button2.setText(Main.bundleEs.getString("auth.register"));
-			button3.setText(Main.bundleEs.getString("menu.change"));
-			button4.setText(Main.bundleEs.getString("menu.exit"));
-		}
-	}
-	
-	@FXML protected void login(ActionEvent event){
-		try {
-			// Cargar la nueva página FXML
-			URL fxmlUrl = getClass().getResource("/com/cineia/views/login.fxml");
-			
-			if (fxmlUrl == null) {
-				throw new IOException("Archivo FXML no encontrado");
-			}
-			
-			Parent loginPage = FXMLLoader.load(fxmlUrl);
-			
-			// Obtener la escena actual
-			Scene now = button1.getScene();
-			
-			// Cambiar la escena
-			now.setRoot(loginPage);
-		} catch (Exception e) {
-			e.printStackTrace();
-		}
-	}
-	@FXML protected void register(ActionEvent event){
-		try {
-			// Cargar la nueva página FXML
-			URL fxmlUrl = getClass().getResource("/com/cineia/views/register.fxml");
-			
-			if (fxmlUrl == null) {
-				throw new IOException("Archivo FXML no encontrado");
-			}
-			
-			Parent loginPage = FXMLLoader.load(fxmlUrl);
-			
-			// Obtener la escena actual
-			Scene now = button1.getScene();
-			
-			// Cambiar la escena
-			now.setRoot(loginPage);
-		} catch (Exception e) {
-			e.printStackTrace();
-		}
-	}
-	@FXML protected void exit(ActionEvent event){
-		System.exit(0); // Exit
-	}
+        if (Main.english) {
+            button1.setText(Main.bundleEn.getString("auth.login"));
+            button2.setText(Main.bundleEn.getString("auth.register"));
+            button3.setText(Main.bundleEn.getString("menu.change"));
+            button4.setText(Main.bundleEn.getString("menu.exit"));
+        } else {
+            button1.setText(Main.bundleEs.getString("auth.login"));
+            button2.setText(Main.bundleEs.getString("auth.register"));
+            button3.setText(Main.bundleEs.getString("menu.change"));
+            button4.setText(Main.bundleEs.getString("menu.exit"));
+        }
+    }
+    
+    /**
+     * Navigates to the login page when the corresponding button is clicked.
+     *
+     * @param event The ActionEvent triggered by the login button click.
+     */
+    @FXML 
+    protected void login(ActionEvent event) {
+        try {
+            // Load the new FXML page
+            URL fxmlUrl = getClass().getResource("/com/cineia/views/login.fxml");
+            
+            if (fxmlUrl == null) {
+                throw new IOException("FXML file not found");
+            }
+            
+            Parent loginPage = FXMLLoader.load(fxmlUrl);
+            
+            // Get the current scene
+            Scene now = button1.getScene();
+            
+            // Change the scene
+            now.setRoot(loginPage);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+    
+    /**
+     * Navigates to the registration page when the corresponding button is clicked.
+     *
+     * @param event The ActionEvent triggered by the register button click.
+     */
+    @FXML 
+    protected void register(ActionEvent event) {
+        try {
+            // Load the new FXML page
+            URL fxmlUrl = getClass().getResource("/com/cineia/views/register.fxml");
+            
+            if (fxmlUrl == null) {
+                throw new IOException("FXML file not found");
+            }
+            
+            Parent registerPage = FXMLLoader.load(fxmlUrl);
+            
+            // Get the current scene
+            Scene now = button1.getScene();
+            
+            // Change the scene
+            now.setRoot(registerPage);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+    
+    /**
+     * Exits the application when the exit button is clicked.
+     *
+     * @param event The ActionEvent triggered by the exit button click.
+     */
+    @FXML 
+    protected void exit(ActionEvent event) {
+        System.exit(0); // Exit the application
+    }
 }
-
-
-
-

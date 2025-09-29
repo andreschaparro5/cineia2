@@ -11,58 +11,64 @@ import com.cineia.Main;
 import com.cineia.utils.Validations;
 
 /**
- * Controlador para la vista de edición de películas
+ * Controller for the movie editing view.
+ * This class manages the user interface for editing movie details,
+ * including input validation and navigation between views.
  */
 public class EditMoviePage {
 
     @FXML
-    private Button button1;
+    private Button button1; // Button to confirm the editing of the movie
 
     @FXML
-    private Button button2;
+    private Button button2; // Button to go back to the previous view
 
     @FXML
-    private Text title;
+    private Text title; // Title text for the edit movie page
 
     @FXML
-    private Label movieIdLabel;
+    private Label movieIdLabel; // Label for the movie ID input field
 
     @FXML
-    private Label titleLabel;
+    private Label titleLabel; // Label for the movie title input field
 
     @FXML
-    private Label genreLabel;
+    private Label genreLabel; // Label for the movie genre input field
 
     @FXML
-    private Label yearLabel;
+    private Label yearLabel; // Label for the movie year input field
 
     @FXML
-    private Label directorLabel;
+    private Label directorLabel; // Label for the movie director input field
 
     @FXML
-    private Label durationLabel;
+    private Label durationLabel; // Label for the movie duration input field
 
     @FXML
-    private TextField idField;
+    private TextField idField; // Input field for the movie ID
 
     @FXML
-    private TextField titleField;
+    private TextField titleField; // Input field for the movie title
 
     @FXML
-    private TextField genreField;
+    private TextField genreField; // Input field for the movie genre
 
     @FXML
-    private TextField yearField;
+    private TextField yearField; // Input field for the movie year
 
     @FXML
-    private TextField directorField;
+    private TextField directorField; // Input field for the movie director
 
     @FXML
-    private TextField durationField;
+    private TextField durationField; // Input field for the movie duration
 
     @FXML
-    private Label messageErrorField;
+    private Label messageErrorField; // Label to display error messages
 
+    /**
+     * Initializes the view by setting the text for labels and buttons
+     * based on the selected language (English or Spanish).
+     */
     @FXML
     private void initialize() {
         if (Main.english) {
@@ -88,6 +94,13 @@ public class EditMoviePage {
         }
     }
 
+    /**
+     * Handles the editing of a movie when the confirm button is clicked.
+     * Validates the input fields and calls the editMovie method from the
+     * application controller. Displays error messages for invalid inputs.
+     *
+     * @param event the action event triggered by clicking the confirm button
+     */
     @FXML
     protected void editMovie(ActionEvent event) {
         String id = idField.getText();
@@ -97,8 +110,8 @@ public class EditMoviePage {
         String director = directorField.getText();
         String duration = durationField.getText();
 
-        String[] entradas = {id, title, genre, year, director, duration};
-        if (!(Validations.areInputsValid(entradas))) {
+        String[] inputs = {id, title, genre, year, director, duration};
+        if (!(Validations.areInputsValid(inputs))) {
             messageErrorField.setText(Main.english
                     ? Main.bundleEn.getString("error.allFields")
                     : Main.bundleEs.getString("error.allFields"));
@@ -106,20 +119,20 @@ public class EditMoviePage {
         } else {
             messageErrorField.setText("");
         }
-		
-		try{
-			Integer.parseInt(id);
-		}catch(Exception e){
-			e.printStackTrace();
-			 messageErrorField.setText(Main.english ? Main.bundleEn.getString("error.invalidId") : Main.bundleEs.getString("error.invalidId"));
-			return;
-		}
-		
+
+        try {
+            Integer.parseInt(id);
+        } catch (Exception e) {
+            e.printStackTrace();
+            messageErrorField.setText(Main.english ? Main.bundleEn.getString("error.invalidId") : Main.bundleEs.getString("error.invalidId"));
+            return;
+        }
+
         if (!(Validations.isValidYear(year))) {
             messageErrorField.setText(Main.english
                     ? Main.bundleEn.getString("error.invalidYear")
                     : Main.bundleEs.getString("error.invalidYear"));
-            return;
+			return;
         } else {
             messageErrorField.setText("");
         }
@@ -135,7 +148,7 @@ public class EditMoviePage {
 
         Scene scene = button1.getScene();
         
-        // Por si pelicula no encontrada
+        // Check if the movie was found and edited successfully
         messageErrorField.setText(Main.appCtrl.editMovie(
                 id,
                 title,
@@ -144,7 +157,7 @@ public class EditMoviePage {
                 director,
                 duration
         ));
-        if (messageErrorField.getText() != "") return;
+        if (!messageErrorField.getText().isEmpty()) return;
 
         try {
             Parent appPage = FXMLLoader.load(getClass().getResource("/com/cineia/views/manage-movies.fxml"));
@@ -154,6 +167,11 @@ public class EditMoviePage {
         }
     }
 
+    /**
+     * Navigates back to the previous movie management page when the back button is clicked.
+     *
+     * @param event the action event triggered by clicking the back button
+     */
     @FXML
     protected void back(ActionEvent event) {
         Scene scene = button2.getScene();

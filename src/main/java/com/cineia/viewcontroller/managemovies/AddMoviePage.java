@@ -5,65 +5,76 @@ import javafx.fxml.*;
 import javafx.scene.control.*;
 import javafx.scene.text.*;
 import javafx.scene.*;
-
 import java.io.*;
 
 import com.cineia.Main;
 import com.cineia.utils.Validations;
 
 /**
- * Controlador para la vista de añadir películas
+ * The AddMoviePage class is responsible for managing the user interface 
+ * for adding a new movie to the application. It allows users to input 
+ * various details about the movie, such as ID, title, genre, year, 
+ * director, and duration. The class also validates the input fields 
+ * before adding the movie to the system.
+ * 
+ * This class uses JavaFX for the user interface and is linked to an FXML 
+ * file for layout. It supports both English and Spanish languages based on 
+ * the user's preference.
  */
 public class AddMoviePage {
 
     @FXML
-    private Button button1;
+    private Button button1; // Button to confirm adding the movie
 
     @FXML
-    private Button button2;
+    private Button button2; // Button to navigate back to the previous menu
 
     @FXML
-    private Text title;
+    private Text title; // Title text displayed on the page
 
     @FXML
-    private Label movieId;
+    private Label movieId; // Label for the movie ID input field
 
     @FXML
-    private Label titleLabel;
+    private Label titleLabel; // Label for the movie title input field
 
     @FXML
-    private Label genreLabel;
+    private Label genreLabel; // Label for the movie genre input field
 
     @FXML
-    private Label yearLabel;
+    private Label yearLabel; // Label for the movie year input field
 
     @FXML
-    private Label directorLabel;
+    private Label directorLabel; // Label for the movie director input field
 
     @FXML
-    private Label durationLabel;
+    private Label durationLabel; // Label for the movie duration input field
 
     @FXML
-    private TextField idField;
+    private TextField idField; // Input field for the movie ID
 
     @FXML
-    private TextField titleField;
+    private TextField titleField; // Input field for the movie title
 
     @FXML
-    private TextField genreField;
+    private TextField genreField; // Input field for the movie genre
 
     @FXML
-    private TextField yearField;
+    private TextField yearField; // Input field for the movie year
 
     @FXML
-    private TextField directorField;
+    private TextField directorField; // Input field for the movie director
 
     @FXML
-    private TextField durationField;
+    private TextField durationField; // Input field for the movie duration
 
     @FXML
-    private Label messageErrorField;
+    private Label messageErrorField; // Label to display error messages
 
+    /**
+     * Initializes the AddMoviePage by setting the text for the title, 
+     * labels, and buttons based on the current language setting.
+     */
     @FXML
     private void initialize() {
         if (Main.english) {
@@ -89,6 +100,15 @@ public class AddMoviePage {
         }
     }
 
+    /**
+     * Adds a new movie with the details provided in the input fields. 
+     * Validates the input fields to ensure all required information is 
+     * present and correctly formatted. If validation fails, an error 
+     * message is displayed. If successful, the movie is added to the 
+     * application and the user is navigated back to the manage movies page.
+     *
+     * @param event The ActionEvent triggered by clicking the add movie button.
+     */
     @FXML
     protected void addMovie(ActionEvent event) {
         String id = idField.getText();
@@ -101,25 +121,19 @@ public class AddMoviePage {
         String[] entradas = { id, title, genre, year, director, duration };
 
         if (!(Validations.areInputsValid(entradas))) {
-            messageErrorField.setText(Main.english ? Main.bundleEn.getString("error.allFields") : Main.bundleEs.getString("error.allFields"));
+            messageErrorField.setText(Main.english ? Main.bundleEn.getString("error.allFields") : Main.bundleEs.get
+            .getString("error.allFields"));
             return;
         } else {
             messageErrorField.setText("");
         }
-		
-		try{
-			Integer.parseInt(id);
-		}catch(Exception e){
-			e.printStackTrace();
-			 messageErrorField.setText(Main.english ? Main.bundleEn.getString("error.invalidId") : Main.bundleEs.getString("error.invalidId"));
-			return;
-		}
-		
-		if (!(Validations.isValidYear(year))) {
-            messageErrorField.setText(Main.english ? Main.bundleEn.getString("error.invalidYear") : Main.bundleEs.getString("error.invalidYear"));
+
+        try {
+            Integer.parseInt(id);
+        } catch (Exception e) {
+            e.printStackTrace();
+            messageErrorField.setText(Main.english ? Main.bundleEn.getString("error.invalidId") : Main.bundleEs.getString("error.invalidId"));
             return;
-        } else {
-            messageErrorField.setText("");
         }
 
         if (!(Validations.isValidYear(year))) {
@@ -156,6 +170,11 @@ public class AddMoviePage {
         }
     }
 
+    /**
+     * Navigates back to the previous menu when the back button is clicked.
+     *
+     * @param event The ActionEvent triggered by clicking the back button.
+     */
     @FXML
     protected void back(ActionEvent event) {
         Scene scene = button2.getScene();

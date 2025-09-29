@@ -1,5 +1,3 @@
-
-
 package com.cineia.viewcontroller;
 
 import javafx.event.*;
@@ -13,89 +11,100 @@ import java.io.*;
 import com.cineia.Main;
 
 /**
- * Controlador para la vista principal de la aplicación
+ * Controller for the main view of the application that handles user login functionality.
+ * It manages the user interface for logging in and navigating back to the previous screen.
  */
 public class LoginPage {
-	
-	@FXML
-	private Text title;
-	
-	@FXML
-	private TextField idField;
-	
-	@FXML
-	private Label passwordLabel;
-	
-	@FXML
-	private PasswordField contrasenaField;
+    
+    @FXML
+    private Text title;
+    
+    @FXML
+    private TextField idField;
+    
+    @FXML
+    private Label passwordLabel;
+    
+    @FXML
+    private PasswordField contrasenaField;
 
-	@FXML
-	private Label messageErrorField;
-	
-	@FXML
-	private Button button1;
-	
-	@FXML
-	private Button button2;
-	
-	private String id;
-	private String password;
-	
-	@FXML private void initialize(){
-		if(Main.english){
-			title.setText(Main.bundleEn.getString("auth.login"));
-			passwordLabel.setText(Main.bundleEn.getString("auth.password"));
-			button1.setText(Main.bundleEn.getString("auth.login"));
-			button2.setText(Main.bundleEn.getString("menu.back"));
-		}else{
-			title.setText(Main.bundleEs.getString("auth.login"));
-			passwordLabel.setText(Main.bundleEs.getString("auth.password"));
-			button1.setText(Main.bundleEs.getString("auth.login"));
-			button2.setText(Main.bundleEs.getString("menu.back"));
-		}
-	}
-	
-	@FXML protected void obtenerDatos(ActionEvent event){
-		
-		id = idField.getText();
-		password = contrasenaField.getText();
-		
-		String[] credenciales = {id, password};
-		
-		String message = Main.authCtrl.login(credenciales);
-		
-		if(message == null){
-			messageErrorField.setText(
-				Main.english ? Main.bundleEn.getString("validation.id") : Main.bundleEs.getString("validation.id")
-			);
-			return;
-		}else{
-			messageErrorField.setText("");
-		}
-		
-		Scene scene = idField.getScene();
-		
-		try{
-			Parent appPage = FXMLLoader.load(getClass().getResource("/com/cineia/views/menu.fxml"));
-			scene.setRoot(appPage);
-		}catch(IOException e){
-			e.printStackTrace();
-		}
-	}
+    @FXML
+    private Label messageErrorField;
+    
+    @FXML
+    private Button button1;
+    
+    @FXML
+    private Button button2;
+    
+    private String id;
+    private String password;
+    
+    /**
+     * Initializes the login page by setting the title, password label, and button texts
+     * based on the current language preference (English or Spanish).
+     */
+    @FXML 
+    private void initialize() {
+        if (Main.english) {
+            title.setText(Main.bundleEn.getString("auth.login"));
+            passwordLabel.setText(Main.bundleEn.getString("auth.password"));
+            button1.setText(Main.bundleEn.getString("auth.login"));
+            button2.setText(Main.bundleEn.getString("menu.back"));
+        } else {
+            title.setText(Main.bundleEs.getString("auth.login"));
+            passwordLabel.setText(Main.bundleEs.getString("auth.password"));
+            button1.setText(Main.bundleEs.getString("auth.login"));
+            button2.setText(Main.bundleEs.getString("menu.back"));
+        }
+    }
+    
+    /**
+     * Collects user input data for login, validates the credentials,
+     * and navigates to the main menu if the login is successful.
+     *
+     * @param event The ActionEvent triggered by the login button click.
+     */
+    @FXML 
+    protected void obtenerDatos(ActionEvent event) {
+        id = idField.getText();
+        password = contrasenaField.getText();
+        
+        String[] credentials = {id, password};
+        
+        String message = Main.authCtrl.login(credentials);
+        
+        if (message == null) {
+            messageErrorField.setText(
+                Main.english ? Main.bundleEn.getString("validation.id") : Main.bundleEs.getString("validation.id")
+            );
+            return;
+        } else {
+            messageErrorField.setText("");
+        }
+        
+        Scene scene = idField.getScene();
+        
+        try {
+            Parent appPage = FXMLLoader.load(getClass().getResource("/com/cineia/views/menu.fxml"));
+            scene.setRoot(appPage);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
 
-	@FXML protected void back() {
-		Scene scene = idField.getScene();
+    /**
+     * Navigates back to the main view when the back button is clicked.
+     */
+    @FXML 
+    protected void back() {
+        Scene scene = idField.getScene();
 
-		try{
-			Parent appPage = FXMLLoader.load(getClass().getResource("/com/cineia/views/main-view.fxml"));
-			scene.setRoot(appPage);
-		}catch(IOException e){
-			e.printStackTrace();
-		}
-	}
-
+        try {
+            Parent appPage = FXMLLoader.load(getClass().getResource("/com/cineia/views/main-view.fxml"));
+            scene.setRoot(appPage);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
 }
-
-
-
-

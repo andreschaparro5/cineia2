@@ -16,34 +16,40 @@ import java.io.IOException;
 import com.cineia.Main;
 
 /**
- * Controlador para la vista de eliminación de cuentas
+ * Controller for the account deletion view.
+ * This class handles the user interface for deleting an account,
+ * including input validation and navigation between views.
  */
 public class DeleteAccountPage {
 
     @FXML
-    private Button button1;
+    private Button button1; // Button to confirm account deletion
 
     @FXML
-    private Button button2;
+    private Button button2; // Button to go back to the previous view
 
     @FXML
-    private Text title;
+    private Text title; // Title text for the deletion page
 
     @FXML
-    private Label idLabel;
+    private Label idLabel; // Label for the account ID input field
 
     @FXML
-    private TextField idField;
+    private TextField idField; // Input field for the account ID
 
     @FXML
-    private Text passwordLabel;
+    private Text passwordLabel; // Label for the password input field
 
     @FXML
-    private PasswordField contrasenaField;
+    private PasswordField contrasenaField; // Input field for the password
 
     @FXML
-    private Label messageErrorField;
+    private Label messageErrorField; // Label to display error messages
 
+    /**
+     * Initializes the view by setting the text for labels and buttons
+     * based on the selected language (English or Spanish).
+     */
     @FXML
     private void initialize() {
         if (Main.english) {
@@ -61,6 +67,14 @@ public class DeleteAccountPage {
         }
     }
 
+    /**
+     * Handles the account deletion process when the confirm button is clicked.
+     * Validates the input fields and calls the deleteAccount method from the
+     * authentication controller. Navigates to the main page if the current user
+     * is deleted, otherwise returns to the settings page.
+     *
+     * @param event the action event triggered by clicking the confirm button
+     */
     @FXML
     protected void deleteAccount(ActionEvent event) {
         Scene scene = button1.getScene();
@@ -100,7 +114,7 @@ public class DeleteAccountPage {
 
         Main.authCtrl.deleteAccount(data);
 
-        // If que devuelve al main page si el usuario elimina el usuario actual
+        // If the current user is deleted, navigate to the main page
         if(Main.authService.getCurrentUser() == null) {
             try {
                 Parent appPage = FXMLLoader.load(
@@ -123,6 +137,11 @@ public class DeleteAccountPage {
         }
     }
 
+    /**
+     * Navigates back to the previous settings page when the back button is clicked.
+     *
+     * @param event the action event triggered by clicking the back button
+     */
     @FXML
     protected void back(ActionEvent event) {
         Scene scene = button2.getScene();
@@ -132,8 +151,9 @@ public class DeleteAccountPage {
                     getClass().getResource("/com/cineia/views/settings.fxml")
             );
             scene.setRoot(appPage);
-        } catch (IOException e) {
-            e.printStackTrace();
+            } catch (IOException e) {
+				e.printStackTrace();
         }
     }
 }
+

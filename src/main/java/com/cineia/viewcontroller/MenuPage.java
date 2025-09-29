@@ -10,109 +10,161 @@ import java.io.*;
 import com.cineia.Main;
 
 /**
- * Controlador para la vista principal de la aplicación
+ * Controller for the menu view of the application.
+ * It manages user interactions related to navigating to different sections of the application,
+ * including managing movies, rating movies, viewing reports, getting recommendations, 
+ * accessing settings, and logging out.
  */
 public class MenuPage {
-	
-	@FXML
-	private Button button1;
-	@FXML
-	private Button button2;
-	@FXML
-	private Button button3;
-	@FXML
-	private Button button4;
-	@FXML
-	private Button button5;
-	@FXML
-	private Button button6;
-	
-	@FXML
-	private Label currentUser;
-	
-	@FXML private void initialize(){
-		if(Main.english){
-			currentUser.setText(Main.bundleEn.getString("user")+Main.authService.getCurrentUser().getName());
-			button1.setText(Main.bundleEn.getString("menu.movies"));
-			button2.setText(Main.bundleEn.getString("menu.rate"));
-			button3.setText(Main.bundleEn.getString("menu.reports"));
-			button4.setText(Main.bundleEn.getString("menu.recommend"));
-			button5.setText(Main.bundleEn.getString("menu.settings"));
-			button6.setText(Main.bundleEn.getString("menu.logout"));
-		}else{
-			currentUser.setText(Main.bundleEs.getString("user")+Main.authService.getCurrentUser().getName());
-			button1.setText(Main.bundleEs.getString("menu.movies"));
-			button2.setText(Main.bundleEs.getString("menu.rate"));
-			button3.setText(Main.bundleEs.getString("menu.reports"));
-			button4.setText(Main.bundleEs.getString("menu.recommend"));
-			button5.setText(Main.bundleEs.getString("menu.settings"));
-			button6.setText(Main.bundleEs.getString("menu.logout"));
-		}
-	}
-	
-	@FXML protected void manageMovies(ActionEvent event){
-		Scene scene = button1.getScene();
-		
-		try{
-			Parent appPage = FXMLLoader.load(getClass().getResource("/com/cineia/views/manage-movies.fxml"));
-			scene.setRoot(appPage);
-		}catch(IOException e){
+    
+    @FXML
+    private Button button1;
+    
+    @FXML
+    private Button button2;
+    
+    @FXML
+    private Button button3;
+    
+    @FXML
+    private Button button4;
+    
+    @FXML
+    private Button button5;
+    
+    @FXML
+    private Button button6;
+    
+    @FXML
+    private Label currentUser;
+    
+    /**
+     * Initializes the menu page by setting the current user label and button texts
+     * based on the current language preference (English or Spanish).
+     */
+    @FXML 
+    private void initialize() {
+        if (Main.english) {
+            currentUser.setText(Main.bundleEn.getString("user") + Main.authService.getCurrentUser().getName());
+            button1.setText(Main.bundleEn.getString("menu.movies"));
+            button2.setText(Main.bundleEn.getString("menu.rate"));
+            button3.setText(Main.bundleEn.getString("menu.reports"));
+            button4.setText(Main.bundleEn.getString("menu.recommend"));
+            button5.setText(Main.bundleEn.getString("menu.settings"));
+            button6.setText(Main.bundleEn.getString("menu.logout"));
+        } else {
+            currentUser.setText(Main.bundleEs.getString("user") + Main.authService.getCurrentUser().getName());
+            button1.setText(Main.bundleEs.getString("menu.movies"));
+            button2.setText(Main.bundleEs.getString("menu.rate"));
+            button3.setText(Main.bundleEs.getString("menu.reports"));
+            button4.setText(Main.bundleEs.getString("menu.recommend"));
+            button5.setText(Main.bundleEs.getString("menu.settings"));
+            button6.setText(Main.bundleEs.getString("menu.logout"));
+        }
+    }
+    
+    /**
+     * Navigates to the manage movies page when the corresponding button is clicked.
+     *
+     * @param event The ActionEvent triggered by the manage movies button click.
+     */
+    @FXML 
+    protected void manageMovies(ActionEvent event) {
+        Scene scene = button1.getScene();
+        
+        try {
+            Parent appPage = FXMLLoader.load(getClass().getResource("/com/cineia/views/manage-movies.fxml"));
+            scene.setRoot(appPage);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+    
+    /**
+     * Navigates to the rate movie page when the corresponding button is clicked.
+     *
+     * @param event The ActionEvent triggered by the rate movie button click.
+     */
+    @FXML 
+    protected void rateMovie(ActionEvent event) {
+        Scene scene = button2.getScene();
+        
+        try {
+            Parent appPage = FXMLLoader.load(getClass().getResource("/com/cineia/views/rate-movie.fxml"));
+            scene.setRoot(appPage);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+    
+    /**
+     * Navigates to the reports page when the corresponding button is clicked.
+     *
+     * @param event The ActionEvent triggered by the reports button click.
+     */
+    @FXML 
+    protected void reports(ActionEvent event) {
+        Scene scene = button3.getScene();
+        
+        try {
+            Parent appPage = FXMLLoader.load(getClass().getResource("/com/cineia/views/reports.fxml"));
+            scene.setRoot(appPage);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+    
+    /**
+     * Navigates to the get recommendations page when the corresponding button is clicked.
+     *
+     * @param event The ActionEvent triggered by the get recommendations button click.
+     */
+    @FXML 
+    protected void getRecommendations(ActionEvent event) {
+        Scene scene = button4.getScene();
+        
+        try {
+            Parent appPage = FXMLLoader.load(getClass().getResource("/com/cineia/views/get-recommendations.fxml"));
+            scene.setRoot(appPage);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+    
+    /**
+     * Navigates to the settings page when the corresponding button is clicked.
+     *
+     * @param event The ActionEvent triggered by the settings button click.
+     */
+    @FXML 
+    protected void settings(ActionEvent event) {
+        Scene scene = button5.getScene();
+        
+        try {
+            Parent appPage = FXMLLoader.load(getClass().getResource("/com/cineia/views/settings.fxml"));
+            scene.setRoot(appPage);
+        } catch (IOException e) {
 			e.printStackTrace();
-		}
-	}
-	
-	@FXML protected void rateMovie(ActionEvent event){
-		Scene scene = button2.getScene();
-		
-		try{
-			Parent appPage = FXMLLoader.load(getClass().getResource("/com/cineia/views/rate-movie.fxml"));
-			scene.setRoot(appPage);
-		}catch(IOException e){
-			e.printStackTrace();
-		}
-	}
-	@FXML protected void reports(ActionEvent event){
-		Scene scene = button3.getScene();
-		
-		try{
-			Parent appPage = FXMLLoader.load(getClass().getResource("/com/cineia/views/reports.fxml"));
-			scene.setRoot(appPage);
-		}catch(IOException e){
-			e.printStackTrace();
-		}
-	}
-	@FXML protected void getRecommendations(ActionEvent event){
-		Scene scene = button4.getScene();
-		
-		try{
-			Parent appPage = FXMLLoader.load(getClass().getResource("/com/cineia/views/get-recommendations.fxml"));
-			scene.setRoot(appPage);
-		}catch(IOException e){
-			e.printStackTrace();
-		}
-	}
-	@FXML protected void settings(ActionEvent event){
-		Scene scene = button5.getScene();
-		
-		try{
-			Parent appPage = FXMLLoader.load(getClass().getResource("/com/cineia/views/settings.fxml"));
-			scene.setRoot(appPage);
-		}catch(IOException e){
-			e.printStackTrace();
-		}
-	}
-	@FXML protected void logout(ActionEvent event){
-		Scene scene = button6.getScene();
-		
-		try{
-			Parent appPage = FXMLLoader.load(getClass().getResource("/com/cineia/views/main-view.fxml"));
-			scene.setRoot(appPage);
-		}catch(IOException e){
-			e.printStackTrace();
-		}
-	}
+        }
+    }
+    
+    /**
+     * Logs out the current user and navigates back to the main view when the logout button is clicked.
+     *
+     * @param event The ActionEvent triggered by the logout button click.
+     */
+    @FXML 
+    protected void logout(ActionEvent event) {
+        Scene scene = button6.getScene();
+        
+        try {
+            Parent appPage = FXMLLoader.load(getClass().getResource("/com/cineia/views/main-view.fxml"));
+            scene.setRoot(appPage);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
 }
-
 
 
 
