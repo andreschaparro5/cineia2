@@ -121,8 +121,7 @@ public class AddMoviePage {
         String[] entradas = { id, title, genre, year, director, duration };
 
         if (!(Validations.areInputsValid(entradas))) {
-            messageErrorField.setText(Main.english ? Main.bundleEn.getString("error.allFields") : Main.bundleEs.get
-            .getString("error.allFields"));
+            messageErrorField.setText(Main.english ? Main.bundleEn.getString("error.allFields") : Main.bundleEs.getString("error.allFields"));
             return;
         } else {
             messageErrorField.setText("");

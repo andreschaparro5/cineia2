@@ -24,10 +24,7 @@ public class ListMoviesPage {
     private Label listMovies; // Label to display the list of movies
 
     @FXML
-    private Button button1; // Button to confirm and proceed
-
-    @FXML
-    private Button button2; // Button to go back to the previous view
+    private Button button1; // Button to go back to the previous view
 
     /**
      * Initializes the view by setting the text for the title and buttons
@@ -37,24 +34,11 @@ public class ListMoviesPage {
     private void initialize() {
         if (Main.english) {
             title.setText(Main.bundleEn.getString("movie.list"));
-            button1.setText(Main.bundleEn.getString("menu.ok"));
-            button2.setText(Main.bundleEn.getString("menu.back"));
+            button1.setText(Main.bundleEn.getString("menu.back"));
         } else {
             title.setText(Main.bundleEs.getString("movie.list"));
-            button1.setText(Main.bundleEs.getString("menu.ok"));
-            button2.setText(Main.bundleEs.getString("menu.back"));
+            button1.setText(Main.bundleEs.getString("menu.back"));
         }
-    }
-
-    /**
-     * Displays the list of movies when the show button is clicked.
-     * Retrieves the movie list from the application controller and sets it
-     * to the listMovies label.
-     *
-     * @param event the action event triggered by clicking the show button
-     */
-    @FXML
-    protected void show(ActionEvent event) {
         listMovies.setText(Main.appCtrl.getMovies());
     }
 
@@ -65,7 +49,7 @@ public class ListMoviesPage {
      */
     @FXML
     protected void back(ActionEvent event) {
-        Scene scene = button2.getScene();
+        Scene scene = button1.getScene();
 
         try {
             Parent appPage = FXMLLoader.load(getClass().getResource("/com/cineia/views/manage-movies.fxml"));

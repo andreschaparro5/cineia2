@@ -21,23 +21,19 @@ public class GetRecommendationsPage {
     @FXML
     private Button button1;
     
-    @FXML
-    private Button button2;
-    
     /**
-     * Displays the recommendations for the current user when the associated button is clicked.
-     *
-     * @param event The ActionEvent triggered by the button click.
+     * Initializes the page
      */
     @FXML 
-    protected void show(ActionEvent event) {
-        listRecommendations.setText(
-            Main.appCtrl.showRecommendations(
-                Main.authCtrl.getAuthService().getCurrentUser() // Change appCtrl.getAuthService() to authCtrl
-                                                                // This is better because authCtrl has all the
-                                                                // updated data of the program
+    private void initialize() {
+		listRecommendations.setText(
+			Main.appCtrl.showRecommendations(
+				Main.authCtrl.getAuthService().getCurrentUser() // Change appCtrl.getAuthService() to authCtrl
+																// This is better because authCtrl has all the
+																// updated data of the program
         ));
-    }
+	}
+
     
     /**
      * Navigates back to the main menu when the associated button is clicked.
@@ -46,7 +42,7 @@ public class GetRecommendationsPage {
      */
     @FXML 
     protected void back(ActionEvent event) {
-        Scene scene = button2.getScene();
+        Scene scene = button1.getScene();
         
         try {
             Parent appPage = FXMLLoader.load(getClass().getResource("/com/cineia/views/menu.fxml"));

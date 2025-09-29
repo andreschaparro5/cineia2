@@ -14,11 +14,9 @@
 		
 		<Text fx:id="title" text="List Movies" styleClass="title"/>
 		
-		<Button fx:id="button1" text="Show" layoutX="150.0" layoutY="160.0" onAction="#show" styleClass="button"/>
+		<Label fx:id="listMovies" text="" styleClass="recommendation"/>
 		
-		<Label fx:id="listMovies" text=""/>
-		
-		<Button fx:id="button2" text="Back" layoutX="150.0" layoutY="160.0" onAction="#back" styleClass="close-button"/>
+		<Button fx:id="button1" text="Back" layoutX="150.0" layoutY="160.0" onAction="#back" styleClass="close-button"/>
 	</VBox>
 	
 </GridPane>
