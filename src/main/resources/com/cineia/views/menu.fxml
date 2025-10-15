@@ -10,7 +10,7 @@
 <GridPane fx:controller="com.cineia.viewcontroller.MenuPage" 
 	xmlns:fx="http://javafx.com/fxml" alignment="CENTER" hgap="15" vgap="25">
 
-	<VBox spacing="10">
+	<VBox spacing="10" styleClass="background-box">
 		
 		<Text text="CineIA" styleClass="title"/>
 		

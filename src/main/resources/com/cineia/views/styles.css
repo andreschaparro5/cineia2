@@ -144,8 +144,17 @@
     -fx-font-family: "Verdana";
 }
 
-
-
+.background-box{
+	-fx-background-color: #C9C9C9; /* gris claro */
+    -fx-text-fill: white;
+    -fx-font-size: 25px;
+    -fx-padding: 20px 40px;
+    -fx-background-radius: 20px;
+/*
+    -fx-border-radius: 200px;
+*/
+    -fx-alignment: center; 
+}
 
 
 
