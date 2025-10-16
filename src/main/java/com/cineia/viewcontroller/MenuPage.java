@@ -36,6 +36,9 @@ public class MenuPage {
     private Button button6;
     
     @FXML
+    private Button button7;
+    
+    @FXML
     private Label currentUser;
     
     /**
@@ -51,7 +54,8 @@ public class MenuPage {
             button3.setText(Main.bundleEn.getString("menu.reports"));
             button4.setText(Main.bundleEn.getString("menu.recommend"));
             button5.setText(Main.bundleEn.getString("menu.settings"));
-            button6.setText(Main.bundleEn.getString("menu.logout"));
+            button6.setText(Main.bundleEn.getString("menu.change"));
+            button7.setText(Main.bundleEn.getString("menu.logout"));
         } else {
             currentUser.setText(Main.bundleEs.getString("user") + Main.authService.getCurrentUser().getName());
             button1.setText(Main.bundleEs.getString("menu.movies"));
@@ -59,7 +63,37 @@ public class MenuPage {
             button3.setText(Main.bundleEs.getString("menu.reports"));
             button4.setText(Main.bundleEs.getString("menu.recommend"));
             button5.setText(Main.bundleEs.getString("menu.settings"));
-            button6.setText(Main.bundleEs.getString("menu.logout"));
+            button6.setText(Main.bundleEs.getString("menu.change"));
+            button7.setText(Main.bundleEs.getString("menu.logout"));
+        }
+    }
+    
+    
+    /**
+     * Change the language (English or Spanish).
+     */
+    @FXML 
+    protected void change(ActionEvent event) {
+        Main.english = !Main.english;
+        
+        if (Main.english) {
+            currentUser.setText(Main.bundleEn.getString("user") + Main.authService.getCurrentUser().getName());
+            button1.setText(Main.bundleEn.getString("menu.movies"));
+            button2.setText(Main.bundleEn.getString("menu.rate"));
+            button3.setText(Main.bundleEn.getString("menu.reports"));
+            button4.setText(Main.bundleEn.getString("menu.recommend"));
+            button5.setText(Main.bundleEn.getString("menu.settings"));
+            button6.setText(Main.bundleEn.getString("menu.change"));
+            button7.setText(Main.bundleEn.getString("menu.logout"));
+        } else {
+            currentUser.setText(Main.bundleEs.getString("user") + Main.authService.getCurrentUser().getName());
+            button1.setText(Main.bundleEs.getString("menu.movies"));
+            button2.setText(Main.bundleEs.getString("menu.rate"));
+            button3.setText(Main.bundleEs.getString("menu.reports"));
+            button4.setText(Main.bundleEs.getString("menu.recommend"));
+            button5.setText(Main.bundleEs.getString("menu.settings"));
+            button6.setText(Main.bundleEs.getString("menu.change"));
+            button7.setText(Main.bundleEs.getString("menu.logout"));
         }
     }
     
