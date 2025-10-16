@@ -14,7 +14,20 @@
 		
 		<Text fx:id="title" text="List Movies" styleClass="title"/>
 		
+<!--
 		<Label fx:id="listMovies" text="" styleClass="recommendation"/>
+-->
+		
+		<TableView fx:id="table" prefWidth="400">
+			<columns>
+				<TableColumn text="" fx:id="colId" />
+				<TableColumn text="" fx:id="colTitle" />
+				<TableColumn text="" fx:id="colGenre" />
+				<TableColumn text="" fx:id="colYear" />
+				<TableColumn text="" fx:id="colDirector" />
+				<TableColumn text="" fx:id="colDuration" />
+			</columns>
+		</TableView>
 		
 		<Button fx:id="button1" text="Back" layoutX="150.0" layoutY="160.0" onAction="#back" styleClass="close-button"/>
 	</VBox>
