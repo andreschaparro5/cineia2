@@ -5,7 +5,8 @@ import javafx.fxml.*;
 import javafx.scene.control.*;
 import javafx.scene.*;
 
-import com.cineia.utils.Validations;
+import com.cineia.controller.ValidationController;
+
 import java.io.*;
 
 import com.cineia.Main;
@@ -62,6 +63,8 @@ public class RegisterPage {
     private String nombre;
     private String correo;
     private String password;
+    
+    private ValidationController validations = new ValidationController();
     
     /**
      * Initializes the registration page by setting the labels and button texts
@@ -144,7 +147,7 @@ public class RegisterPage {
             messageErrorContrasenaField.setText("");
         }
         
-        if (!Validations.isValidEmail(correoField.getText())) {
+        if (!validations.isValidEmail(correoField.getText())) {
             messageErrorCorreoField.setText(
                 Main.english ? Main.bundleEn.getString("error.invalidEmail") : Main.bundleEs.getString("error.invalidEmail")
             );

@@ -8,7 +8,7 @@ import javafx.scene.*;
 import java.io.*;
 
 import com.cineia.Main;
-import com.cineia.utils.Validations;
+import com.cineia.controller.ValidationController;
 
 /**
  * The AddMoviePage class is responsible for managing the user interface 
@@ -70,7 +70,9 @@ public class AddMoviePage {
 
     @FXML
     private Label messageErrorField; // Label to display error messages
-
+	
+	private ValidationController validations = new ValidationController();
+	
     /**
      * Initializes the AddMoviePage by setting the text for the title, 
      * labels, and buttons based on the current language setting.
@@ -120,7 +122,7 @@ public class AddMoviePage {
 
         String[] entradas = { id, title, genre, year, director, duration };
 
-        if (!(Validations.areInputsValid(entradas))) {
+        if (!(validations.areInputsValid(entradas))) {
             messageErrorField.setText(Main.english ? Main.bundleEn.getString("error.allFields") : Main.bundleEs.getString("error.allFields"));
             return;
         } else {
@@ -135,14 +137,14 @@ public class AddMoviePage {
             return;
         }
 
-        if (!(Validations.isValidYear(year))) {
+        if (!(validations.isValidYear(year))) {
             messageErrorField.setText(Main.english ? Main.bundleEn.getString("error.invalidYear") : Main.bundleEs.getString("error.invalidYear"));
             return;
         } else {
             messageErrorField.setText("");
         }
 
-        if (!(Validations.isValidDuration(duration))) {
+        if (!(validations.isValidDuration(duration))) {
             messageErrorField.setText(Main.english ? Main.bundleEn.getString("error.invalidDuration") : Main.bundleEs.getString("error.invalidDuration"));
             return;
         } else {

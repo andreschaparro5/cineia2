@@ -11,7 +11,7 @@ import javafx.scene.text.Text;
 import java.io.IOException;
 
 import com.cineia.Main;
-import com.cineia.utils.Validations;
+import com.cineia.controller.ValidationController;
 
 /**
  * Controller for the edit profile view of the application.
@@ -76,7 +76,9 @@ public class EditProfilePage {
 
     @FXML
     private Label messageErrorField; // General error message label
-
+	
+	private ValidationController validations = new ValidationController();
+	
     /**
      * Initializes the edit profile page by setting the labels and button texts
      * based on the current language preference (English or Spanish).
@@ -112,12 +114,15 @@ public class EditProfilePage {
      */
     @FXML
     protected void editProfile(ActionEvent event) {
-        if ((oldIdField.getText().isEmpty()) &&
-            (newIdField.getText().isEmpty()) &&
-            (nombreField.getText().isEmpty()) &&
-            (correoField.getText().isEmpty()) &&
-            (contrasenaField.getText().isEmpty())
-        ) {
+		String oldId = oldIdField.getText();
+		String newId = newIdField.getText();
+		String nombre = nombreField.getText();
+		String correo = correoField.getText();
+		String contrasena = contrasenaField.getText();
+		
+		String[] inputs = {oldId, newId, nombre, correo, contrasena};
+		
+        if(!validations.areInputsValid(inputs)) {
             messageErrorField.setText(Main.english
                     ? Main.bundleEn.getString("error.emptyFields")
                     : Main.bundleEs.getString("error.emptyFields"));
@@ -145,6 +150,8 @@ public class EditProfilePage {
             return;
         }
         messageErrorNewIdField.setText("");
+        
+        
 
         if (nombreField.getText().isEmpty()) {
             messageErrorNombreField.setText(Main.english
@@ -155,7 +162,7 @@ public class EditProfilePage {
             messageErrorNombreField.setText("");
         }
 
-        if (!Validations.isValidEmail(correoField.getText())) {
+        if (!validations.isValidEmail(correoField.getText())) {
             messageErrorCorreoField.setText(Main.english
                     ? Main.bundleEn.getString("error.invalidEmail")
                     : Main.bundleEs.getString("error.invalidEmail"));

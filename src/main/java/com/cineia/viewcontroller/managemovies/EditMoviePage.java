@@ -8,7 +8,7 @@ import javafx.scene.*;
 import java.io.*;
 
 import com.cineia.Main;
-import com.cineia.utils.Validations;
+import com.cineia.controller.ValidationController;
 
 /**
  * Controller for the movie editing view.
@@ -64,6 +64,8 @@ public class EditMoviePage {
 
     @FXML
     private Label messageErrorField; // Label to display error messages
+    
+    private ValidationController validations = new ValidationController();
 
     /**
      * Initializes the view by setting the text for labels and buttons
@@ -111,7 +113,7 @@ public class EditMoviePage {
         String duration = durationField.getText();
 
         String[] inputs = {id, title, genre, year, director, duration};
-        if (!(Validations.areInputsValid(inputs))) {
+        if (!(validations.areInputsValid(inputs))) {
             messageErrorField.setText(Main.english
                     ? Main.bundleEn.getString("error.allFields")
                     : Main.bundleEs.getString("error.allFields"));
@@ -128,7 +130,7 @@ public class EditMoviePage {
             return;
         }
 
-        if (!(Validations.isValidYear(year))) {
+        if (!(validations.isValidYear(year))) {
             messageErrorField.setText(Main.english
                     ? Main.bundleEn.getString("error.invalidYear")
                     : Main.bundleEs.getString("error.invalidYear"));
@@ -137,7 +139,7 @@ public class EditMoviePage {
             messageErrorField.setText("");
         }
 
-        if (!(Validations.isValidDuration(duration))) {
+        if (!(validations.isValidDuration(duration))) {
             messageErrorField.setText(Main.english
                     ? Main.bundleEn.getString("error.invalidDuration")
                     : Main.bundleEs.getString("error.invalidDuration"));
