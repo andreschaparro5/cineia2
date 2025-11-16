@@ -54,7 +54,7 @@ public class ReportsPage {
         Scene scene = reports.getScene();
         
         try {
-            Parent appPage = FXMLLoader.load(getClass().getResource("/com/cineia/views/menu.fxml"));
+            Parent appPage = FXMLLoader.load(getClass().getResource("/com/cineia/views/main-view.fxml"));
             scene.setRoot(appPage);
         } catch (IOException e) {
             e.printStackTrace();

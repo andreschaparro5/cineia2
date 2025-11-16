@@ -18,11 +18,10 @@
 		
 		<Button fx:id="button1" text="" onAction="#manageMovies" styleClass="button"/>
 		<Button fx:id="button2" text="" onAction="#rateMovie" styleClass="button"/>
-		<Button fx:id="button3" text="" onAction="#reports" styleClass="button"/>
-		<Button fx:id="button4" text="" onAction="#getRecommendations" styleClass="button"/>
-		<Button fx:id="button5" text="" onAction="#settings" styleClass="button"/>
-		<Button fx:id="button6" text="" onAction="#change" styleClass="change-button"/>
-		<Button fx:id="button7" text="Logout" onAction="#logout" styleClass="close-button"/>
+		<Button fx:id="button3" text="" onAction="#getRecommendations" styleClass="button"/>
+		<Button fx:id="button4" text="" onAction="#settings" styleClass="button"/>
+		<Button fx:id="button5" text="" onAction="#change" styleClass="change-button"/>
+		<Button fx:id="button6" text="Logout" onAction="#logout" styleClass="close-button"/>
 	</VBox>
 </GridPane>
 

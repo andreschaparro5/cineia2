@@ -51,20 +51,18 @@ public class MenuPage {
             currentUser.setText(Main.bundleEn.getString("user") + Main.authService.getCurrentUser().getName());
             button1.setText(Main.bundleEn.getString("menu.movies"));
             button2.setText(Main.bundleEn.getString("menu.rate"));
-            button3.setText(Main.bundleEn.getString("menu.reports"));
-            button4.setText(Main.bundleEn.getString("menu.recommend"));
-            button5.setText(Main.bundleEn.getString("menu.settings"));
-            button6.setText(Main.bundleEn.getString("menu.change"));
-            button7.setText(Main.bundleEn.getString("menu.logout"));
+            button3.setText(Main.bundleEn.getString("menu.recommend"));
+            button4.setText(Main.bundleEn.getString("menu.settings"));
+            button5.setText(Main.bundleEn.getString("menu.change"));
+            button6.setText(Main.bundleEn.getString("menu.logout"));
         } else {
             currentUser.setText(Main.bundleEs.getString("user") + Main.authService.getCurrentUser().getName());
             button1.setText(Main.bundleEs.getString("menu.movies"));
             button2.setText(Main.bundleEs.getString("menu.rate"));
-            button3.setText(Main.bundleEs.getString("menu.reports"));
-            button4.setText(Main.bundleEs.getString("menu.recommend"));
-            button5.setText(Main.bundleEs.getString("menu.settings"));
-            button6.setText(Main.bundleEs.getString("menu.change"));
-            button7.setText(Main.bundleEs.getString("menu.logout"));
+            button3.setText(Main.bundleEs.getString("menu.recommend"));
+            button4.setText(Main.bundleEs.getString("menu.settings"));
+            button5.setText(Main.bundleEs.getString("menu.change"));
+            button6.setText(Main.bundleEs.getString("menu.logout"));
         }
     }
     
@@ -80,20 +78,18 @@ public class MenuPage {
             currentUser.setText(Main.bundleEn.getString("user") + Main.authService.getCurrentUser().getName());
             button1.setText(Main.bundleEn.getString("menu.movies"));
             button2.setText(Main.bundleEn.getString("menu.rate"));
-            button3.setText(Main.bundleEn.getString("menu.reports"));
-            button4.setText(Main.bundleEn.getString("menu.recommend"));
-            button5.setText(Main.bundleEn.getString("menu.settings"));
-            button6.setText(Main.bundleEn.getString("menu.change"));
-            button7.setText(Main.bundleEn.getString("menu.logout"));
+            button3.setText(Main.bundleEn.getString("menu.recommend"));
+            button4.setText(Main.bundleEn.getString("menu.settings"));
+            button5.setText(Main.bundleEn.getString("menu.change"));
+            button6.setText(Main.bundleEn.getString("menu.logout"));
         } else {
             currentUser.setText(Main.bundleEs.getString("user") + Main.authService.getCurrentUser().getName());
             button1.setText(Main.bundleEs.getString("menu.movies"));
             button2.setText(Main.bundleEs.getString("menu.rate"));
-            button3.setText(Main.bundleEs.getString("menu.reports"));
-            button4.setText(Main.bundleEs.getString("menu.recommend"));
-            button5.setText(Main.bundleEs.getString("menu.settings"));
-            button6.setText(Main.bundleEs.getString("menu.change"));
-            button7.setText(Main.bundleEs.getString("menu.logout"));
+            button3.setText(Main.bundleEs.getString("menu.recommend"));
+            button4.setText(Main.bundleEs.getString("menu.settings"));
+            button5.setText(Main.bundleEs.getString("menu.change"));
+            button6.setText(Main.bundleEs.getString("menu.logout"));
         }
     }
     
@@ -131,22 +127,7 @@ public class MenuPage {
         }
     }
     
-    /**
-     * Navigates to the reports page when the corresponding button is clicked.
-     *
-     * @param event The ActionEvent triggered by the reports button click.
-     */
-    @FXML 
-    protected void reports(ActionEvent event) {
-        Scene scene = button3.getScene();
-        
-        try {
-            Parent appPage = FXMLLoader.load(getClass().getResource("/com/cineia/views/reports.fxml"));
-            scene.setRoot(appPage);
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-    }
+    
     
     /**
      * Navigates to the get recommendations page when the corresponding button is clicked.
