@@ -124,9 +124,9 @@ public class Main extends Application {
 		
 		
         try {
-            this.USERS_FILE = Path.of("src/main/resources/com/cineia/data/users.json");
-            this.MOVIES_FILE = Path.of("src/main/resources/com/cineia/data/movies.json");
-            this.RATINGS_FILE = Path.of("src/main/resources/com/cineia/data/rating.json");
+            this.USERS_FILE = Path.of("src/main/resources/com/cineia/data/json/users.json");
+            this.MOVIES_FILE = Path.of("src/main/resources/com/cineia/data/json/movies.json");
+            this.RATINGS_FILE = Path.of("src/main/resources/com/cineia/data/json/rating.json");
         } catch (Exception e) {
             e.printStackTrace();
         }

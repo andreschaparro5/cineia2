@@ -27,9 +27,9 @@ public class JsonToXMLExporter {
 
     // Constructor que usa las rutas automáticas
     public JsonToXMLExporter() {
-        this.usersFile = Paths.get("cineia/src/main/resources/data/users.json");
-        this.moviesFile = Paths.get("cineia/src/main/resources/data/movies.json");
-        this.ratingsFile = Paths.get("cineia/src/main/resources/data/rating.json");
+        this.usersFile = Paths.get("src/main/resources/com/cineia/data/json/users.json");
+        this.moviesFile = Paths.get("src/main/resources/com/cineia/data/json/movies.json");
+        this.ratingsFile = Paths.get("src/main/resources/com/cineia/data/json/rating.json");
     }
 
     // Constructor alternativo por si se necesitan rutas personalizadas
@@ -42,15 +42,15 @@ public class JsonToXMLExporter {
     /**
      * Exporta todos los datos (usuarios, películas y calificaciones) a archivos XML en el directorio por defecto
      */
-    public void exportAllToXML() {
-        exportAllToXML(Paths.get("cineia/src/main/resources/export/xml"));
+    public boolean exportAllToXML() {
+        return exportAllToXML(Paths.get("src/main/resources/com/cineia/data/xml/"));
     }
 
     /**
      * Exporta todos los datos (usuarios, películas y calificaciones) a archivos XML
      * @param outputDir Directorio donde se guardarán los archivos XML
      */
-    public void exportAllToXML(Path outputDir) {
+    public boolean exportAllToXML(Path outputDir) {
         try {
             Files.createDirectories(outputDir);
             exportUsersToXML(outputDir.resolve("users.xml"));
@@ -59,15 +59,16 @@ public class JsonToXMLExporter {
             logger.info("Exportación completa a XML exitosa en: " + outputDir);
         } catch (IOException e) {
             logger.log(Level.SEVERE, "Error exportando datos a XML", e);
-            throw new RuntimeException("Error en la exportación a XML", e);
+            return false;
         }
+        return true;
     }
 
     /**
      * Exporta usuarios a archivo XML en ubicación por defecto
      */
     public void exportUsersToXML() {
-        exportUsersToXML(Paths.get("cineia/src/main/resources/export/xml/users.xml"));
+        exportUsersToXML(Paths.get("src/main/resources/com/cineia/data/xml/users.xml"));
     }
 
     /**
@@ -106,7 +107,7 @@ public class JsonToXMLExporter {
      * Exporta películas a archivo XML en ubicación por defecto
      */
     public void exportMoviesToXML() {
-        exportMoviesToXML(Paths.get("cineia/src/main/resources/export/xml/movies.xml"));
+        exportMoviesToXML(Paths.get("src/main/resources/com/cineia/data/xml/movies.xml"));
     }
 
     /**
@@ -147,7 +148,7 @@ public class JsonToXMLExporter {
      * Exporta calificaciones a archivo XML en ubicación por defecto
      */
     public void exportRatingsToXML() {
-        exportRatingsToXML(Paths.get("cineia/src/main/resources/export/xml/ratings.xml"));
+        exportRatingsToXML(Paths.get("src/main/resources/com/cineia/data/xml/ratings.xml"));
     }
 
     /**

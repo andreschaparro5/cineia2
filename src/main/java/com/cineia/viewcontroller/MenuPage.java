@@ -3,6 +3,7 @@ package com.cineia.viewcontroller;
 import javafx.event.*;
 import javafx.fxml.*;
 import javafx.scene.control.*;
+import javafx.scene.control.Alert.*;
 import javafx.scene.*;
 
 import java.io.*;
@@ -53,16 +54,18 @@ public class MenuPage {
             button2.setText(Main.bundleEn.getString("menu.rate"));
             button3.setText(Main.bundleEn.getString("menu.recommend"));
             button4.setText(Main.bundleEn.getString("menu.settings"));
-            button5.setText(Main.bundleEn.getString("menu.change"));
-            button6.setText(Main.bundleEn.getString("menu.logout"));
+            button5.setText(Main.bundleEn.getString("export"));
+            button6.setText(Main.bundleEn.getString("menu.change"));
+            button7.setText(Main.bundleEn.getString("menu.logout"));
         } else {
             currentUser.setText(Main.bundleEs.getString("user") + Main.authService.getCurrentUser().getName());
             button1.setText(Main.bundleEs.getString("menu.movies"));
             button2.setText(Main.bundleEs.getString("menu.rate"));
             button3.setText(Main.bundleEs.getString("menu.recommend"));
             button4.setText(Main.bundleEs.getString("menu.settings"));
-            button5.setText(Main.bundleEs.getString("menu.change"));
-            button6.setText(Main.bundleEs.getString("menu.logout"));
+            button5.setText(Main.bundleEs.getString("export"));
+            button6.setText(Main.bundleEs.getString("menu.change"));
+            button7.setText(Main.bundleEs.getString("menu.logout"));
         }
     }
     
@@ -80,18 +83,67 @@ public class MenuPage {
             button2.setText(Main.bundleEn.getString("menu.rate"));
             button3.setText(Main.bundleEn.getString("menu.recommend"));
             button4.setText(Main.bundleEn.getString("menu.settings"));
-            button5.setText(Main.bundleEn.getString("menu.change"));
-            button6.setText(Main.bundleEn.getString("menu.logout"));
+            button5.setText(Main.bundleEn.getString("export"));
+            button6.setText(Main.bundleEn.getString("menu.change"));
+            button7.setText(Main.bundleEn.getString("menu.logout"));
         } else {
             currentUser.setText(Main.bundleEs.getString("user") + Main.authService.getCurrentUser().getName());
             button1.setText(Main.bundleEs.getString("menu.movies"));
             button2.setText(Main.bundleEs.getString("menu.rate"));
             button3.setText(Main.bundleEs.getString("menu.recommend"));
             button4.setText(Main.bundleEs.getString("menu.settings"));
-            button5.setText(Main.bundleEs.getString("menu.change"));
-            button6.setText(Main.bundleEs.getString("menu.logout"));
+            button5.setText(Main.bundleEs.getString("export"));
+            button6.setText(Main.bundleEs.getString("menu.change"));
+            button7.setText(Main.bundleEs.getString("menu.logout"));
         }
     }
+    
+    /**
+     * Export all data as csv and xml
+     *
+     * @param event The ActionEvent triggered by the rate movie button click.
+     */
+    @FXML 
+    protected void export(ActionEvent event) {
+        if(Main.appCtrl.exportAllToCSVAndXML()){
+			alert(
+				Main.english ? Main.bundleEn.getString("export.success") : Main.bundleEs.getString("export.success"),
+				"info"
+			);
+		}else{
+			alert(
+				Main.english ? Main.bundleEn.getString("export.error") : Main.bundleEs.getString("export.error"),
+				"error"
+			);
+		}
+    }
+    
+    
+    private void alert(String message, String type){
+		Alert alert;
+		switch(type){
+			case "error":
+				alert = new Alert(AlertType.ERROR);
+				break;
+			case "info":
+				alert = new Alert(AlertType.INFORMATION);
+				break;
+			case "warning":
+				alert = new Alert(AlertType.WARNING);
+				break;
+			case "option":
+				alert = new Alert(AlertType.CONFIRMATION);
+				break;
+			default:
+				alert = new Alert(AlertType.INFORMATION);
+				break;
+		}
+		
+		alert.setTitle("Información");
+		alert.setHeaderText(null);
+		alert.setContentText(message);
+		alert.showAndWait();
+	}
     
     /**
      * Navigates to the manage movies page when the corresponding button is clicked.

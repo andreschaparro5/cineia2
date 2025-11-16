@@ -27,9 +27,9 @@ public class JsonToCSVExporter {
 
     // Constructor que usa las rutas automáticas
     public JsonToCSVExporter() {
-        this.usersFile = Paths.get("src/main/resources/com/cineia/data/users.json");
-        this.moviesFile = Paths.get("src/main/resources/com/cineia/data/movies.json");
-        this.ratingsFile = Paths.get("src/main/resources/com/cineia/data/rating.json");
+        this.usersFile = Paths.get("src/main/resources/com/cineia/data/json/users.json");
+        this.moviesFile = Paths.get("src/main/resources/com/cineia/data/json/movies.json");
+        this.ratingsFile = Paths.get("src/main/resources/com/cineia/data/json/rating.json");
     }
 
     // Constructor alternativo por si se necesitan rutas personalizadas
@@ -42,15 +42,15 @@ public class JsonToCSVExporter {
     /**
      * Exporta todos los datos (usuarios, películas y calificaciones) a archivos CSV en el directorio por defecto
      */
-    public void exportAllToCSV() {
-        exportAllToCSV(Paths.get("cineia2/src/main/resources/export/csv"));
+    public boolean exportAllToCSV() {
+        return exportAllToCSV(Paths.get("src/main/resources/com/cineia/data/csv/"));
     }
 
     /**
      * Exporta todos los datos (usuarios, películas y calificaciones) a archivos CSV
      * @param outputDir Directorio donde se guardarán los archivos CSV
      */
-    public void exportAllToCSV(Path outputDir) {
+    public boolean exportAllToCSV(Path outputDir) {
         try {
             Files.createDirectories(outputDir);
             exportUsersToCSV(outputDir.resolve("users.csv"));
@@ -59,15 +59,17 @@ public class JsonToCSVExporter {
             logger.info("Exportación completa a CSV exitosa en: " + outputDir);
         } catch (IOException e) {
             logger.log(Level.SEVERE, "Error exportando datos a CSV", e);
-            throw new RuntimeException("Error en la exportación a CSV", e);
+			return false;
         }
+        
+        return true;
     }
 
     /**
      * Exporta usuarios a archivo CSV en ubicación por defecto
      */
     public void exportUsersToCSV() {
-        exportUsersToCSV(Paths.get("cineia2/src/main/resources/export/csv/users.csv"));
+        exportUsersToCSV(Paths.get("src/main/resources/com/cineia/data/csv/users.csv"));
     }
 
     /**
@@ -104,7 +106,7 @@ public class JsonToCSVExporter {
      * Exporta películas a archivo CSV en ubicación por defecto
      */
     public void exportMoviesToCSV() {
-        exportMoviesToCSV(Paths.get("cineia2/src/main/resources/export/csv/movies.csv"));
+        exportMoviesToCSV(Paths.get("src/main/resources/com/cineia/data/csv/movies.csv"));
     }
 
     /**
@@ -143,7 +145,7 @@ public class JsonToCSVExporter {
      * Exporta calificaciones a archivo CSV en ubicación por defecto
      */
     public void exportRatingsToCSV() {
-        exportRatingsToCSV(Paths.get("cineia2/src/main/resources/export/csv/ratings.csv"));
+        exportRatingsToCSV(Paths.get("src/main/resources/com/cineia/data/csv/ratings.csv"));
     }
 
     /**

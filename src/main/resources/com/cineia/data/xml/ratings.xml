@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ratings>
+  <rating>
+    <user_id>12</user_id>
+    <movie_id>1</movie_id>
+    <stars>2</stars>
+  </rating>
+  <rating>
+    <user_id>1</user_id>
+    <movie_id>1</movie_id>
+    <stars>5</stars>
+  </rating>
+  <rating>
+    <user_id>0</user_id>
+    <movie_id>0</movie_id>
+    <stars>3</stars>
+  </rating>
+  <rating>
+    <user_id>0</user_id>
+    <movie_id>1</movie_id>
+    <stars>5</stars>
+  </rating>
+  <rating>
+    <user_id>1</user_id>
+    <movie_id>4</movie_id>
+    <stars>4</stars>
+  </rating>
+  <rating>
+    <user_id>11</user_id>
+    <movie_id>1</movie_id>
+    <stars>5</stars>
+  </rating>
+  <rating>
+    <user_id>11</user_id>
+    <movie_id>89</movie_id>
+    <stars>5</stars>
+  </rating>
+  <rating>
+    <user_id>11</user_id>
+    <movie_id>8</movie_id>
+    <stars>5</stars>
+  </rating>
+</ratings>

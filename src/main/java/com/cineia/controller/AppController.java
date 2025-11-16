@@ -3,6 +3,8 @@ package com.cineia.controller;
 import com.cineia.Main;
 import com.cineia.model.*;
 import com.cineia.persistence.JsonDAO;
+import com.cineia.persistence.JsonToCSVExporter;
+import com.cineia.persistence.JsonToXMLExporter;
 import com.cineia.service.MovieService;
 import com.cineia.service.RecommendationService;
 import com.cineia.utils.Validations;
@@ -21,6 +23,8 @@ import java.util.stream.Collectors;
  */
 public class AppController {
     private final JsonDAO dao;
+    private final JsonToCSVExporter csvExporter;
+    private final JsonToXMLExporter xmlExporter;
     private final MovieService movieService;
     private final RecommendationService recommendationService;
     private AuthController authController;
@@ -35,6 +39,8 @@ public class AppController {
      */
     public AppController(JsonDAO dao) {
         this.dao = dao;
+        this.csvExporter = new JsonToCSVExporter();
+        this.xmlExporter = new JsonToXMLExporter();
         this.movieService = new MovieService();
         this.recommendationService = new RecommendationService();
         this.authController = Main.authCtrl;
@@ -100,6 +106,7 @@ public class AppController {
         Movie movie = new Movie(id, title, genre, year, director, duration);
         movies.add(movie);
         dao.saveMovies(movies);
+        
         return true;
     }
 
@@ -315,6 +322,8 @@ public class AppController {
                     }
                 }
                 dao.saveRatings(ratings);
+                csvExporter.exportAllToCSV();
+				xmlExporter.exportAllToXML();
             }
 
             loadData();
@@ -378,6 +387,17 @@ public class AppController {
         dao.saveMovies(movies);
         return "";
     }
+    /**
+     * Export all to CSV and XML
+     * 
+     * @return true if all was ok, if false all was not ok 
+     * */
+    public boolean exportAllToCSVAndXML(){
+		if(!csvExporter.exportAllToCSV() || !xmlExporter.exportAllToXML()){
+			return false;
+		}
+		return true;
+	}
 
     /**
      * Deletes a movie by ID, also removing its ratings.
@@ -392,6 +412,8 @@ public class AppController {
             ratings.removeIf(r -> r.getMovieId().equals(id));
             dao.saveMovies(movies);
             dao.saveRatings(ratings);
+            csvExporter.exportAllToCSV();
+			xmlExporter.exportAllToXML();
             return true;
         } else {
             return false;
