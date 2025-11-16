@@ -3,6 +3,7 @@ package com.cineia.viewcontroller;
 import javafx.event.*;
 import javafx.fxml.*;
 import javafx.scene.control.*;
+import javafx.scene.control.Alert.*;
 import javafx.scene.text.*;
 import javafx.scene.*;
 
@@ -108,6 +109,11 @@ public class RateMoviePage {
             Integer.parseInt(startsField.getText())
         );
         
+        alert(
+			Main.english ? Main.bundleEn.getString("rate.saved") : Main.bundleEs.getString("rate.saved"), 
+			"info"
+		);
+        
         Scene scene = button1.getScene();
         
         try {
@@ -117,6 +123,32 @@ public class RateMoviePage {
             e.printStackTrace();
         }
     }
+    
+    private void alert(String message, String type){
+		Alert alert;
+		switch(type){
+			case "error":
+				alert = new Alert(AlertType.ERROR);
+				break;
+			case "info":
+				alert = new Alert(AlertType.INFORMATION);
+				break;
+			case "warning":
+				alert = new Alert(AlertType.WARNING);
+				break;
+			case "option":
+				alert = new Alert(AlertType.CONFIRMATION);
+				break;
+			default:
+				alert = new Alert(AlertType.INFORMATION);
+				break;
+		}
+		
+		alert.setTitle("Información");
+		alert.setHeaderText(null);
+		alert.setContentText(message);
+		alert.showAndWait();
+	}
     
     /**
      * Navigates back to the main menu when the back button is clicked.
