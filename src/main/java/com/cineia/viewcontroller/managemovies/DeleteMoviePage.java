@@ -3,6 +3,7 @@ package com.cineia.viewcontroller.managemovies;
 import javafx.event.*;
 import javafx.fxml.*;
 import javafx.scene.control.*;
+import javafx.scene.control.Alert.*;
 import javafx.scene.text.*;
 import javafx.scene.*;
 import java.io.*;
@@ -76,6 +77,13 @@ public class DeleteMoviePage {
             return;
         } else {
             messageErrorField.setText("");
+            
+            alert(
+				Main.english
+                    ? Main.bundleEn.getString("movie.deleted")
+                    : Main.bundleEs.getString("movie.deleted"),
+				"info"
+			);
         }
 
         try {
@@ -85,6 +93,32 @@ public class DeleteMoviePage {
             e.printStackTrace();
         }
     }
+    
+    private void alert(String message, String type){
+		Alert alert;
+		switch(type){
+			case "error":
+				alert = new Alert(AlertType.ERROR);
+				break;
+			case "info":
+				alert = new Alert(AlertType.INFORMATION);
+				break;
+			case "warning":
+				alert = new Alert(AlertType.WARNING);
+				break;
+			case "option":
+				alert = new Alert(AlertType.CONFIRMATION);
+				break;
+			default:
+				alert = new Alert(AlertType.INFORMATION);
+				break;
+		}
+		
+		alert.setTitle("Información");
+		alert.setHeaderText(null);
+		alert.setContentText(message);
+		alert.showAndWait();
+	}
 
     /**
      * Navigates back to the previous menu when the back button is clicked.

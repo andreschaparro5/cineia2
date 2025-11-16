@@ -6,6 +6,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
+import javafx.scene.control.Alert.*;
 import javafx.scene.text.Text;
 
 import java.io.IOException;
@@ -187,12 +188,40 @@ public class EditProfilePage {
                 correoField.getText(),
                 contrasenaField.getText()
         };
-
-        messageErrorField.setText(Main.appCtrl.editProfile(
-                Main.appCtrl.getAuthController().getAuthService().getCurrentUser(),
-                data
-        ));
+        
+        alert(
+			Main.appCtrl.editProfile(
+			Main.appCtrl.getAuthController().getAuthService().getCurrentUser(),
+			data),
+			"info"
+		);
     }
+    
+    private void alert(String message, String type){
+		Alert alert;
+		switch(type){
+			case "error":
+				alert = new Alert(AlertType.ERROR);
+				break;
+			case "info":
+				alert = new Alert(AlertType.INFORMATION);
+				break;
+			case "warning":
+				alert = new Alert(AlertType.WARNING);
+				break;
+			case "option":
+				alert = new Alert(AlertType.CONFIRMATION);
+				break;
+			default:
+				alert = new Alert(AlertType.INFORMATION);
+				break;
+		}
+		
+		alert.setTitle("Información");
+		alert.setHeaderText(null);
+		alert.setContentText(message);
+		alert.showAndWait();
+	}
 
     /**
      * Navigates back to the settings page when the back button is clicked.

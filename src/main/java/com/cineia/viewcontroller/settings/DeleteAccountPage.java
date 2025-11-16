@@ -8,6 +8,8 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
+import javafx.scene.control.*;
+import javafx.scene.control.Alert.*;
 import javafx.scene.control.TextField;
 import javafx.scene.text.Text;
 
@@ -116,6 +118,14 @@ public class DeleteAccountPage {
 
         // If the current user is deleted, navigate to the main page
         if(Main.authService.getCurrentUser() == null) {
+			
+			alert(
+				Main.english
+                    ? Main.bundleEn.getString("auth.delete.success")
+                    : Main.bundleEs.getString("auth.delete.success"),
+				"info"
+			);
+			
             try {
                 Parent appPage = FXMLLoader.load(
                         getClass().getResource("/com/cineia/views/main-view.fxml")
@@ -126,6 +136,13 @@ public class DeleteAccountPage {
                 e.printStackTrace();
             }
         }
+        
+        alert(
+			Main.english
+                    ? Main.bundleEn.getString("auth.delete.failed")
+                    : Main.bundleEs.getString("auth.delete.failed"),
+			"error"
+        );
 
         try {
             Parent appPage = FXMLLoader.load(
@@ -136,6 +153,32 @@ public class DeleteAccountPage {
             e.printStackTrace();
         }
     }
+    
+    private void alert(String message, String type){
+		Alert alert;
+		switch(type){
+			case "error":
+				alert = new Alert(AlertType.ERROR);
+				break;
+			case "info":
+				alert = new Alert(AlertType.INFORMATION);
+				break;
+			case "warning":
+				alert = new Alert(AlertType.WARNING);
+				break;
+			case "option":
+				alert = new Alert(AlertType.CONFIRMATION);
+				break;
+			default:
+				alert = new Alert(AlertType.INFORMATION);
+				break;
+		}
+		
+		alert.setTitle("Información");
+		alert.setHeaderText(null);
+		alert.setContentText(message);
+		alert.showAndWait();
+	}
 
     /**
      * Navigates back to the previous settings page when the back button is clicked.

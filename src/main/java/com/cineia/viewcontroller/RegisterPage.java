@@ -3,7 +3,9 @@ package com.cineia.viewcontroller;
 import javafx.event.*;
 import javafx.fxml.*;
 import javafx.scene.control.*;
+import javafx.scene.text.*;
 import javafx.scene.*;
+import javafx.scene.control.Alert.*;
 
 import com.cineia.controller.ValidationController;
 
@@ -19,6 +21,9 @@ public class RegisterPage {
     
     @FXML
     private TextField idField;
+    
+    @FXML
+    private Label idLabel;
     
     @FXML
     private Label messageErrorIdField;
@@ -42,7 +47,7 @@ public class RegisterPage {
     private Label messageErrorContrasenaField;
     
     @FXML 
-    private Label title;
+    private Text title;
     
     @FXML 
     private Label nameLabel;
@@ -78,6 +83,7 @@ public class RegisterPage {
     private void initialize() {
         if (Main.english) {
             title.setText(Main.bundleEn.getString("auth.register"));
+            idLabel.setText(Main.bundleEn.getString("user.id"));
             nameLabel.setText(Main.bundleEn.getString("user.name"));
             emailLabel.setText(Main.bundleEn.getString("user.email"));
             passwordLabel.setText(Main.bundleEn.getString("auth.password"));
@@ -88,6 +94,7 @@ public class RegisterPage {
             socialLabel.setText(Main.bundleEn.getString("main.social"));
         } else {
             title.setText(Main.bundleEs.getString("auth.register"));
+            idLabel.setText(Main.bundleEs.getString("user.id"));
             nameLabel.setText(Main.bundleEs.getString("user.name"));
             emailLabel.setText(Main.bundleEs.getString("user.email"));
             passwordLabel.setText(Main.bundleEs.getString("auth.password"));
@@ -172,7 +179,17 @@ public class RegisterPage {
         
         String[] data = {id, nombre, correo, password};
         
-        Main.authCtrl.registerUser(data);
+        if(Main.authCtrl.registerUser(data)){
+			alert(
+				Main.english ? Main.bundleEn.getString("auth.register.success") : Main.bundleEs.getString("auth.register.success"),
+				"info"
+			);
+		}else{
+			alert(
+				Main.english ? Main.bundleEn.getString("auth.register.failed") : Main.bundleEs.getString("auth.register.failed"),
+				"error"
+			);
+		}
         
         Scene scene = idField.getScene();
         
@@ -183,6 +200,32 @@ public class RegisterPage {
             e.printStackTrace();
         }
     }
+    
+    private void alert(String message, String type){
+		Alert alert;
+		switch(type){
+			case "error":
+				alert = new Alert(AlertType.ERROR);
+				break;
+			case "info":
+				alert = new Alert(AlertType.INFORMATION);
+				break;
+			case "warning":
+				alert = new Alert(AlertType.WARNING);
+				break;
+			case "option":
+				alert = new Alert(AlertType.CONFIRMATION);
+				break;
+			default:
+				alert = new Alert(AlertType.INFORMATION);
+				break;
+		}
+		
+		alert.setTitle("Información");
+		alert.setHeaderText(null);
+		alert.setContentText(message);
+		alert.showAndWait();
+	}
 
     /**
      * Navigates back to the main view when the back button is clicked.

@@ -50,9 +50,9 @@
 		</VBox>
 		
 		<VBox spacing="10" styleClass="background-box" HBox.hgrow="ALWAYS">
-			<Text text="Registrarse" styleClass="title"/>
+			<Text fx:id="title" text="Registrarse" styleClass="title"/>
 			
-			<Label fx:id="title" text="" layoutX="50.0" layoutY="80.0"/>
+			<Label fx:id="idLabel" text="" layoutX="50.0" layoutY="80.0"/>
 			<TextField fx:id="idField" layoutX="120.0" layoutY="80.0" prefWidth="200.0" styleClass="text"/>
 			<Label fx:id="messageErrorIdField" text="" layoutX="50.0" layoutY="120.0" styleClass="message-error"/>
 			

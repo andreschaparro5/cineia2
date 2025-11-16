@@ -18,7 +18,7 @@
 		<Label fx:id="listMovies" text="" styleClass="recommendation"/>
 -->
 		
-		<TableView fx:id="table" prefWidth="400">
+		<TableView fx:id="table">
 			<columns>
 				<TableColumn text="" fx:id="colId" />
 				<TableColumn text="" fx:id="colTitle" />

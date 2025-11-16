@@ -88,18 +88,19 @@ public class AppController {
      * @param director the director of the movie
      * @param duration the duration of the movie in hours
      */
-    public void addMovie(String id, String title, String genre, int year, String director, double duration) {
+    public boolean addMovie(String id, String title, String genre, int year, String director, double duration) {
         if (movies.stream().anyMatch(m -> m.getId().equals(id))) {
-            return;
+            return false;
         }
 
         if (!Validations.isValidDuration(String.valueOf(duration))) {
-            return;
+            return false;
         }
 
         Movie movie = new Movie(id, title, genre, year, director, duration);
         movies.add(movie);
         dao.saveMovies(movies);
+        return true;
     }
 
     /**

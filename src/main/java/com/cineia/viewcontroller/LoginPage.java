@@ -3,6 +3,7 @@ package com.cineia.viewcontroller;
 import javafx.event.*;
 import javafx.fxml.*;
 import javafx.scene.control.*;
+import javafx.scene.control.Alert.*;
 import javafx.scene.text.*;
 import javafx.scene.*;
 
@@ -83,7 +84,8 @@ public class LoginPage {
         String[] credentials = {id, password};
         
         String message = Main.authCtrl.login(credentials);
-        
+        /* TODO: Arreglar esto: no valida correctamente si el id es correcto o no
+         * Validar si se logro logear el usuario o ver que queda mejor, preguntar en el grupo */
         if (message == null) {
             messageErrorField.setText(
                 Main.english ? Main.bundleEn.getString("validation.id") : Main.bundleEs.getString("validation.id")
@@ -91,6 +93,10 @@ public class LoginPage {
             return;
         } else {
             messageErrorField.setText("");
+            alert(
+				Main.english ? Main.bundleEn.getString("auth.login.success")+", Welcome "+Main.authService.getCurrentUser().getName() : Main.bundleEs.getString("auth.login.success")+", Bienvenido "+Main.authService.getCurrentUser().getName(),
+				"info"
+            );
         }
         
         Scene scene = idField.getScene();
@@ -102,6 +108,32 @@ public class LoginPage {
             e.printStackTrace();
         }
     }
+    
+    private void alert(String message, String type){
+		Alert alert;
+		switch(type){
+			case "error":
+				alert = new Alert(AlertType.ERROR);
+				break;
+			case "info":
+				alert = new Alert(AlertType.INFORMATION);
+				break;
+			case "warning":
+				alert = new Alert(AlertType.WARNING);
+				break;
+			case "option":
+				alert = new Alert(AlertType.CONFIRMATION);
+				break;
+			default:
+				alert = new Alert(AlertType.INFORMATION);
+				break;
+		}
+		
+		alert.setTitle("Información");
+		alert.setHeaderText(null);
+		alert.setContentText(message);
+		alert.showAndWait();
+	}
 
     /**
      * Navigates back to the main view when the back button is clicked.
