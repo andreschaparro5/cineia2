@@ -59,6 +59,10 @@ public class RegisterPage {
     @FXML 
     private Button button2;
     
+    @FXML private Label aboutLabel;
+    @FXML private Label aboutTextLabel;
+    @FXML private Label socialLabel;
+    
     private String id;
     private String nombre;
     private String correo;
@@ -79,6 +83,9 @@ public class RegisterPage {
             passwordLabel.setText(Main.bundleEn.getString("auth.password"));
             button1.setText(Main.bundleEn.getString("auth.register"));
             button2.setText(Main.bundleEn.getString("menu.back"));
+            aboutLabel.setText(Main.bundleEn.getString("main.about"));
+            aboutTextLabel.setText(Main.bundleEn.getString("main.aboutText"));
+            socialLabel.setText(Main.bundleEn.getString("main.social"));
         } else {
             title.setText(Main.bundleEs.getString("auth.register"));
             nameLabel.setText(Main.bundleEs.getString("user.name"));
@@ -86,6 +93,9 @@ public class RegisterPage {
             passwordLabel.setText(Main.bundleEs.getString("auth.password"));
             button1.setText(Main.bundleEs.getString("auth.register"));
             button2.setText(Main.bundleEs.getString("menu.back"));
+            aboutLabel.setText(Main.bundleEs.getString("main.about"));
+            aboutTextLabel.setText(Main.bundleEs.getString("main.aboutText"));
+            socialLabel.setText(Main.bundleEs.getString("main.social"));
         }
     }
     

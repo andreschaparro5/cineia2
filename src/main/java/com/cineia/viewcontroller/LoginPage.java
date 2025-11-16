@@ -40,6 +40,10 @@ public class LoginPage {
     private String id;
     private String password;
     
+    @FXML private Label aboutLabel;
+    @FXML private Label aboutTextLabel;
+    @FXML private Label socialLabel;
+    
     /**
      * Initializes the login page by setting the title, password label, and button texts
      * based on the current language preference (English or Spanish).
@@ -51,11 +55,17 @@ public class LoginPage {
             passwordLabel.setText(Main.bundleEn.getString("auth.password"));
             button1.setText(Main.bundleEn.getString("auth.login"));
             button2.setText(Main.bundleEn.getString("menu.back"));
+            aboutLabel.setText(Main.bundleEn.getString("main.about"));
+            aboutTextLabel.setText(Main.bundleEn.getString("main.aboutText"));
+            socialLabel.setText(Main.bundleEn.getString("main.social"));
         } else {
             title.setText(Main.bundleEs.getString("auth.login"));
             passwordLabel.setText(Main.bundleEs.getString("auth.password"));
             button1.setText(Main.bundleEs.getString("auth.login"));
             button2.setText(Main.bundleEs.getString("menu.back"));
+            aboutLabel.setText(Main.bundleEs.getString("main.about"));
+            aboutTextLabel.setText(Main.bundleEs.getString("main.aboutText"));
+            socialLabel.setText(Main.bundleEs.getString("main.social"));
         }
     }
     

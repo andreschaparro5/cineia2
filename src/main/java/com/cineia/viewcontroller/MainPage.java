@@ -28,6 +28,10 @@ public class MainPage {
     @FXML
     private Button button4; // Button for exiting the application
     
+    @FXML private Label aboutLabel;
+    @FXML private Label aboutTextLabel;
+    @FXML private Label socialLabel;
+    
     /**
      * Initializes the main page by setting the button texts
      * based on the current language preference (English or Spanish).
@@ -39,11 +43,17 @@ public class MainPage {
             button2.setText(Main.bundleEn.getString("auth.register"));
             button3.setText(Main.bundleEn.getString("menu.change"));
             button4.setText(Main.bundleEn.getString("menu.exit"));
+            aboutLabel.setText(Main.bundleEn.getString("main.about"));
+            aboutTextLabel.setText(Main.bundleEn.getString("main.aboutText"));
+            socialLabel.setText(Main.bundleEn.getString("main.social"));
         } else {
             button1.setText(Main.bundleEs.getString("auth.login"));
             button2.setText(Main.bundleEs.getString("auth.register"));
             button3.setText(Main.bundleEs.getString("menu.change"));
             button4.setText(Main.bundleEs.getString("menu.exit"));
+            aboutLabel.setText(Main.bundleEs.getString("main.about"));
+            aboutTextLabel.setText(Main.bundleEs.getString("main.aboutText"));
+            socialLabel.setText(Main.bundleEs.getString("main.social"));
         }
     }
     
@@ -62,11 +72,17 @@ public class MainPage {
             button2.setText(Main.bundleEn.getString("auth.register"));
             button3.setText(Main.bundleEn.getString("menu.change"));
             button4.setText(Main.bundleEn.getString("menu.exit"));
+            aboutLabel.setText(Main.bundleEn.getString("main.about"));
+            aboutTextLabel.setText(Main.bundleEn.getString("main.aboutText"));
+            socialLabel.setText(Main.bundleEn.getString("main.social"));
         } else {
             button1.setText(Main.bundleEs.getString("auth.login"));
             button2.setText(Main.bundleEs.getString("auth.register"));
             button3.setText(Main.bundleEs.getString("menu.change"));
             button4.setText(Main.bundleEs.getString("menu.exit"));
+            aboutLabel.setText(Main.bundleEs.getString("main.about"));
+            aboutTextLabel.setText(Main.bundleEs.getString("main.aboutText"));
+            socialLabel.setText(Main.bundleEs.getString("main.social"));
         }
     }
     

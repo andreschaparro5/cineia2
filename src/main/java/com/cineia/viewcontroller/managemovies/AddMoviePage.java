@@ -80,7 +80,7 @@ public class AddMoviePage {
     @FXML
     private void initialize() {
         if (Main.english) {
-            title.setText(Main.bundleEn.getString("movie.title"));
+            title.setText(Main.bundleEn.getString("movie.add"));
             movieId.setText(Main.bundleEn.getString("movie.id"));
             titleLabel.setText(Main.bundleEn.getString("movie.title"));
             genreLabel.setText(Main.bundleEn.getString("movie.genre"));
@@ -90,7 +90,7 @@ public class AddMoviePage {
             button1.setText(Main.bundleEn.getString("menu.ok"));
             button2.setText(Main.bundleEn.getString("menu.back"));
         } else {
-            title.setText(Main.bundleEs.getString("movie.title"));
+            title.setText(Main.bundleEs.getString("movie.add"));
             movieId.setText(Main.bundleEs.getString("movie.id"));
             titleLabel.setText(Main.bundleEs.getString("movie.title"));
             genreLabel.setText(Main.bundleEs.getString("movie.genre"));

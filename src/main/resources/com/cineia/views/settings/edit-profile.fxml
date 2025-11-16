@@ -10,7 +10,7 @@
 <GridPane fx:controller="com.cineia.viewcontroller.settings.EditProfilePage" 
 	xmlns:fx="http://javafx.com/fxml" alignment="CENTER" hgap="15" vgap="25">
 
-	<VBox spacing="10" styleClass="background-box">
+	<VBox spacing="3" styleClass="background-box">
 		<Text fx:id="title" text="Edit profile" styleClass="title"/>
 		
 		<Label fx:id="oldIdLabel" text="Old Id:" layoutX="50.0" layoutY="80.0"/>

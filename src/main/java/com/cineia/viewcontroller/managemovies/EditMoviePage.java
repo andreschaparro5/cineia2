@@ -74,7 +74,7 @@ public class EditMoviePage {
     @FXML
     private void initialize() {
         if (Main.english) {
-            title.setText(Main.bundleEn.getString("movie.title"));
+            title.setText(Main.bundleEn.getString("movie.edit"));
             movieIdLabel.setText(Main.bundleEn.getString("movie.id"));
             titleLabel.setText(Main.bundleEn.getString("movie.title"));
             genreLabel.setText(Main.bundleEn.getString("movie.genre"));
@@ -84,7 +84,7 @@ public class EditMoviePage {
             button1.setText(Main.bundleEn.getString("menu.ok"));
             button2.setText(Main.bundleEn.getString("menu.back"));
         } else {
-            title.setText(Main.bundleEs.getString("movie.title"));
+            title.setText(Main.bundleEs.getString("movie.edit"));
             movieIdLabel.setText(Main.bundleEs.getString("movie.id"));
             titleLabel.setText(Main.bundleEs.getString("movie.title"));
             genreLabel.setText(Main.bundleEs.getString("movie.genre"));

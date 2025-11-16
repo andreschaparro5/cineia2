@@ -145,7 +145,10 @@
 }
 
 .background-box{
-	-fx-background-color: #C9C9C9; /* gris claro */
+/*
+	-fx-background-color: linear-gradient(to bottom right, #f5f7fa, #ADB4C1);
+*/
+	-fx-background-color: #E7E7E7; /* gris claro */
     -fx-text-fill: white;
     -fx-font-size: 25px;
     -fx-padding: 20px 40px;

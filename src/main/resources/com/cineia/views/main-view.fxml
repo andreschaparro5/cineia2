@@ -6,21 +6,60 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 <?import javafx.scene.web.WebView?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 
-<GridPane fx:controller="com.cineia.viewcontroller.MainPage" 
-	xmlns:fx="http://javafx.com/fxml" alignment="CENTER" hgap="15" vgap="25">
+<AnchorPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.cineia.viewcontroller.MainPage">
+	<HBox alignment="CENTER" spacing="15" AnchorPane.topAnchor="50" AnchorPane.leftAnchor="50"
+          AnchorPane.rightAnchor="50" AnchorPane.bottomAnchor="50">
+		
+		<VBox spacing="10" styleClass="background-box" HBox.hgrow="ALWAYS">
+			
+			<ImageView fx:id="logoImage" fitWidth="320" preserveRatio="true">
+				<image>
+					<Image url="@images/logo.png"/>
+				</image>
+			</ImageView>
+			
+			<!-- Acerca de nosotros -->
+			<Label fx:id="aboutLabel" text=""
+				style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
 
-	<VBox spacing="10" styleClass="background-box">
+			<Label fx:id="aboutTextLabel" wrapText="true" maxWidth="300"
+				text="" />
+
+			<!-- Redes sociales libres -->
+			<Label fx:id="socialLabel" text="" 
+				style="-fx-font-size: 14px; -fx-font-weight: bold; "/>
+
+			<HBox spacing="10" alignment="CENTER">
+
+				<!-- Mastodon -->
+				<Hyperlink text="Mastodon"/>
+			
+				<!-- Mastodon -->
+				<Hyperlink text="Pixelfed"/>
+			
+				<!-- Peertube -->
+				<Hyperlink text="PeerTube"/>
+
+			</HBox>
+			
+		</VBox>
 		
-		<Text text="CineIA" styleClass="title"/>
+		<VBox spacing="10" styleClass="background-box" HBox.hgrow="ALWAYS">
+			<Text text="CineIA" styleClass="title"/>
+			
+			<Button fx:id="button1" text="" onAction="#login" styleClass="button"/>
+			<Button fx:id="button2" text="" onAction="#register" styleClass="button"/>
+			<Button fx:id="button3" text="" onAction="#change" styleClass="change-button"/>
+			<Button fx:id="button4" text="" onAction="#exit" styleClass="close-button"/>
+		</VBox>
 		
-		<Button fx:id="button1" text="" onAction="#login" styleClass="button"/>
-		<Button fx:id="button2" text="" onAction="#register" styleClass="button"/>
-		<Button fx:id="button3" text="" onAction="#change" styleClass="change-button"/>
-		<Button fx:id="button4" text="" onAction="#exit" styleClass="close-button"/>
-	</VBox>
-	
-</GridPane>
+		
+	</HBox>
+</AnchorPane>
 
 
 

@@ -24,7 +24,6 @@
 		<Button fx:id="button6" text="" onAction="#change" styleClass="change-button"/>
 		<Button fx:id="button7" text="Logout" onAction="#logout" styleClass="close-button"/>
 	</VBox>
-	
 </GridPane>
 
 
