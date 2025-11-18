@@ -1,82 +1,20 @@
-[
-    {
-        "id": "0",
-        "title": "ElPepe",
-        "genre": "Terror",
-        "year": 2025,
-        "director": "Tomas",
-        "duration": 5.0
-    },
-    {
-        "id": "1",
-        "title": "LaCabra",
-        "genre": "Suspenso",
-        "year": 2025,
-        "director": "Moises",
-        "duration": 8.0
-    },
-    {
-        "id": "3",
-        "title": "ElParcial",
-        "genre": "Terror",
-        "year": 2025,
-        "director": "ElProfesor",
-        "duration": 2.0
-    },
-    {
-        "id": "4",
-        "title": "wq",
-        "genre": "dsf",
-        "year": 5,
-        "director": "sdf",
-        "duration": 8.0
-    },
-    {
-        "id": "8",
-        "title": "asd",
-        "genre": "asd",
-        "year": 5,
-        "director": "asd",
-        "duration": 5.0
-    },
-    {
-        "id": "89",
-        "title": "Prueba89",
-        "genre": "Prueba",
-        "year": 2000,
-        "director": "Pruba",
-        "duration": 30.0
-    },
-    {
-        "id": "90",
-        "title": "IA pelicula",
-        "genre": "Accion",
-        "year": 2345,
-        "director": "Anonimo",
-        "duration": 899.0
-    },
-    {
-        "id": "50",
-        "title": "kko",
-        "genre": "los",
-        "year": 30,
-        "director": "kamds",
-        "duration": 1234.0
-    },
-    {
-        "id": "78",
-        "title": "lalal",
-        "genre": "lelo",
-        "year": 87,
-        "director": "akd",
-        "duration": 435.0
-    },
-    {
-        "id": "14",
-        "title": "asd",
-        "genre": "asd",
-        "year": 123,
-        "director": "asd",
-        "duration": 123.0
-    }
-]
+[{"id":"45","title":"G.O.R.A.","genre":"Adventure|Comedy|Sci-Fi","year":1996,"director":"Ephraim","duration":3},
+{"id":"8","title":"As I Was Moving Ahead Occasionally I Saw Brief Glimpses of Beauty","genre":"Documentary","year":2006,"director":"Kain","duration":4},
+{"id":"17","title":"Stricken (Er komt een vrouw bij de dokter)","genre":"Drama|Romance","year":2008,"director":"Quint","duration":3},
+{"id":"62","title":"Clash by Night","genre":"Drama|Film-Noir","year":1994,"director":"Debor","duration":13},
+{"id":"32","title":"Camp","genre":"Drama","year":2007,"director":"Delbert","duration":4},
+{"id":"7","title":"Partly Cloudy","genre":"Animation|Children|Comedy|Fantasy","year":1995,"director":"Belinda","duration":3},
+{"id":"89","title":"Old Fashioned Way, The","genre":"Comedy","year":1996,"director":"Gardiner","duration":3},
+{"id":"95","title":"Sandra of a Thousand Delights (Vaghe stelle dell'Orsa...)","genre":"Drama","year":2006,"director":"Gerry","duration":4},
+{"id":"798","title":"Chance","genre":"Comedy|Drama","year":2009,"director":"Mickie","duration":3},
+{"id":"67","title":"In Their Sleep (Dans ton sommeil)","genre":"Horror|Thriller","year":2011,"director":"Lyndell","duration":3},
+{"id":"6","title":"Sisters","genre":"Horror|Thriller","year":1999,"director":"Miquela","duration":3},
+{"id":"3","title":"Advertising and the End of the World","genre":"Documentary","year":2012,"director":"Candie","duration":3},
+{"id":"10","title":"A Chinese in a Coma","genre":"Comedy","year":1979,"director":"Cathy","duration":1.5},
+{"id":"20","title":"Mudlark, The","genre":"Drama","year":2002,"director":"Kendrick","duration":3},
+{"id":"60","title":"Sweethearts","genre":"Musical|Romance","year":2009,"director":"Carlie","duration":3},
+{"id":"39","title":"You Light Up My Life","genre":"Drama|Romance","year":2009,"director":"Melisse","duration":4},
+{"id":"4","title":"Love Me Tonight","genre":"Comedy|Musical","year":2002,"director":"Blair","duration":3},
+{"id":"79","title":"Gimme Shelter","genre":"Documentary","year":1989,"director":"Bendick","duration":1.5},
+{"id":"55","title":"Love, Marilyn","genre":"Documentary","year":1996,"director":"Jeffrey","duration":3},
+{"id":"48","title":"Haunted Strangler, The (Grip of the Strangler)","genre":"Crime|Horror|Mystery","year":1988,"director":"Davide","duration":12}]
