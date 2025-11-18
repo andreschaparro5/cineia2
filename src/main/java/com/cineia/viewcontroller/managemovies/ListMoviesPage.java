@@ -10,7 +10,6 @@ import javafx.collections.ObservableList;
 import javafx.scene.control.cell.PropertyValueFactory;
 
 import java.io.*;
-import java.util.ArrayList;
 import com.cineia.model.Movie;
 
 import com.cineia.Main;

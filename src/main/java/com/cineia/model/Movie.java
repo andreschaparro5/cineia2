@@ -83,7 +83,7 @@ public class Movie {
      *
      * @return the release year
      */
-    public int getYear() { return year; }
+    public Integer getYear() { return year; }
 
     /**
      * Sets the release year of the movie.

@@ -3,6 +3,7 @@ package com.cineia.viewcontroller;
 import javafx.event.*;
 import javafx.fxml.*;
 import javafx.scene.control.*;
+import javafx.scene.image.Image;
 import javafx.scene.*;
 
 import java.io.*;
@@ -91,6 +92,7 @@ public class MainPage {
             aboutTextLabel.setText(Main.bundleEs.getString("main.aboutText"));
             socialLabel.setText(Main.bundleEs.getString("main.social"));
         }
+
     }
     
     /**

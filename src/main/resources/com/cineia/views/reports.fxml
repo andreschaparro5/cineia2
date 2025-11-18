@@ -9,15 +9,40 @@
 
 <GridPane fx:controller="com.cineia.viewcontroller.ReportsPage" 
 	xmlns:fx="http://javafx.com/fxml" alignment="CENTER" hgap="15" vgap="25">
+	
+	<ScrollPane fx:id="scrollPane" styleClass="background-box-with-margin">
 
-	<VBox spacing="10">
-		
+		<VBox spacing="5" style="-fx-background-color: #E7E7E7">
 		<Text fx:id="title" text="Reporte" styleClass="title"/>
+
+		<Label fx:id="top10movies" text="" styleClass="subtitle"/>
+
+		<TableView fx:id="tableTopMovies">
+			<columns>
+				<TableColumn text="" fx:id="colIdMovie" />
+				<TableColumn text="" fx:id="colTitle" />
+				<TableColumn text="" fx:id="colGenre" />
+				<TableColumn text="" fx:id="colYear" />
+				<TableColumn text="" fx:id="colStars" />
+			</columns>
+		</TableView>
+
+		<Label fx:id="top5users" text="" styleClass="subtitle"/>
 		
-		<Label fx:id="reports" text="" styleClass="recommendation"/>
+		<TableView fx:id="tableTopUsers">
+			<columns>
+				<TableColumn text="" fx:id="colIdUser" />
+				<TableColumn text="" fx:id="colName" />
+				<TableColumn text="" fx:id="colRatesCount" />
+			</columns>
+		</TableView>
 		
+		<Label fx:id="statistics" text="" styleClass="report"/>
+
 		<Button fx:id="button1" text="Back" layoutX="150.0" layoutY="160.0" onAction="#back" styleClass="close-button"/>
-	</VBox>
+		</VBox>
+
+	</ScrollPane>
 	
 </GridPane>
 

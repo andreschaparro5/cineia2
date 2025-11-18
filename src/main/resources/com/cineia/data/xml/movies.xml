@@ -6,7 +6,7 @@
     <genre>Terror</genre>
     <year>2025</year>
     <director>Tomas</director>
-    <duration>5.00</duration>
+    <duration>5,00</duration>
   </movie>
   <movie>
     <id>1</id>
@@ -14,7 +14,7 @@
     <genre>Suspenso</genre>
     <year>2025</year>
     <director>Moises</director>
-    <duration>8.00</duration>
+    <duration>8,00</duration>
   </movie>
   <movie>
     <id>3</id>
@@ -22,7 +22,7 @@
     <genre>Terror</genre>
     <year>2025</year>
     <director>ElProfesor</director>
-    <duration>2.00</duration>
+    <duration>2,00</duration>
   </movie>
   <movie>
     <id>4</id>
@@ -30,7 +30,7 @@
     <genre>dsf</genre>
     <year>5</year>
     <director>sdf</director>
-    <duration>8.00</duration>
+    <duration>8,00</duration>
   </movie>
   <movie>
     <id>8</id>
@@ -38,7 +38,7 @@
     <genre>asd</genre>
     <year>5</year>
     <director>asd</director>
-    <duration>5.00</duration>
+    <duration>5,00</duration>
   </movie>
   <movie>
     <id>89</id>
@@ -46,7 +46,7 @@
     <genre>Prueba</genre>
     <year>2000</year>
     <director>Pruba</director>
-    <duration>30.00</duration>
+    <duration>30,00</duration>
   </movie>
   <movie>
     <id>90</id>
@@ -54,7 +54,7 @@
     <genre>Accion</genre>
     <year>2345</year>
     <director>Anonimo</director>
-    <duration>899.00</duration>
+    <duration>899,00</duration>
   </movie>
   <movie>
     <id>50</id>
@@ -62,7 +62,7 @@
     <genre>los</genre>
     <year>30</year>
     <director>kamds</director>
-    <duration>1234.00</duration>
+    <duration>1234,00</duration>
   </movie>
   <movie>
     <id>78</id>
@@ -70,7 +70,7 @@
     <genre>lelo</genre>
     <year>87</year>
     <director>akd</director>
-    <duration>435.00</duration>
+    <duration>435,00</duration>
   </movie>
   <movie>
     <id>14</id>
@@ -78,6 +78,6 @@
     <genre>asd</genre>
     <year>123</year>
     <director>asd</director>
-    <duration>123.00</duration>
+    <duration>123,00</duration>
   </movie>
 </movies>

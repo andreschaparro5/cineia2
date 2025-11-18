@@ -178,27 +178,28 @@ public class AppController {
         Map<String, String> movieTitles = movies.stream()
                 .collect(Collectors.toMap(Movie::getId, Movie::getTitle));
 
-        report.append("=== TOP 10 PELÍCULAS MEJOR CALIFICADAS ===\n");
+        report.append("=== " + getKeyResourceBundle("report.topMovies") + " ===\n");
+
         List<Map.Entry<String, Double>> topMovies = averageRatings.entrySet().stream()
                 .sorted(Map.Entry.<String, Double>comparingByValue().reversed())
                 .limit(10)
                 .collect(Collectors.toList());
 
         if (topMovies.isEmpty()) {
-            report.append("No hay películas calificadas para mostrar.\n");
+            report.append(getKeyResourceBundle("report.no.rates") + "\n");
         } else {
             for (Map.Entry<String, Double> entry : topMovies) {
                 String movieId = entry.getKey();
                 double rating = entry.getValue();
-                String title = movieTitles.getOrDefault(movieId, "Película desconocida");
-                report.append(String.format("%s - Calificación: %.2f★%n", title, rating));
+                String title = movieTitles.getOrDefault(movieId, getKeyResourceBundle("report.unknow.movie"));
+                report.append(String.format("%s - %s: %.2f★%n", title, getKeyResourceBundle("report.rate"), rating));
             }
         }
 
-        report.append("\n=== USUARIOS MÁS ACTIVOS (Top 5) ===\n");
+        report.append("\n=== " + getKeyResourceBundle("report.activeUsers") + " ===\n"); // USUARIOS MÁS ACTIVOS (Top 5)
         List<String> activeUsers = movieService.getMostActiveUsers(ratings, 5);
         if (activeUsers.isEmpty()) {
-            report.append("No hay usuarios activos para mostrar.\n");
+            report.append(getKeyResourceBundle("report.no.users") + "\n");
         } else {
             for (String userId : activeUsers) {
                 Optional<User> user = users.stream()
@@ -208,23 +209,25 @@ public class AppController {
                     long ratingCount = ratings.stream()
                             .filter(r -> r.getUserId().equals(userId))
                             .count();
-                    report.append(String.format("%s (%s) - %d calificaciones%n",
-                            user.get().getName(), user.get().getId(), ratingCount));
+                    report.append(String.format("%s (%s) - %d %s%n",
+                            user.get().getName(), user.get().getId(), ratingCount, getKeyResourceBundle("report.rates"))); 
+                            // Cambiar de idiioma la palabra "calificacion"
                 }
             }
         }
 
-        report.append("\n=== ESTADÍSTICAS GENERALES ===\n");
-        report.append(String.format("Total de películas: %d%n", movies.size()));
-        report.append(String.format("Total de usuarios: %d%n", users.size()));
-        report.append(String.format("Total de calificaciones: %d%n", ratings.size()));
+        report.append("\n=== " + getKeyResourceBundle("report.statistics") + " ===\n"); // ESTADÍSTICAS GENERALES
+        report.append(String.format("%s %d%n", getKeyResourceBundle("report.movies.total"), movies.size()));
+        report.append(String.format("%s %d%n", getKeyResourceBundle("report.users.total"), users.size()));
+        report.append(String.format("%s %d%n", getKeyResourceBundle("report.rates.total"), ratings.size()));
 
         if (!ratings.isEmpty()) {
             double averageAllRatings = ratings.stream()
                     .mapToInt(Rating::getStars)
                     .average()
                     .orElse(0.0);
-            report.append(String.format("Calificación promedio general: %.2f★%n", averageAllRatings));
+            report.append(String.format("%s %.2f★%n", getKeyResourceBundle("report.average.grade")
+                , averageAllRatings));
 
             Map<String, Long> ratingCounts = ratings.stream()
                     .collect(Collectors.groupingBy(Rating::getMovieId, Collectors.counting()));
@@ -235,14 +238,120 @@ public class AppController {
             if (mostRated.isPresent()) {
                 String movieId = mostRated.get().getKey();
                 long count = mostRated.get().getValue();
-                String title = movieTitles.getOrDefault(movieId, "Película desconocida");
-                report.append(String.format("Película más calificada: %s (%d calificaciones)%n", title, count));
+                String title = movieTitles.getOrDefault(movieId, getKeyResourceBundle("report.unknow.movie"));
+                report.append(String.format("%s %s (%d %s)%n"
+                    , getKeyResourceBundle("report.most.rated.movie"), title, count, getKeyResourceBundle("report.rates")));
             }
         } else {
-            report.append("No hay calificaciones para mostrar estadísticas.\n");
+            report.append(getKeyResourceBundle("report.no.rates.statistics") + "\n");
         }
 
         return report.toString();
+    }
+
+    public String getStatistics() {
+        StringBuilder statistics = new StringBuilder();
+
+        Map<String, String> movieTitles = movies.stream()
+                .collect(Collectors.toMap(Movie::getId, Movie::getTitle));
+
+        statistics.append("\n=== " + getKeyResourceBundle("report.statistics") + " ===\n"); // ESTADÍSTICAS GENERALES
+        statistics.append(String.format("%s %d%n", getKeyResourceBundle("report.movies.total"), movies.size()));
+        statistics.append(String.format("%s %d%n", getKeyResourceBundle("report.users.total"), users.size()));
+        statistics.append(String.format("%s %d%n", getKeyResourceBundle("report.rates.total"), ratings.size()));
+
+        if (!ratings.isEmpty()) {
+            double averageAllRatings = ratings.stream()
+                    .mapToInt(Rating::getStars)
+                    .average()
+                    .orElse(0.0);
+            statistics.append(String.format("%s %.2f★%n", getKeyResourceBundle("report.average.grade")
+                , averageAllRatings));
+
+            Map<String, Long> ratingCounts = ratings.stream()
+                    .collect(Collectors.groupingBy(Rating::getMovieId, Collectors.counting()));
+
+            Optional<Map.Entry<String, Long>> mostRated = ratingCounts.entrySet().stream()
+                    .max(Map.Entry.comparingByValue());
+
+            if (mostRated.isPresent()) {
+                String movieId = mostRated.get().getKey();
+                long count = mostRated.get().getValue();
+                String title = movieTitles.getOrDefault(movieId, getKeyResourceBundle("report.unknow.movie"));
+                statistics.append(String.format("%s %s (%d %s)%n"
+                    , getKeyResourceBundle("report.most.rated.movie"), title, count, getKeyResourceBundle("report.rates")));
+            }
+        } else {
+            statistics.append(getKeyResourceBundle("report.no.rates.statistics") + "\n");
+        }
+
+        return statistics.toString();
+    }
+
+    /**
+     * Return a Map with the user ids and their amount of rates
+     * @return
+     */
+    public Map<String, Long> getRatesCountTopUsers() {
+        List<String> activeUsers = movieService.getMostActiveUsers(ratings, 5);
+        Map<String, Long> mapActiveUsers = new HashMap<>();
+
+        activeUsers.forEach(userId -> mapActiveUsers.put(userId, ratings.stream()
+            .filter(r -> r.getUserId().equals(userId)).count()));
+
+        return mapActiveUsers;
+    }
+
+    /**
+     * This return a Map with ids and average of top 10 most rated movies
+     * @return
+     */
+    public Map<String, Double> getTop10AverageMovies(){
+        Map<String, Double> averageRatings = movieService.calculateAverageRatings(ratings);
+
+        return averageRatings.entrySet().stream()
+                .sorted(Map.Entry.<String, Double>comparingByValue().reversed())
+                .limit(10).collect(Collectors.toMap(k -> k.getKey(), v -> v.getValue())); // Return map top 10 most
+                                                    // rated movies with their average rates and ids
+    }
+
+    /**
+     * This method return the top 10 of most rated movies
+     * @return
+     */
+    public List<Movie> getTop10MostRatedMovies(){
+        Map<String, Double> averageRatings = movieService.calculateAverageRatings(ratings);
+
+        List<Map.Entry<String, Double>> topMovies = averageRatings.entrySet().stream()
+                .sorted(Map.Entry.<String, Double>comparingByValue().reversed())
+                .limit(10)
+                .collect(Collectors.toList());
+
+        if (topMovies.isEmpty()) {
+            return null;
+        } else {
+            return topMovies.stream().map(topMovie -> {
+                for (Movie m : movies) {
+                    if (m.getId().equals(topMovie.getKey())) return m;
+                }
+                return null;
+            }).collect(Collectors.toList());
+        }
+
+
+    }
+
+    /**
+     * Return top 5 most active users
+     */
+    public List<User> getTop5MostActiveUsers(){
+        return movieService.getMostActiveUsers(ratings, 5).stream().map(userId -> {
+            for (User user : users) {
+                if (user.getId().equals(userId)) return user;
+            }
+            return null;
+        }).collect(Collectors.toList());
+
     }
 
     /**
@@ -477,5 +586,12 @@ public class AppController {
         return users.stream()
                 .filter(u -> u.getId().equals(userId))
                 .findFirst();
+    }
+
+    /**
+     * This method return the value of i18n key
+     */
+    public String getKeyResourceBundle(String key){
+        return Main.english == true ? Main.bundleEn.getString(key) : Main.bundleEs.getString(key);
     }
 }
