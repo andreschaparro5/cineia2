@@ -1,3 +1,0 @@
-#!/usr/bin/bash
-
-java -jar --module-path target/lib/ --add-modules javafx.controls,javafx.fxml target/01-1.0.0.jar

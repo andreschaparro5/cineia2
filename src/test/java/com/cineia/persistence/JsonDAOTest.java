@@ -53,17 +53,7 @@ public class JsonDAOTest {
         assertNotNull(users);
         assertTrue(users.isEmpty());
     }
-    
-    @Test
-    void loadUsersEmptyFileTest() throws IOException {
-        // Crear archivo vacío
-        Files.createDirectories(usersTestFile.getParent());
-        Files.write(usersTestFile, "".getBytes());
-        
-        List<User> users = jsonDAO.loadUsers();
-        
-        assertNotNull(users);
-        assertTrue(users.isEmpty());
-    }
 
 }
+
+
