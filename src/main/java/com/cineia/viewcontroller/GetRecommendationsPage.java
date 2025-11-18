@@ -3,6 +3,7 @@ package com.cineia.viewcontroller;
 import javafx.event.*;
 import javafx.fxml.*;
 import javafx.scene.control.*;
+import javafx.scene.text.*;
 import javafx.scene.*;
 
 import java.io.*;
@@ -21,11 +22,16 @@ public class GetRecommendationsPage {
     @FXML
     private Button button1;
     
+    @FXML
+    private Text title;
+    
     /**
      * Initializes the page
      */
     @FXML 
     private void initialize() {
+		title.setText(Main.english ? Main.bundleEn.getString("label.recommendations") : Main.bundleEs.getString("label.recommendations"));
+		
 		listRecommendations.setText(
 			Main.appCtrl.showRecommendations(
 				Main.authCtrl.getAuthService().getCurrentUser() // Change appCtrl.getAuthService() to authCtrl

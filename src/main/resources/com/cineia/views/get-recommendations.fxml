@@ -12,7 +12,7 @@
 
 	<VBox spacing="10" styleClass="background-box">
 		
-		<Text fx:id="title" text="Recommendations List" styleClass="title"/>
+		<Text fx:id="title" text="" styleClass="title"/>
 		
 		<Label fx:id="listRecommendations" text="" styleClass="recommendation"/>
 		
