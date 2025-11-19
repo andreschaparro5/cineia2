@@ -40,4 +40,9 @@
     <movie_id>8</movie_id>
     <stars>5</stars>
   </rating>
+  <rating>
+    <user_id>1</user_id>
+    <movie_id>45</movie_id>
+    <stars>5</stars>
+  </rating>
 </ratings>
