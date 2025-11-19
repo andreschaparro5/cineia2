@@ -123,6 +123,8 @@
 					<include>**/*.jpg</include>
 					<include>**/*.png</include>
 					<include>**/*.webp</include>
+					<include>**/*.json</include>
+					<include>**/*.ttf</include>
                     <include>**/*.ttf</include>
 				</includes>
 			</resource>
