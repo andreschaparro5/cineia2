@@ -48,14 +48,24 @@
 			
 		</VBox>
 		
-		<VBox spacing="10" styleClass="background-box" HBox.hgrow="ALWAYS">
-			<Text text="CineIA" styleClass="title"/>
+		<VBox spacing="5" styleClass="background-box-login" HBox.hgrow="ALWAYS">
+			<Text fx:id="title" text="Login" styleClass="title"/>
 			
-			<Button fx:id="button1" text="" onAction="#login" styleClass="button"/>
-			<Button fx:id="button2" text="" onAction="#register" styleClass="button"/>
-			<Button fx:id="button3" text="" onAction="#reports" styleClass="button"/>
-			<Button fx:id="button4" text="" onAction="#change" styleClass="change-button"/>
-			<Button fx:id="button5" text="" onAction="#exit" styleClass="close-button"/>
+			<Label fx:id="idLabel" text="Id:" layoutX="0.0" layoutY="80.0"/>
+			<TextField fx:id="idField" layoutX="120.0" layoutY="80.0" prefWidth="200.0" styleClass="text"/>
+
+			<Label fx:id="passwordLabel" text="" layoutX="0.0" layoutY="120.0"/>
+			<PasswordField fx:id="contrasenaField" layoutX="120.0" layoutY="120.0" prefWidth="200.0" styleClass="text"/>
+
+			<Label fx:id="messageErrorField" text="" layoutX="50.0" layoutY="120.0" styleClass="message-error"/>
+
+			<Button fx:id="button1" text="" layoutX="150.0" layoutY="160.0" onAction="#obtenerDatos" styleClass="save-button"/>
+			
+			<Hyperlink fx:id="hyperlink1" text="" onAction="#register" styleClass="menu-hyperlink" />
+			<Hyperlink fx:id="hyperlink2" text="" onAction="#reports" styleClass="menu-hyperlink" />
+			<Hyperlink fx:id="hyperlink3" text="" onAction="#change" styleClass="menu-hyperlink" />
+			<Hyperlink fx:id="hyperlink4" text="" onAction="#exit" styleClass="menu-hyperlink" />
+			
 		</VBox>
 		
 		

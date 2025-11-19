@@ -1,4 +1,7 @@
 /* styles.css - Estilos mínimos para JavaFX */
+@font-face {
+    src: url('font/RobotoMono-VariableFont_wght.ttf');
+}
 
 /* Estilo principal para el BorderPane */
 .root-pane {
@@ -160,6 +163,22 @@
     -fx-alignment: center; 
 }
 
+.background-box-login{
+/*
+	-fx-background-color: linear-gradient(to bottom right, #f5f7fa, #ADB4C1);
+*/
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.3), 10, 0.5, 1, 1); /* Drop shadow */
+	-fx-background-color: #E7E7E7; /* gris claro */
+    -fx-text-fill: white;
+    -fx-font-size: 25px;
+    -fx-padding: 20px 40px;
+    -fx-background-radius: 20px;
+/*
+    -fx-border-radius: 200px;
+*/
+    -fx-alignment: center_left; 
+}
+
 .background-box-with-margin{
     -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.3), 10, 0.5, 0.0, 0.0); /* Drop shadow */
     -fx-border-insets: 10px;
@@ -187,4 +206,12 @@
 
 #tableTopMovies{
     -fx-height: 40px;
+}
+
+.menu-hyperlink{
+    -fx-font-size: 10px;
+}
+
+*{
+    -fx-font-family: 'Roboto Mono';
 }

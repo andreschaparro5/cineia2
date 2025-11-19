@@ -41,6 +41,7 @@ public class MenuPage {
     
     @FXML
     private Label currentUser;
+
     
     /**
      * Initializes the menu page by setting the current user label and button texts
@@ -48,6 +49,7 @@ public class MenuPage {
      */
     @FXML 
     private void initialize() {
+
         if (Main.english) {
             currentUser.setText(Main.bundleEn.getString("user") + Main.authService.getCurrentUser().getName());
             button1.setText(Main.bundleEn.getString("menu.movies"));

@@ -1,11 +1,21 @@
 id,title,genre,year,director,duration
-0,ElPepe,Terror,2025,Tomas,5,00
-1,LaCabra,Suspenso,2025,Moises,8,00
-3,ElParcial,Terror,2025,ElProfesor,2,00
-4,wq,dsf,5,sdf,8,00
-8,asd,asd,5,asd,5,00
-89,Prueba89,Prueba,2000,Pruba,30,00
-90,IA pelicula,Accion,2345,Anonimo,899,00
-50,kko,los,30,kamds,1234,00
-78,lalal,lelo,87,akd,435,00
-14,asd,asd,123,asd,123,00
+45,G.O.R.A.,Adventure|Comedy|Sci-Fi,1996,Ephraim,3,00
+8,As I Was Moving Ahead Occasionally I Saw Brief Glimpses of Beauty,Documentary,2006,Kain,4,00
+17,Stricken (Er komt een vrouw bij de dokter),Drama|Romance,2008,Quint,3,00
+62,Clash by Night,Drama|Film-Noir,1994,Debor,13,00
+32,Camp,Drama,2007,Delbert,4,00
+7,Partly Cloudy,Animation|Children|Comedy|Fantasy,1995,Belinda,3,00
+89,"Old Fashioned Way, The",Comedy,1996,Gardiner,3,00
+95,Sandra of a Thousand Delights (Vaghe stelle dell'Orsa...),Drama,2006,Gerry,4,00
+798,Chance,Comedy|Drama,2009,Mickie,3,00
+67,In Their Sleep (Dans ton sommeil),Horror|Thriller,2011,Lyndell,3,00
+6,Sisters,Horror|Thriller,1999,Miquela,3,00
+3,Advertising and the End of the World,Documentary,2012,Candie,3,00
+10,A Chinese in a Coma,Comedy,1979,Cathy,1,50
+20,"Mudlark, The",Drama,2002,Kendrick,3,00
+60,Sweethearts,Musical|Romance,2009,Carlie,3,00
+39,You Light Up My Life,Drama|Romance,2009,Melisse,4,00
+4,Love Me Tonight,Comedy|Musical,2002,Blair,3,00
+79,Gimme Shelter,Documentary,1989,Bendick,1,50
+55,"Love, Marilyn",Documentary,1996,Jeffrey,3,00
+48,"Haunted Strangler, The (Grip of the Strangler)",Crime|Horror|Mystery,1988,Davide,12,00

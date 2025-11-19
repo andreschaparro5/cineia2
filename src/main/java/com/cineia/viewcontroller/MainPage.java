@@ -3,7 +3,9 @@ package com.cineia.viewcontroller;
 import javafx.event.*;
 import javafx.fxml.*;
 import javafx.scene.control.*;
+import javafx.scene.control.Alert.AlertType;
 import javafx.scene.image.Image;
+import javafx.scene.text.Text;
 import javafx.scene.*;
 
 import java.io.*;
@@ -18,23 +20,41 @@ import com.cineia.Main;
 public class MainPage {
     
     @FXML
-    private Button button1; // Button for login
+    private Hyperlink hyperlink1; // Button for registration
     
     @FXML
-    private Button button2; // Button for registration
+    private Hyperlink hyperlink2;
     
     @FXML
-    private Button button3;
+    private Hyperlink hyperlink3; // Button for changing language
     
     @FXML
-    private Button button4; // Button for changing language
-    
-    @FXML
-    private Button button5; // Button for exiting the application
+    private Hyperlink hyperlink4; // Button for exiting the application
     
     @FXML private Label aboutLabel;
     @FXML private Label aboutTextLabel;
     @FXML private Label socialLabel;
+
+    @FXML
+    private Text title;
+    
+    @FXML
+    private TextField idField;
+    
+    @FXML
+    private Label passwordLabel;
+    
+    @FXML
+    private PasswordField contrasenaField;
+
+    @FXML
+    private Label messageErrorField;
+    
+    @FXML
+    private Button button1;
+    
+    private String id;
+    private String password;
     
     /**
      * Initializes the main page by setting the button texts
@@ -43,20 +63,30 @@ public class MainPage {
     @FXML 
     private void initialize() {
         if (Main.english) {
+            hyperlink1.setText(Main.bundleEn.getString("menu.register"));
+            hyperlink2.setText(Main.bundleEn.getString("menu.reports"));
+            hyperlink3.setText(Main.bundleEn.getString("menu.change"));
+            hyperlink4.setText(Main.bundleEn.getString("menu.exit"));
+            aboutLabel.setText(Main.bundleEn.getString("main.about"));
+            aboutTextLabel.setText(Main.bundleEn.getString("main.aboutText"));
+            socialLabel.setText(Main.bundleEn.getString("main.social"));
+            title.setText(Main.bundleEn.getString("auth.login"));
+            passwordLabel.setText(Main.bundleEn.getString("auth.password"));
             button1.setText(Main.bundleEn.getString("auth.login"));
-            button2.setText(Main.bundleEn.getString("auth.register"));
-            button3.setText(Main.bundleEn.getString("menu.reports"));
-            button4.setText(Main.bundleEn.getString("menu.change"));
-            button5.setText(Main.bundleEn.getString("menu.exit"));
             aboutLabel.setText(Main.bundleEn.getString("main.about"));
             aboutTextLabel.setText(Main.bundleEn.getString("main.aboutText"));
             socialLabel.setText(Main.bundleEn.getString("main.social"));
         } else {
+            hyperlink1.setText(Main.bundleEs.getString("menu.register"));
+            hyperlink2.setText(Main.bundleEs.getString("menu.reports"));
+            hyperlink3.setText(Main.bundleEs.getString("menu.change"));
+            hyperlink4.setText(Main.bundleEs.getString("menu.exit"));
+            aboutLabel.setText(Main.bundleEs.getString("main.about"));
+            aboutTextLabel.setText(Main.bundleEs.getString("main.aboutText"));
+            socialLabel.setText(Main.bundleEs.getString("main.social"));
+            title.setText(Main.bundleEs.getString("auth.login"));
+            passwordLabel.setText(Main.bundleEs.getString("auth.password"));
             button1.setText(Main.bundleEs.getString("auth.login"));
-            button2.setText(Main.bundleEs.getString("auth.register"));
-            button3.setText(Main.bundleEs.getString("menu.reports"));
-            button4.setText(Main.bundleEs.getString("menu.change"));
-            button5.setText(Main.bundleEs.getString("menu.exit"));
             aboutLabel.setText(Main.bundleEs.getString("main.about"));
             aboutTextLabel.setText(Main.bundleEs.getString("main.aboutText"));
             socialLabel.setText(Main.bundleEs.getString("main.social"));
@@ -74,52 +104,35 @@ public class MainPage {
         Main.english = !Main.english;
         
         if (Main.english) {
+            hyperlink1.setText(Main.bundleEn.getString("menu.register"));
+            hyperlink2.setText(Main.bundleEn.getString("menu.reports"));
+            hyperlink3.setText(Main.bundleEn.getString("menu.change"));
+            hyperlink4.setText(Main.bundleEn.getString("menu.exit"));
+            aboutLabel.setText(Main.bundleEn.getString("main.about"));
+            aboutTextLabel.setText(Main.bundleEn.getString("main.aboutText"));
+            socialLabel.setText(Main.bundleEn.getString("main.social"));
+            title.setText(Main.bundleEn.getString("auth.login"));
+            passwordLabel.setText(Main.bundleEn.getString("auth.password"));
             button1.setText(Main.bundleEn.getString("auth.login"));
-            button2.setText(Main.bundleEn.getString("auth.register"));
-            button3.setText(Main.bundleEn.getString("menu.reports"));
-            button4.setText(Main.bundleEn.getString("menu.change"));
-            button5.setText(Main.bundleEn.getString("menu.exit"));
             aboutLabel.setText(Main.bundleEn.getString("main.about"));
             aboutTextLabel.setText(Main.bundleEn.getString("main.aboutText"));
             socialLabel.setText(Main.bundleEn.getString("main.social"));
         } else {
+            hyperlink1.setText(Main.bundleEs.getString("menu.register"));
+            hyperlink2.setText(Main.bundleEs.getString("menu.reports"));
+            hyperlink3.setText(Main.bundleEs.getString("menu.change"));
+            hyperlink4.setText(Main.bundleEs.getString("menu.exit"));
+            aboutLabel.setText(Main.bundleEs.getString("main.about"));
+            aboutTextLabel.setText(Main.bundleEs.getString("main.aboutText"));
+            socialLabel.setText(Main.bundleEs.getString("main.social"));
+            title.setText(Main.bundleEs.getString("auth.login"));
+            passwordLabel.setText(Main.bundleEs.getString("auth.password"));
             button1.setText(Main.bundleEs.getString("auth.login"));
-            button2.setText(Main.bundleEs.getString("auth.register"));
-            button3.setText(Main.bundleEs.getString("menu.reports"));
-            button4.setText(Main.bundleEs.getString("menu.change"));
-            button5.setText(Main.bundleEs.getString("menu.exit"));
             aboutLabel.setText(Main.bundleEs.getString("main.about"));
             aboutTextLabel.setText(Main.bundleEs.getString("main.aboutText"));
             socialLabel.setText(Main.bundleEs.getString("main.social"));
         }
 
-    }
-    
-    /**
-     * Navigates to the login page when the corresponding button is clicked.
-     *
-     * @param event The ActionEvent triggered by the login button click.
-     */
-    @FXML 
-    protected void login(ActionEvent event) {
-        try {
-            // Load the new FXML page
-            URL fxmlUrl = getClass().getResource("/com/cineia/views/login.fxml");
-            
-            if (fxmlUrl == null) {
-                throw new IOException("FXML file not found");
-            }
-            
-            Parent loginPage = FXMLLoader.load(fxmlUrl);
-            
-            // Get the current scene
-            Scene now = button1.getScene();
-            
-            // Change the scene
-            now.setRoot(loginPage);
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
     }
     
     /**
@@ -140,7 +153,7 @@ public class MainPage {
             Parent registerPage = FXMLLoader.load(fxmlUrl);
             
             // Get the current scene
-            Scene now = button1.getScene();
+            Scene now = hyperlink1.getScene();
             
             // Change the scene
             now.setRoot(registerPage);
@@ -156,7 +169,7 @@ public class MainPage {
      */
     @FXML 
     protected void reports(ActionEvent event) {
-        Scene scene = button3.getScene();
+        Scene scene = hyperlink2.getScene();
         
         try {
             Parent appPage = FXMLLoader.load(getClass().getResource("/com/cineia/views/reports.fxml"));
@@ -174,5 +187,85 @@ public class MainPage {
     @FXML 
     protected void exit(ActionEvent event) {
         System.exit(0); // Exit the application
+    }
+
+    /**
+     * Collects user input data for login, validates the credentials,
+     * and navigates to the main menu if the login is successful.
+     *
+     * @param event The ActionEvent triggered by the login button click.
+     */
+    @FXML 
+    protected void obtenerDatos(ActionEvent event) {
+        id = idField.getText();
+        password = contrasenaField.getText();
+        
+        String[] credentials = {id, password};
+        
+        String message = Main.authCtrl.login(credentials);
+        /* TODO: Arreglar esto: no valida correctamente si el id es correcto o no
+         * Validar si se logro logear el usuario o ver que queda mejor, preguntar en el grupo */
+        if (message == null) {
+            messageErrorField.setText(
+                Main.english ? Main.bundleEn.getString("validation.id") : Main.bundleEs.getString("validation.id")
+            );
+            return;
+        } else {
+            messageErrorField.setText("");
+            alert(
+				Main.english ? Main.bundleEn.getString("auth.login.success")+", Welcome "+Main.authService.getCurrentUser().getName() : Main.bundleEs.getString("auth.login.success")+", Bienvenido "+Main.authService.getCurrentUser().getName(),
+				"info"
+            );
+        }
+        
+        Scene scene = idField.getScene();
+        
+        try {
+            Parent appPage = FXMLLoader.load(getClass().getResource("/com/cineia/views/menu.fxml"));
+            scene.setRoot(appPage);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+    
+    private void alert(String message, String type){
+		Alert alert;
+		switch(type){
+			case "error":
+				alert = new Alert(AlertType.ERROR);
+				break;
+			case "info":
+				alert = new Alert(AlertType.INFORMATION);
+				break;
+			case "warning":
+				alert = new Alert(AlertType.WARNING);
+				break;
+			case "option":
+				alert = new Alert(AlertType.CONFIRMATION);
+				break;
+			default:
+				alert = new Alert(AlertType.INFORMATION);
+				break;
+		}
+		
+		alert.setTitle("Información");
+		alert.setHeaderText(null);
+		alert.setContentText(message);
+		alert.showAndWait();
+	}
+
+    /**
+     * Navigates back to the main view when the back button is clicked.
+     */
+    @FXML 
+    protected void back() {
+        Scene scene = idField.getScene();
+
+        try {
+            Parent appPage = FXMLLoader.load(getClass().getResource("/com/cineia/views/main-view.fxml"));
+            scene.setRoot(appPage);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 }

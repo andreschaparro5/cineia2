@@ -123,6 +123,7 @@
 					<include>**/*.jpg</include>
 					<include>**/*.png</include>
 					<include>**/*.webp</include>
+                    <include>**/*.ttf</include>
 				</includes>
 			</resource>
 		</resources>

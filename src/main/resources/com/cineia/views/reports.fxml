@@ -42,7 +42,7 @@
 		<Button fx:id="button1" text="Back" layoutX="150.0" layoutY="160.0" onAction="#back" styleClass="close-button"/>
 		</VBox>
 
-	</ScrollPane>
+		</ScrollPane>
 	
 </GridPane>
 

@@ -1,83 +1,163 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <movies>
   <movie>
-    <id>0</id>
-    <title>ElPepe</title>
-    <genre>Terror</genre>
-    <year>2025</year>
-    <director>Tomas</director>
-    <duration>5,00</duration>
-  </movie>
-  <movie>
-    <id>1</id>
-    <title>LaCabra</title>
-    <genre>Suspenso</genre>
-    <year>2025</year>
-    <director>Moises</director>
-    <duration>8,00</duration>
-  </movie>
-  <movie>
-    <id>3</id>
-    <title>ElParcial</title>
-    <genre>Terror</genre>
-    <year>2025</year>
-    <director>ElProfesor</director>
-    <duration>2,00</duration>
-  </movie>
-  <movie>
-    <id>4</id>
-    <title>wq</title>
-    <genre>dsf</genre>
-    <year>5</year>
-    <director>sdf</director>
-    <duration>8,00</duration>
+    <id>45</id>
+    <title>G.O.R.A.</title>
+    <genre>Adventure|Comedy|Sci-Fi</genre>
+    <year>1996</year>
+    <director>Ephraim</director>
+    <duration>3,00</duration>
   </movie>
   <movie>
     <id>8</id>
-    <title>asd</title>
-    <genre>asd</genre>
-    <year>5</year>
-    <director>asd</director>
-    <duration>5,00</duration>
+    <title>As I Was Moving Ahead Occasionally I Saw Brief Glimpses of Beauty</title>
+    <genre>Documentary</genre>
+    <year>2006</year>
+    <director>Kain</director>
+    <duration>4,00</duration>
+  </movie>
+  <movie>
+    <id>17</id>
+    <title>Stricken (Er komt een vrouw bij de dokter)</title>
+    <genre>Drama|Romance</genre>
+    <year>2008</year>
+    <director>Quint</director>
+    <duration>3,00</duration>
+  </movie>
+  <movie>
+    <id>62</id>
+    <title>Clash by Night</title>
+    <genre>Drama|Film-Noir</genre>
+    <year>1994</year>
+    <director>Debor</director>
+    <duration>13,00</duration>
+  </movie>
+  <movie>
+    <id>32</id>
+    <title>Camp</title>
+    <genre>Drama</genre>
+    <year>2007</year>
+    <director>Delbert</director>
+    <duration>4,00</duration>
+  </movie>
+  <movie>
+    <id>7</id>
+    <title>Partly Cloudy</title>
+    <genre>Animation|Children|Comedy|Fantasy</genre>
+    <year>1995</year>
+    <director>Belinda</director>
+    <duration>3,00</duration>
   </movie>
   <movie>
     <id>89</id>
-    <title>Prueba89</title>
-    <genre>Prueba</genre>
-    <year>2000</year>
-    <director>Pruba</director>
-    <duration>30,00</duration>
+    <title>Old Fashioned Way, The</title>
+    <genre>Comedy</genre>
+    <year>1996</year>
+    <director>Gardiner</director>
+    <duration>3,00</duration>
   </movie>
   <movie>
-    <id>90</id>
-    <title>IA pelicula</title>
-    <genre>Accion</genre>
-    <year>2345</year>
-    <director>Anonimo</director>
-    <duration>899,00</duration>
+    <id>95</id>
+    <title>Sandra of a Thousand Delights (Vaghe stelle dell&apos;Orsa...)</title>
+    <genre>Drama</genre>
+    <year>2006</year>
+    <director>Gerry</director>
+    <duration>4,00</duration>
   </movie>
   <movie>
-    <id>50</id>
-    <title>kko</title>
-    <genre>los</genre>
-    <year>30</year>
-    <director>kamds</director>
-    <duration>1234,00</duration>
+    <id>798</id>
+    <title>Chance</title>
+    <genre>Comedy|Drama</genre>
+    <year>2009</year>
+    <director>Mickie</director>
+    <duration>3,00</duration>
   </movie>
   <movie>
-    <id>78</id>
-    <title>lalal</title>
-    <genre>lelo</genre>
-    <year>87</year>
-    <director>akd</director>
-    <duration>435,00</duration>
+    <id>67</id>
+    <title>In Their Sleep (Dans ton sommeil)</title>
+    <genre>Horror|Thriller</genre>
+    <year>2011</year>
+    <director>Lyndell</director>
+    <duration>3,00</duration>
   </movie>
   <movie>
-    <id>14</id>
-    <title>asd</title>
-    <genre>asd</genre>
-    <year>123</year>
-    <director>asd</director>
-    <duration>123,00</duration>
+    <id>6</id>
+    <title>Sisters</title>
+    <genre>Horror|Thriller</genre>
+    <year>1999</year>
+    <director>Miquela</director>
+    <duration>3,00</duration>
+  </movie>
+  <movie>
+    <id>3</id>
+    <title>Advertising and the End of the World</title>
+    <genre>Documentary</genre>
+    <year>2012</year>
+    <director>Candie</director>
+    <duration>3,00</duration>
+  </movie>
+  <movie>
+    <id>10</id>
+    <title>A Chinese in a Coma</title>
+    <genre>Comedy</genre>
+    <year>1979</year>
+    <director>Cathy</director>
+    <duration>1,50</duration>
+  </movie>
+  <movie>
+    <id>20</id>
+    <title>Mudlark, The</title>
+    <genre>Drama</genre>
+    <year>2002</year>
+    <director>Kendrick</director>
+    <duration>3,00</duration>
+  </movie>
+  <movie>
+    <id>60</id>
+    <title>Sweethearts</title>
+    <genre>Musical|Romance</genre>
+    <year>2009</year>
+    <director>Carlie</director>
+    <duration>3,00</duration>
+  </movie>
+  <movie>
+    <id>39</id>
+    <title>You Light Up My Life</title>
+    <genre>Drama|Romance</genre>
+    <year>2009</year>
+    <director>Melisse</director>
+    <duration>4,00</duration>
+  </movie>
+  <movie>
+    <id>4</id>
+    <title>Love Me Tonight</title>
+    <genre>Comedy|Musical</genre>
+    <year>2002</year>
+    <director>Blair</director>
+    <duration>3,00</duration>
+  </movie>
+  <movie>
+    <id>79</id>
+    <title>Gimme Shelter</title>
+    <genre>Documentary</genre>
+    <year>1989</year>
+    <director>Bendick</director>
+    <duration>1,50</duration>
+  </movie>
+  <movie>
+    <id>55</id>
+    <title>Love, Marilyn</title>
+    <genre>Documentary</genre>
+    <year>1996</year>
+    <director>Jeffrey</director>
+    <duration>3,00</duration>
+  </movie>
+  <movie>
+    <id>48</id>
+    <title>Haunted Strangler, The (Grip of the Strangler)</title>
+    <genre>Crime|Horror|Mystery</genre>
+    <year>1988</year>
+    <director>Davide</director>
+    <duration>12,00</duration>
   </movie>
 </movies>
