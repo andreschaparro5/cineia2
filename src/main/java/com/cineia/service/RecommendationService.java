@@ -21,139 +21,139 @@ public class RecommendationService {
      * @return a double value between 0.0 and 1.0 representing similarity (1.0 = identical preferences)
      */
     public double calculateCosineSimilarity(String userId1, String userId2, List<Rating> ratings) {
-        // Obtener calificaciones de ambos usuarios como mapas [película -> calificación]
+        // Get ratings from both users as maps [movie -> rating]
         Map<String, Integer> user1Ratings = getUserRatingMap(userId1, ratings);
         Map<String, Integer> user2Ratings = getUserRatingMap(userId2, ratings);
         
-        // Encontrar películas comunes calificadas por ambos usuarios
+        // Find common movies rated by both users
         Set<String> commonMovies = new HashSet<>(user1Ratings.keySet());
         commonMovies.retainAll(user2Ratings.keySet());
         
-        // Si no hay películas en común, la similitud es 0
+        // If there are no movies in common, the similarity is 0
         if (commonMovies.isEmpty()) return 0.0;
 
-        // Variables para calcular la fórmula de similitud del coseno
-        double dotProduct = 0.0;  // Producto punto de los vectores de calificación
-        double norm1 = 0.0;       // Norma (magnitud) del vector del usuario 1
-        double norm2 = 0.0;       // Norma (magnitud) del vector del usuario 2
+        // Variables to calculate the cosine similarity formula
+        double dotProduct = 0.0;  // Dot product of rating vectors
+        double norm1 = 0.0;       // Norm (magnitude) of user 1 vector
+        double norm2 = 0.0;       // Norm (magnitude) of user 2 vector
         
-        // Calcular componentes de la fórmula: dotProduct, norm1, norm2
+        // Calculate formula components: dotProduct, norm1, norm2
         for (String movieId : commonMovies) {
             int rating1 = user1Ratings.get(movieId);
             int rating2 = user2Ratings.get(movieId);
             
-            dotProduct += rating1 * rating2;           // Suma de productos
-            norm1 += Math.pow(rating1, 2);            // Suma de cuadrados usuario 1
-            norm2 += Math.pow(rating2, 2);            // Suma de cuadrados usuario 2
+            dotProduct += rating1 * rating2;           // sum of products
+            norm1 += Math.pow(rating1, 2);            // Sum of squares user 1
+            norm2 += Math.pow(rating2, 2);            // Sum of squares user 2
         }
         
-        // Aplicar fórmula: cos(θ) = A·B / (||A|| * ||B||)
+        // Apply formula: cos(θ) = A·B / (||A|| * ||B||)
         double denominator = Math.sqrt(norm1) * Math.sqrt(norm2);
         return denominator == 0 ? 0.0 : dotProduct / denominator;
     }
     
     /**
-     * Convierte las calificaciones de un usuario específico en un mapa para fácil acceso.
+     * Turn a specific user's ratings into a map for easy access.
      * 
-     * @param userId el ID del usuario cuyas calificaciones se buscan
-     * @param ratings la lista completa de todas las calificaciones
-     * @return un mapa donde la clave es el ID de la película y el valor es la calificación (estrellas)
+     * @param userId the ID of the user whose qualifications are searched
+     * @param ratings the complete list of all ratings
+     * @return a map where the key is the movie ID and the value is the rating (stars)
      */
     public Map<String, Integer> getUserRatingMap(String userId, List<Rating> ratings) {
         return ratings.stream()
-                .filter(r -> r.getUserId().equals(userId))  // Filtrar calificaciones del usuario
+                .filter(r -> r.getUserId().equals(userId))  // Filter user ratings
                 .collect(Collectors.toMap(
-                    Rating::getMovieId,  // Key: ID de la película
-                    Rating::getStars     // Value: calificación en estrellas
+                    Rating::getMovieId,  // Key: Movie ID
+                    Rating::getStars     // Value: Rating in starts 
                 ));
     }
 
     /**
-     * Genera recomendaciones de películas para un usuario objetivo usando filtrado colaborativo.
-     * El algoritmo encuentra usuarios similares y predice calificaciones para películas no vistas.
+     * Generate movie recommendations for a target user using collaborative filtering.
+     * The algorithm finds similar users and predicts ratings for unwatched movies.
      * 
-     * @param targetUserId el ID del usuario para el cual generar recomendaciones
-     * @param ratings la lista completa de todas las calificaciones
-     * @param topN el número máximo de recomendaciones a devolver
-     * @return un mapa ordenado de película ID a calificación predicha, descendente por calificación
+     * @param targetUserId the ID of the user for which to generate recommendations
+     * @param ratings the complete list of all ratings
+     * @param topN the maximum number of recommendations to return
+     * @return a sorted map from movie ID to predicted rating, descending by rating
      */
     public Map<String, Double> getRecommendations(
         String targetUserId, 
         List<Rating> ratings, 
         int topN
     ) {
-        // Mapa para almacenar las predicciones de calificación para cada película
+        // Map to store rating predictions for each movie
         Map<String, Double> predictions = new HashMap<>();
 
-        // Obtener todas las películas únicas existentes en el sistema
+        // Get all unique movies existing in the system
         Set<String> allMovies = ratings.stream()
                 .map(Rating::getMovieId)
                 .collect(Collectors.toSet());
         
-        // Obtener películas que el usuario objetivo ya ha calificado (vistas)
+        // Get movies that the target user has already rated (views)
         Set<String> seenMovies = getUserRatingMap(targetUserId, ratings).keySet();
         
-        // Obtener películas no vistas por el usuario objetivo
+        // Get movies not seen by the target user
         Set<String> unseenMovies = new HashSet<>(allMovies);
         unseenMovies.removeAll(seenMovies);
         
-        // Si no hay películas no vistas, retornar mapa vacío
+        // If there are no unwatched movies, return empty map
         if (unseenMovies.isEmpty()) {
             return predictions;
         }
         
-        // Obtener todos los otros usuarios (excluyendo al usuario objetivo)
+        // Get all other users (excluding target user)
         Set<String> otherUserIds = ratings.stream()
                 .map(Rating::getUserId)
                 .filter(id -> !id.equals(targetUserId))
                 .collect(Collectors.toSet());
         
-        // Calcular similitudes con otros usuarios usando cosine similarity
+        // Calculate similarities with other users using cosine similarity
         Map<String, Double> userSimilarities = new HashMap<>();
         for (String otherUserId : otherUserIds) {
             double similarity = calculateCosineSimilarity(targetUserId, otherUserId, ratings);
-            if (similarity > 0) { // Solo considerar similitudes positivas
+            if (similarity > 0) { // Only consider positive similarities
                 userSimilarities.put(otherUserId, similarity);
             }
         }
         
-        // Para cada película no vista, predecir la calificación basada en usuarios similares
+        // For each unwatched movie, predict rating based on similar users
         for (String movieId : unseenMovies) {
-            double numerator = 0.0;    // Numerador de la fórmula de predicción
-            double denominator = 0.0;  // Denominador de la fórmula de predicción
+            double numerator = 0.0;    // Numerator of the prediction formula
+            double denominator = 0.0;  // Denominator of the prediction formula
             
-            // Calcular la predicción usando ratings de usuarios similares
+            // Calculate prediction using ratings from similar users
             for (String otherUserId : userSimilarities.keySet()) {
-                // Buscar la calificación del otro usuario para esta película específica
+                // Find the other user's rating for this specific movie
                 Optional<Integer> otherUserRating = ratings.stream()
                         .filter(r -> r.getUserId().equals(otherUserId) && r.getMovieId().equals(movieId))
                         .map(Rating::getStars)
                         .findFirst();
                 
-                // Si el usuario calificó esta película, usar su rating en el cálculo
+                // If the user rated this movie, use their rating in the calculation
                 if (otherUserRating.isPresent()) {
                     double similarity = userSimilarities.get(otherUserId);
                     numerator += similarity * otherUserRating.get();  // similitud * rating
-                    denominator += Math.abs(similarity);              // suma de similitudes
+                    denominator += Math.abs(similarity);              // sum of similarities
                 }
             }
             
-            // Solo calcular predicción si hay suficiente data (denominador > 0)
+            // Only calculate prediction if there is enough data (denominator > 0)
             if (denominator > 0) {
                 double predictedRating = numerator / denominator;
                 predictions.put(movieId, predictedRating);
             }
         }
         
-        // Ordenar por calificación predicha descendente y limitar a topN recomendaciones
+        // Sort by descending predicted rating and limit to topN recommendations
         return predictions.entrySet().stream()
-                .sorted(Map.Entry.<String, Double>comparingByValue().reversed())  // Orden descendente
-                .limit(topN)  // Limitar al número solicitado de recomendaciones
+                .sorted(Map.Entry.<String, Double>comparingByValue().reversed())  // Descending order
+                .limit(topN)  // Limit to the requested number of recommendations
                 .collect(Collectors.toMap(
                         Map.Entry::getKey,        // Key: movie ID
                         Map.Entry::getValue,      // Value: predicted rating
-                        (e1, e2) -> e1,          // Merge function (no debería haber duplicados)
-                        LinkedHashMap::new        // Preservar orden de inserción
+                        (e1, e2) -> e1,          // Merge function (there should be no duplicates)
+                        LinkedHashMap::new        // Preserve insertion order
                 ));
     }
 }
