@@ -248,7 +248,13 @@ public class AppController {
 
         return report.toString();
     }
-
+    
+    /**
+     * This method allows you to obtain program statistics
+     * 
+     * @return String statistics in text 
+     */
+    
     public String getStatistics() {
         StringBuilder statistics = new StringBuilder();
 
