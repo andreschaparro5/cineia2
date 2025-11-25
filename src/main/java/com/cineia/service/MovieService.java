@@ -17,30 +17,30 @@ public class MovieService {
      * @return
      */
     public Map<String, Double> calculateAverageRatings(List<Rating> ratings) {
-        // Crea un mapa temporal para agrupar las calificaciones por película
+        // Create a time map to group ratings by movie
         Map<String, List<Integer>> temp = new HashMap<>();
         
-        // Itera sobre cada calificación en la lista
+        // Iterate over each rating in the list
         for (Rating c : ratings) {
-            // Si la película no existe en el mapa, crea una nueva entrada
+            // If the movie does not exist on the map, create a new entry
             if (!temp.containsKey(c.getMovieId())) {
                 temp.put(c.getMovieId(), new ArrayList<>());
             }
-            // Agrega la calificación (estrellas) a la lista de la película correspondiente
+            // Adds the rating (stars) to the corresponding movie list
             temp.get(c.getMovieId()).add(c.getStars());
         }
         
-        // Crea un mapa para almacenar los promedios calculados
+        // Create a map to store the calculated averages
         Map<String, Double> avg = new HashMap<>();
         
-        // Itera sobre cada entrada del mapa temporal
+        // Iterates over each entry in the temporal map
         for (Map.Entry<String, List<Integer>> e : temp.entrySet()) {
-            // Calcula el promedio de calificaciones para cada película
-            // Convierte la lista de enteros a DoubleStream, calcula el promedio
-            // y si no hay valores, devuelve 0.0
+            // Calculate the rating average for each movie
+            // Convert list of integers to DoubleStream, calculate average
+            // and if there are no values, it returns 0.0
             avg.put(e.getKey(), e.getValue().stream().mapToDouble(i -> i).average().orElse(0.0));
         }
-        // Retorna el mapa con los promedios calculados
+        // Returns the map with the calculated averages
         return avg;
     }
 
@@ -51,7 +51,7 @@ public class MovieService {
      * @return list of movies more rate
      */
     public List<String> getTopRatedMovies(List<Rating> ratings, int topN) {
-        // Usa Stream API para procesar los datos:
+        // Use Stream API to process the data:
         return calculateAverageRatings(ratings).entrySet().stream()
                 .sorted(Map.Entry.<String, Double>comparingByValue().reversed())
                 .limit(topN)
@@ -66,11 +66,11 @@ public class MovieService {
      * @return list of most active users
      */
     public List<String> getMostActiveUsers(List<Rating> ratings, int topN) {
-        // Agrupa las calificaciones por usuario y cuenta cuántas hizo cada uno
+        // Group the ratings by user and count how many each one made
         Map<String, Long> userRatingCounts = ratings.stream()
                 .collect(Collectors.groupingBy(Rating::getUserId, Collectors.counting()));
         
-        // Procesa el mapa de conteos:
+        // Process the count map:
         return userRatingCounts.entrySet().stream()
                 .sorted(Map.Entry.<String, Long>comparingByValue().reversed())
                 .limit(topN)
@@ -79,10 +79,10 @@ public class MovieService {
     }
 
     /**
-     * Obtiene todas las calificaciones de un usuario específico
-     * @param userId ID del usuario a buscar
-     * @param ratings lista completa de calificaciones
-     * @return lista de calificaciones del usuario
+     * Gets all ratings for a specific user
+     * @param userId ID of the user to search
+     * @param ratings full list of ratings
+     * @return user rating list
      */
     public List<Rating> getUserRatings(String userId, List<Rating> ratings) {
         return ratings.stream()
@@ -91,11 +91,11 @@ public class MovieService {
     }
 
     /**
-     * Verifica si un usuario ya calificó una película específica
-     * @param userId ID del usuario a verificar
-     * @param movieId ID de la película a verificar
-     * @param ratings lista completa de calificaciones
-     * @return true si el usuario ya calificó la película, false en caso contrario
+     * Check if a user has already rated a specific movie
+     * @param userId ID of the user to verify
+     * @param movieId ID of the movie to verify
+     * @param ratings full list of ratings
+     * @return true if the user has already rated the movie, false otherwise
      */
     public boolean hasUserRatedMovie(String userId, String movieId, List<Rating> ratings) {
         return ratings.stream()
